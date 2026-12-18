@@ -85,6 +85,6 @@ Each VOD now has a dedicated `/vod/<game-id>/` page with fully expanded evidence
 
 ## Monster Mash vs Guardians of the Throne
 
-[Download the five-page matchup guide](public/matchups/custodes-priority.pdf) for Take and Hold against Priority Assets. Pages 1–3 show schematic objectives and lanes for layouts A–C. Follow the linked Wahapedia maps for measurements. Page 4 compares Skarbrand's strikes into three Allarus with Epic Challenge against Trajann. Page 5 covers staging, scoring and two timestamped VOD examples.
+[Download the six-page matchup guide](public/matchups/custodes-priority.pdf) for Take and Hold against Priority Assets. Pages 1–3 show deployment positions, Nurgling Scout denial and movement lanes for layouts A–C. Skarbrand, the Great Unclean One and the led Bloodcrushers start in Deep Strike (910 points). Follow the linked Wahapedia maps for measurements. Page 4 compares Skarbrand's strikes into three Allarus with Epic Challenge against Trajann. Page 5 covers staging, scoring and two timestamped VOD examples. Page 6 covers Witchseekers and advance-and-charge threats from the deployment line.
 
 Rebuild with `uv run --with reportlab python scripts/custodes-priority.py`. The calculation sums binomial probabilities for unsaved attacks and individual failed Feel No Pain rolls. The mean Allarus kills are capped at three. The games illustrate positioning under earlier rules. The [Munitorum Field Manual](https://mfm.warhammer-community.com/en/adeptus-custodes) confirms the 3 DP detachment's dispositions.
