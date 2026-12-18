@@ -2,6 +2,7 @@ import Link from 'next/link';
 import VodReview from './vod/VodReview';
 import './vod/vod.css';
 const tools=[
+ ["/matchups/custodes-purge/","Monster Mash vs Custodes · Hammer and Anvil","Take and Hold against Purge the Foe. Measure Layout A, compare profiles and plan the turn-two drops."],
  ['/armies/daemonic-incursion/','Daemonic Incursion: lists and winning games','Exact recent tournament rosters, confirmed winning VODs, Monster Mash comparisons and rules reminders.'],
  ['/matchups/custodes/','Daemonic Incursion vs Custodes','Skullmaster roster, reserve timing, matchup rules and 11th-edition profiles for both armies.'],
  ['/matchups/drukhari/','Thousand Sons vs Seb’s Drukhari','PA vs Recon objectives, every unit and weapon, transport threats, detachments and tactics.'],
