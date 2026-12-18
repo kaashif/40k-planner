@@ -82,3 +82,9 @@ Validate with `node --test scripts/test-vod.mjs`, `npm run build` and `uv run --
 Each VOD now has a dedicated `/vod/<game-id>/` page with fully expanded evidence. [Personal matchup plan: Magnus vs World Eaters](docs/magnus-vs-world-eaters.md) covers the supplied lists, deployment and reserve choices.
 
 [World Eaters deployment and charge examples](https://kaashif.github.io/40k-planner/matchups/world-eaters/) and [screening tactics](https://kaashif.github.io/40k-planner/tactics/screening/) provide three layout examples and three worked screening lessons. Run `node --test scripts/test-screening.mjs` to verify the numerical screening examples.
+
+## Monster Mash vs Guardians of the Throne
+
+[Download the five-page matchup guide](public/matchups/custodes-priority.pdf) for Take and Hold against Priority Assets. Pages 1–3 show schematic objectives and lanes for layouts A–C. Follow the linked Wahapedia maps for measurements. Page 4 compares Skarbrand's strikes into three Allarus with Epic Challenge against Trajann. Page 5 covers staging, scoring and two timestamped VOD examples.
+
+Rebuild with `uv run --with reportlab python scripts/custodes-priority.py`. The calculation sums binomial probabilities for unsaved attacks and individual failed Feel No Pain rolls. The mean Allarus kills are capped at three. The games illustrate positioning under earlier rules. The [Munitorum Field Manual](https://mfm.warhammer-community.com/en/adeptus-custodes) confirms the 3 DP detachment's dispositions.
