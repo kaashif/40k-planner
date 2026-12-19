@@ -210,8 +210,11 @@
   font-size: 13px;
 }
 .weField nav {
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
 }
+.weField .weStudy {margin: 16px 0; gap: 12px 20px; flex-wrap: wrap; font-weight: 650;}
+.weField #prediction {margin-top: 20px;}
+@media(max-width:800px){.weField nav{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .weBand {
   color: #98ebd5;
   font-size: 12px;
@@ -260,3 +263,14 @@
     font-size: 11px;
   }
 }
+
+.weField #prediction{margin:32px 0;scroll-margin-top:16px}
+.weField #prediction article{display:flex;flex-direction:column;gap:8px}
+.weField #prediction h2{margin:4px 0}
+.weField #prediction ul{list-style:disc;padding-left:20px}
+.weField #prediction li{margin:0 0 9px}
+.weField .wePair{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:8px;margin-top:auto}
+.weField .wePair img,.weField .wePair svg{width:100%;height:auto;display:block;border-radius:5px}
+.weField .wePair a{cursor:zoom-in}
+.weField a{color:#a6e5fc;text-underline-offset:3px;text-decoration:underline}
+@media(max-width:950px){.weField #prediction .weClips{grid-template-columns:1fr}}

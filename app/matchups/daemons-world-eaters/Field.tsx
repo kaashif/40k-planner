@@ -1,4 +1,5 @@
 "use client";
+import Evidence from "./Evidence";
 import Film from "./Film";
 import { Pressure, Envelope, tips } from "./Pressure";
 import Link from "next/link";
@@ -7,6 +8,7 @@ import { units, steps, at, closest } from "./board";
 const path =
   (process.env.NEXT_PUBLIC_BASE_PATH ?? "") +
   "/matchups/sweeping-engagement.png";
+const study = (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + "/world-eaters-study/";
 const gold = "#ffdb86",
   sky = "#abe5ff";
 const objectives: [[number, number, string], ...[number, number, string][]] = [
@@ -18,9 +20,9 @@ const objectives: [[number, number, string], ...[number, number, string][]] = [
   [33.2, 26.5, "C"],
 ];
 export default function Field() {
-  const [step, go] = useState(4),
+  const [step, go] = useState(5),
     [reach, change] = useState(29),
-    [id, pick] = useState("G"),
+    [id, pick] = useState("A"),
     [range, ring] = useState(0),
     [points, set] = useState<number[][]>([]),
     [ruler, measure] = useState(false),
@@ -42,7 +44,8 @@ export default function Field() {
   return (
     <main className="weField">
       <header>
-        <Link href="/">← 40K FIELD NOTES</Link>
+        <Link href="/library/">← ALL PLANNERS</Link>
+        <a href="/battleplan.html" target="_top">BATTLEPLAN INDEX ↗</a>
         <span>11TH EDITION　 /　 LAYOUT C　 /　 60 × 44″</span>
       </header>
       <h1>
@@ -52,8 +55,16 @@ export default function Field() {
         <b>YOU　 1,990 · Take and Hold</b>
         <b>OPPONENT　 1,995 · Purge the Foe</b>
       </div>
+      <div className="weTools weStudy">
+        <a href="#prediction">Six cited predictions ↓</a>
+        <a href={study}>Film study · 41 games ↗</a>
+        <a href={study + "#study"}>Findings</a>
+        <a href={study + "#deployment"}>Deployment &amp; odds</a>
+        <a href={study + "#index"}>45-game index</a>
+        <a href={study + "Monster-Mash-Bloodthirster.pdf"}>Bloodthirster PDF ↓</a>
+      </div>
       <nav>
-        {[4, 0, 1, 2, 3].map((i, j) => (
+        {[5, 4, 0, 1, 2, 3].map((i, j) => (
           <button
             key={steps[i].title}
             aria-pressed={step === i}
@@ -194,7 +205,7 @@ export default function Field() {
               )}
               {units.map((u) => {
                 const b = at(u, step),
-                  a = at(u, step === 3 ? 2 : step === 4 ? 4 : 0);
+                  a = at(u, step === 3 ? 2 : step >= 4 ? step : 0);
                 if (!b.length) return null;
                 const [x, y] = b[0],
                   us = !u.enemy,
@@ -204,7 +215,7 @@ export default function Field() {
                   cy = b.reduce((v, d) => v + d[1], 0) / b.length;
                 const large = b.length === 1 && b[0][2] >= 80;
                 const ly =
-                  step === 4 && us && !large && cy > 36
+                  step >= 4 && us && !large && cy > 36
                     ? cy - (u.id === "P" ? 2.6 : 2.3)
                     : large
                       ? cy
@@ -390,6 +401,7 @@ export default function Field() {
                   ["G", "A"],
                   ["T", "E2"],
                 ],
+                [], [["E2","N"],["E2","P"],["A","T"],["R","H"]],
               ][step].map(([a, b]) => (
                 <button key={a + b} onClick={() => select(a)}>
                   {a} → {b}　<strong>{closest(a, b, step).toFixed(2)}″</strong>
@@ -402,6 +414,7 @@ export default function Field() {
                     "This view assumes neither Eightbound unit pushed forward. If E2 scouted, subtract its actual progress before risking the Plaguebearers. Be’lakor flies 9.67″ over the barricade.",
                     "Angron is barely outside 12″ of the Plaguebearers here. E2 needs 11+ before modifiers. Remeasure on the table. Round gaps up to a whole inch for the roll before modifiers. Check the actual charge path through the ruins.",
                     "The Bloodthirster flies 9.31″ over the barrier. Recheck the roll and room for the oval at the far end. A straight gap alone cannot guarantee a legal charge.",
+                    "", "Measure again after Scouts. If the Rhino shifts left, check its actual hull against your Hounds. Goremongers can start closer than any other threat.",
                   ][step]
                 }
               </p>
@@ -416,7 +429,7 @@ export default function Field() {
             <h2>
               {id} · {active.name}
             </h2>
-            <p>{step === 4 ? (tips[id] ?? active.note) : active.note}</p>
+            <p>{step >= 4 ? (tips[id] ?? active.note) : active.note}</p>
             {bases.length > 0 && (
               <>
                 <div className="weTools">
@@ -445,7 +458,7 @@ export default function Field() {
           </article>
           {[false, true].map((enemy) => (
             <section key={String(enemy)}>
-              <h3>{enemy ? "World Eaters · example" : "Your Daemons"}</h3>
+              <h3>{enemy ? step === 5 ? "World Eaters · prediction" : "World Eaters · example" : "Your Daemons"}</h3>
               <div className="weList">
                 {units
                   .filter((u) => !!u.enemy === enemy)
@@ -500,6 +513,7 @@ export default function Field() {
           </article>
         </div>
       )}
+      <Evidence study={study} terrain={path} />
       <Film />
       <div className="weNotes">
         <article>
@@ -549,7 +563,7 @@ export default function Field() {
           Terrain art by GDMissions · 03
         </a>{" "}
         ·{" "}
-        <a href="https://github.com/kaashif/ref-sheet/blob/main/output/pdf/monster-mash-bloodthirster.pdf">
+        <a href={study + "Monster-Mash-Bloodthirster.pdf"}>
           Daemon sheet
         </a>{" "}
         ·{" "}

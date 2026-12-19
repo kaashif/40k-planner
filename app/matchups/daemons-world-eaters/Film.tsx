@@ -53,8 +53,8 @@ export default function Film() {
           Eightbound squads split evenly between regular and Exalted. He takes
           Invocatus and extra Berzerkers in place of the solo Slaughterbound,
           Battle-lust on the leader and only Berzerker Warband. These are
-          indexed starts for Purge into Take and Hold. The exact terrain and
-          deployments are unverified.
+          indexed starts for Purge into Take and Hold. See the film study for
+          overhead views and early movement. NOVA predates the September buffs.
         </p>
         <div className="weTools">
           {nova.map(([title, time], i) => (
@@ -94,7 +94,7 @@ export default function Film() {
           40K VOD Index
         </a>{" "}
         games match the dispositions and both detachments. Links jump to the
-        indexed game start. Lists checked, camera views and layouts unverified.
+        indexed game start. See the film study for timestamped board views.
         The map above is a proposed deployment.
       </p>
       <div className="weClips">

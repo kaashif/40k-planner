@@ -231,6 +231,20 @@ export const steps = [
       S: [55.2, 43.15],
     },
   },
+  {
+    title: "Predicted setup",
+    focus: "A",
+    headline: "Two gun lanes, one central counterattack",
+    body: "From your edge, expect a Forgefiend on each wing. Regular Eightbound threaten both approaches. The Rhino and Angron can use opposite ends of the central ruins. Confirm the Goremongers before placing Nurglings. These positions are a forecast based on games using both detachments.",
+    moves: {
+      F1: [9, 3.4], F2: [55.6, 3],
+      R: [32.5, 4.1], A: [40.8, 6.9],
+      E1: [19.6, 6.9], E2: [45, 13],
+      X1: [30.95, 12.8], X2: [20, 2.4],
+      L1: [14.6, 5.7], L2: [56.6, 12.5],
+      B: [8.35, 41.7], G: [3.1, 41.25], T: [13.8, 41.9], S: [55.2,43.15],
+    },
+  },
 ] as {
   title: string;
   focus: string;
@@ -239,12 +253,12 @@ export const steps = [
   moves: Record<string, number[]>;
 }[];
 export function at(u: Unit, i: number): Base[] {
-  if (i === 4) {
+  if (i === 4 || i === 5) {
     if (u.id === "N") return group(46, 25, 40, 3, 3, 3.4);
     if (u.id === "P") return group(46, 41.8, 32, 11, 6, 1.38);
     if (u.id === "H")
       return Array.from({ length: 5 }, (_, j) =>
-        base(5.9 + j * 1.65, 37.85, 35.5, 60),
+        base(5.85 + j * 1.50, 38.40, 35.5, 60),
       );
   }
   const to = steps[i].moves[u.id];
