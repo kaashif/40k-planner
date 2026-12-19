@@ -1,5 +1,6 @@
 "use client";
 import { UnitLabels } from "../../UnitLabels";
+import Walk from "./Walk";
 import { Playbook } from "./Playbook";
 import Ranges, { gap, diameters as dims } from "./Ranges";
 import { useState } from "react";
@@ -50,7 +51,7 @@ const steps = [
   ],
   [
     "T2 stage",
-    "Hold the middle if he screens well",
+    "Stage if the landing is open",
     "Against a patient opponent the GUO can land on the near centre with an 8.45″ gap to the lower Allarus. Debuff the threat within 12″. Keep the Lord within 6″ of Be’lakor.",
     "Skarbrand is 12.60″ from his closest target here. He cannot declare. The led Crushers are 8.87″ away and need 8+ with the instrument before accounting for walls. These are staging positions.",
     "If either unit would die on the return, leave it in reserve for round three. Keep the Hounds spread across home. Watch for one 40 mm base behind the natural.",
@@ -61,6 +62,27 @@ const steps = [
     "The upper three Allarus have moved 5.05″ forward in this alternative. Their closest edge is now 16.80″ from the led Plaguebearers. They threaten your next primary.",
     "Skarbrand arrives 6.55″ from that squad via Denizens for 1 CP. The top corridor fits his 100 mm base. A 7+ reaches, with a full reroll if you kept 1 CP. The GUO still occupies centre if he fails.",
     "The Crushers stay in reserve for round three. Check for Vigil Unending, intervention and the Achillus countercharge before choosing the trade. Skip the attack if the Allarus cannot threaten your score.",
+  ],
+  [
+    "Walk · deploy",
+    "Start the Great Unclean One on the board",
+    "Choose this before rolling for first turn. Keep 625 points in reserve. Centre the 130 mm base 13.75″ from your own short edge and 17.25″ from the top long edge, blue on the left.",
+    "Be’lakor shifts back to (10, 20.5). Select Wreathed. The Great Unclean One is 0.43″ from him. A gun directly opposite on the red line needs to close 7.69″. Check actual sight lines.",
+    "The Achillus starts at (43.35, 13.55) here, 26.09″ away. A 6″ Advance and 12″ charge can reach in open ground. Allarus cannot walk and charge this far, even with an Advance. Check for a Telemon on the line too.",
+  ],
+  [
+    "Walk · turn one",
+    "Cross the light wall after he moves",
+    "An Achillus advances 13.87″ to (29.5, 14.25) on a 5+. It stops 12.29″ from your starting base. After his turn check that the route still clears every enemy by more than 2″.",
+    "Move the Great Unclean One 6.84″ to (20.45, 15.85), then move Be’lakor 1.75″ forward. The link is now 5.34″. The Achillus is 5.45″ away, close enough to shoot and threaten a very short charge next turn.",
+    "Put Plaguebearers on the natural as insurance. Check control on each footprint separately. Use Nurgle’s Rot on the dread. Keep the double hold if a charge would drag you off the centre.",
+  ],
+  [
+    "Reserve · fallback",
+    "Find a second landing or play the flank",
+    "If you reserved him, check again after the opponent’s second move. Here only the Achillus has advanced. The double hold is 5.45″ from it, illegal even with Denizens.",
+    "The base at (21.30, 22.35) touches the near centre and is 7.79″ from the dread. It needs a legal 6″ setup such as 1 CP Denizens. Plaguebearers cover your natural. This narrow slot is lost if he pushes farther.",
+    "If every centre slot is blocked, stay on your natural. Bring the Great Unclean One in behind your line with a walk next turn, or keep him for round three. Send Skarbrand at the exposed screen or take the opposite expansion if it is weak.",
   ],
 ];
 const clips = [
@@ -137,6 +159,23 @@ function Board() {
     points.length === 2
       ? Math.hypot(points[1][0] - points[0][0], points[1][1] - points[0][1])
       : 0;
+  function chooseStep(i: number) {
+    move(i);
+    set([]);
+    layer(
+      [
+        "Scout",
+        "Screen",
+        "Wreathed",
+        "Screen",
+        "Clear",
+        "Wreathed",
+        "Clear",
+        "Clear",
+      ][i],
+    );
+    pick(["B", "P", "B", "G", "K", "G", "G", "G"][i]);
+  }
   return (
     <section id="board" className="hp-main">
       <div className="hp-board">
@@ -404,12 +443,7 @@ function Board() {
             <button
               key={s}
               aria-pressed={step === i}
-              onClick={() => {
-                move(i);
-                set([]);
-                layer(["Scout", "Screen", "Wreathed", "Screen", "Clear"][i]);
-                pick(["B", "P", "B", "G", "K"][i]);
-              }}
+              onClick={() => chooseStep(i)}
             >
               {s}
             </button>
@@ -417,8 +451,12 @@ function Board() {
         </div>
         <div className="hp-intel">
           <small>
-            0{step + 1} / 05 &nbsp; · &nbsp;{" "}
-            {step === 0 ? "24 models on board" : "Example position"}
+            0{step + 1} / 0{steps.length} &nbsp; · &nbsp;{" "}
+            {step === 0
+              ? "24 models on board"
+              : step === 5
+                ? "25 models on board"
+                : "Example position"}
           </small>
           <h2>{steps[step][1]}</h2>
           {steps[step].slice(2).map((s, i) => (
@@ -473,6 +511,7 @@ function Board() {
           </strong>
         </div>
       </aside>
+      <Walk choose={chooseStep} />
       <Ranges board={here} active={active} name={name} step={step} />
     </section>
   );
@@ -833,16 +872,18 @@ export default function Game() {
         </div>
       </div>
       <div className="hp-tabs">
+        <a href="#guo">Great Unclean One · measured walk ↓</a> ·{" "}
         <a href="#go-turn">Turn two plan and ten annotated examples ↓</a> ·{" "}
         <a href="#threats">Enemy rules ↓</a>
       </div>
       <Board />
       <div className="hp-note">
         Blue starts left. Each view is an alternative snapshot. Trajann joins
-        the pair here. The Custodes stay put except for the upper Allarus in T2
-        attack. Remeasure against actual moves. Rotate for the opposite side.
-        Leader lines point to the attached character in led squads. Switch Names
-        off to inspect bases. The ruler measures points, not movement legality.{" "}
+        the pair here. The attack example moves the upper Allarus. The walking
+        and fallback examples change the Achillus position. Remeasure against
+        actual moves. Rotate for the opposite side. Leader lines point to the
+        attached character in led squads. Switch Names off to inspect bases. The
+        ruler measures points, not movement legality.{" "}
         <a
           href={
             (process.env.NEXT_PUBLIC_BASE_PATH ?? "") +
@@ -989,7 +1030,9 @@ export default function Game() {
         </div>
         <div className="hp-grid">
           <article>
-            <small>910 pts in reserve</small>
+            <small>
+              625 pts in reserve when walking · 910 with the Great Unclean One
+            </small>
             <h3>Open one side for the hammer</h3>
             <p>
               Place the GUO where T13 and OC5 will hold centre. Use Skarbrand on

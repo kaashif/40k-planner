@@ -60,10 +60,10 @@ const advice: Record<string, string> = {
   B: "Wreathed stops distant guns, never charges. Recheck every firing angle after the enemy moves. Do not swap to hit rerolls until the return fire is acceptable.",
   L: "Keep the 6″ link after both models finish. The gun line only needs to close on the Lord to shoot the Lord. Keeping Be’lakor further back does not extend that protection.",
   H: "Behind the home ruin, outside the printed turn-one charge envelopes. Spread in coherency to deny a lone 40 mm Terminator. Check the tank’s sight line before leaving a base exposed.",
-  P: "The upper Allarus and Achillus are outside maximum charge reach at deployment in the positions drawn. Against a dread directly opposite, set the leading edge more than 28″ off red if you want to deny even a perfect charge. That costs about 2″ of your first move. Once you tag the natural this can change. Keep Sloppity behind the front rank, with his 6″ test reaching the possible fight.",
+  P: "On the original deployment the upper Allarus and Achillus are outside maximum charge reach. The walking variant moves the dread closer. Against a dread directly opposite, set the leading edge more than 28″ off red if you want to deny even a perfect charge. That costs about 2″ of your first move. Once you tag the natural this can change. Keep Sloppity behind the front rank, with his 6″ test reaching the possible fight.",
   S: "Deploy along the lower edge. You are 25.87″ off red. The tank can shoot if it sees you and a dread opposite can charge after advancing. Hide or pull back 2.25″ if he stacks this side. A full Scout from the wrong angle can open flamer range. Wait for the Witchseekers to commit before crossing to their expansion.",
   N: "Exposed by design. You can lose this unit to shooting or a charge. Block the Scout endpoint, then withdraw if possible. Never count these bases as objective control.",
-  G: "Measure the countercharge from both dreads before dropping. The GUO should still contest the near centre if no charge succeeds.",
+  G: "Check both dreads before committing. Wreathed cannot protect against nearby guns or a charge. On the walking plan, use the full 130 mm base to check both footprint edges.",
   K: "Check the return lane after the charge. Do not offer Skarbrand to a fresh Terminator unit unless the trade saves or flips a scoring checkpoint.",
   J: "Check all seven oval bases. Avoid staging into a multi-charge with Skarbrand. The instrument helps the charge, not the landing distance.",
 };
@@ -140,7 +140,7 @@ export default function Ranges({
           Achillus · {bolter ? "Bolter 24″" : "Dreadspear 18″"}
         </button>
       </div>
-      {step === 0 && (
+      {(step === 0 || step === 5) && (
         <p>
           <b>Worst case · directly opposite on the line</b> · {fmt(line)} to{" "}
           {name(target)}. Allarus {lineCharge(7)} · Trajann {lineCharge(8)} ·
@@ -184,7 +184,7 @@ export default function Ranges({
                       ? 24
                       : weapon;
                 const d = gap(board, target, k);
-                const scout = k === "W" && step === 0 ? 7 : 0;
+                const scout = k === "W" && (step === 0 || step === 5) ? 7 : 0;
                 const shot = Math.max(0, d - Math.min(gun, limit ? 18 : gun));
                 const charge = Math.ceil(d - move - scout - 1e-8);
                 const extra = "WQR".includes(k[0]) ? 0 : 6;
@@ -237,4 +237,7 @@ const steps = [
   "First turn · press",
   "Second turn · stage",
   "Second turn · attack",
+  "Walking plan · deployment",
+  "Walking plan · turn one",
+  "Reserve plan · fallback",
 ];

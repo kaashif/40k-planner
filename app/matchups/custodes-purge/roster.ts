@@ -140,7 +140,7 @@ export function roster(ann: boolean) {
       by("great-unclean-one"),
       "G",
       285,
-      "Deep Strike reserve · Endless Gift",
+      "Walk or Deep Strike · Endless Gift",
       "5+++ replaces native 6+++. Nurgle units within 6″ gain Shadow and +1 T, including this model (T13). End of your Movement phase, pick an enemy within 12″ for −1 T until your next Movement phase begins.",
     ],
     [

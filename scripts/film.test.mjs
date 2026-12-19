@@ -49,7 +49,7 @@ for (const file of readdirSync("app/film/data").filter((f) =>
   });
 }
 
-const [deploy, hold, press, stage, attack] = JSON.parse(
+const [deploy, hold, press, stage, attack, start, walk, fallback] = JSON.parse(
   readFileSync("app/matchups/custodes-purge/positions.json", "utf8"),
 );
 const distance = ([x, y], [u, v]) => Math.hypot(x - u, y - v);
@@ -74,4 +74,21 @@ test("Second turn attack and stage are separate alternatives", () => {
   assert.equal(edge(stage.G, stage.D, 170).toFixed(2), "8.45");
   assert.equal(stage.J.length, 7);
   assert.ok(!attack.J);
+});
+
+test("Walking Great Unclean One reaches both footprints despite the Achillus screen", () => {
+  const xy = ([y, x]) => [60 - x, y];
+  const centre = xy(walk.G[0]),
+    radius = 65 / 25.4;
+  assert.ok(xy(start.G[0])[0] + radius <= 18);
+  assert.equal(distance(start.G[0], walk.G[0]).toFixed(2), "6.84");
+  // The bottom edge of the natural and the closest corner of the near central footprint.
+  assert.ok(centre[0] > 19.04 && centre[0] < 26.08);
+  assert.equal((radius - (centre[1] - 13.68)).toFixed(2), "0.39");
+  assert.equal((radius - distance(centre, [22.01, 17.49])).toFixed(2), "0.30");
+  assert.equal(edge(walk.G, walk.B, 230).toFixed(2), "5.34");
+  assert.equal(distance(start.X[0], walk.X[0]).toFixed(2), "13.87");
+  assert.equal(edge(start.G, walk.X, 190).toFixed(2), "12.29");
+  assert.equal(edge(walk.G, walk.X, 190).toFixed(2), "5.45");
+  assert.equal(edge(fallback.G, fallback.X, 190).toFixed(2), "7.79");
 });

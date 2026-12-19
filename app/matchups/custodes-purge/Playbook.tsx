@@ -93,20 +93,18 @@ export function Playbook() {
           </p>
         </article>
         <article>
-          <h3>Keep 910 points in Deep Strike</h3>
+          <h3>Choose reserves before you know who goes first</h3>
           <p>
-            Start Be’lakor and the Lord on the board with Hounds, Screamers, led
-            Plaguebearers and Nurglings. Reserve the GUO, Skarbrand and six
-            Crushers with the Skullmaster. The GUO lands on the near centre
-            first if it fits. Even a failed charge should leave it doing useful
-            work.
+            Against two dreads pushing the centre, start the Great Unclean One
+            on the board with Be’lakor, the Lord, Hounds, Screamers, led
+            Plaguebearers and Nurglings. Reserve Skarbrand and the led Crushers
+            for 625 points. <a href="#guo">Measure the first move ↗</a>
           </p>
           <p>
-            If two dreads can flood centre and deny the 130 mm landing before
-            turn two, start the GUO behind the central ruin instead. Walk it up
-            with Be’lakor and reserve 625 points. If going second, Rapid Ingress
-            at the end of his second Movement phase can give Skarbrand a normal
-            move on your turn. Only do this if the position survives his
+            If the walls prevent that walk or you expect an open centre, reserve
+            the Great Unclean One too for 910 points. If going second, Rapid
+            Ingress at the end of his second Movement phase can give Skarbrand a
+            normal move on your turn. Only do this if the position survives his
             shooting and charges.
           </p>
         </article>

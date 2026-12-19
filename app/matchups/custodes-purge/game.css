@@ -460,3 +460,6 @@
   margin-top: 8px;
 }
 .hp .fr-examples{width:100%;padding:0}.hp .fr-examples article{padding:0;margin:0}.hp .fr-examples a:hover{text-decoration:none}.hp .fr-examples h3{color:white;font-size:20px;margin-top:6px;letter-spacing:-.025em}.hp .fr-examples p{color:#c5d3dc}.hp .fr-examples .fr-gallery{align-items:start}.hp .hp-tabs>a{padding:12px 0}.hp .unit-callout:hover rect{stroke-width:5px;stroke:white}
+.hp .hp-walk{display:grid;grid-template-columns:1.62fr 1fr;gap:16px;align-items:start}
+.hp .hp-walk svg{font-family:Arial,sans-serif}
+@media(max-width:740px){.hp .hp-walk{grid-template-columns:1fr}}
