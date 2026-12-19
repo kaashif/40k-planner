@@ -1,5 +1,6 @@
 "use client";
 import { UnitLabels } from "../../UnitLabels";
+import Tracks from "./Tracks";
 import Walk from "./Walk";
 import { Playbook } from "./Playbook";
 import Ranges, { gap, diameters as dims } from "./Ranges";
@@ -911,13 +912,19 @@ export default function Game() {
       <header>
         <Link href="/">← 40K FIELD NOTES</Link>
         <nav>
-          {["Board", "Threats", "Fights", "Score", "Profiles", "VODs"].map(
-            (t) => (
-              <a key={t} href={"#" + t.toLowerCase()}>
-                {t}
-              </a>
-            ),
-          )}
+          {[
+            "Tracks",
+            "Board",
+            "Threats",
+            "Fights",
+            "Score",
+            "Profiles",
+            "VODs",
+          ].map((t) => (
+            <a key={t} href={"#" + t.toLowerCase()}>
+              {t}
+            </a>
+          ))}
         </nav>
       </header>
       <div className="hp-title">
@@ -940,11 +947,13 @@ export default function Game() {
         </div>
       </div>
       <div className="hp-tabs">
-        <a href="#board">Game plan ↓</a> ·{" "}
+        <a href="#tracks">Two turn orders ↓</a> ·{" "}
+        <a href="#board">Alternative positions ↓</a> ·{" "}
         <a href="#guo">Great Unclean One · measured walk ↓</a> ·{" "}
         <a href="#go-turn">Turn two plan and ten annotated examples ↓</a> ·{" "}
         <a href="#threats">Enemy rules ↓</a>
       </div>
+      <Tracks />
       <Board />
       <div className="hp-note">
         Blue starts left. Each view is an alternative snapshot. Trajann joins

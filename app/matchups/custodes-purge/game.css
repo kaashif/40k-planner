@@ -586,3 +586,179 @@
     gap: 6px 12px;
   }
 }
+.hp section.rush {
+  border: 0;
+  margin: 0 0 28px;
+  padding: 0;
+}
+.hp .rush-start,
+.hp .rush-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.hp .rush-start {
+  background: #15222c;
+  border-radius: 14px;
+  overflow: hidden;
+  align-items: center;
+  border: 1px solid var(--edge);
+}
+.hp .rush-orders {
+  padding: 20px 28px 20px 8px;
+}
+.hp .rush-orders h2 {
+  font-size: clamp(24px, 3vw, 42px);
+}
+.hp .rush-orders p {
+  font-size: 16px;
+  margin: 16px 0;
+}
+.hp .rush-orders p:last-child {
+  color: var(--quiet);
+  font-size: 13px;
+}
+.hp .rush-frame {
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--card);
+}
+.hp .rush-frame .rush-map {
+  display: block;
+  position: relative;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  cursor: zoom-in;
+}
+.hp .rush-frame .rush-map:hover {
+  box-shadow: inset 0 0 0 2px var(--mint);
+}
+.hp .rush-map span {
+  position: absolute;
+  right: 5px;
+  top: 6px;
+  background: #10212fe0;
+  color: white;
+  border-radius: 6px;
+  padding: 3px 7px;
+  font-size: 17px;
+}
+.rush-text {
+  padding: 14px 18px;
+}
+.hp .rush-text p {
+  margin: 6px 0 0;
+}
+.hp .rush-text small {
+  color: var(--mint);
+}
+.hp .rush-columns > div {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 4;
+}
+.hp .rush-columns .rush-frame {
+  height: 100%;
+  border: 1px solid var(--edge);
+}
+.hp .rush-columns > div > h2 {
+  background: #76e5c8;
+  color: #0d2626;
+  padding: 10px 18px;
+  border-radius: 9px;
+  font-size: 25px;
+  margin: 18px 0 0;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.hp .rush-columns > div + div > h2 {
+  background: #ffc183;
+}
+.hp .rush-columns > div + div .rush-text small {
+  color: #ffc183;
+}
+.hp .rush-conditions {
+  margin: 15px 0;
+  border-left: 2px solid var(--mint);
+  padding: 5px 18px;
+  font-size: 14px;
+}
+.hp .rush-switch {
+  display: none;
+}
+.rush-modal {
+  margin: auto;
+  width: min(1080px, 96vw);
+  max-height: 96vh;
+  overflow: auto;
+  color: white;
+  background: #0c1820;
+  padding: 14px;
+  border: 1px solid #496678;
+  border-radius: 12px;
+}
+.rush-modal::backdrop {
+  background: #000b;
+}
+.rush-modal > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  gap: 14px;
+}
+.rush-large {
+  overflow: auto;
+}
+.rush-large svg {
+  min-width: 790px;
+  max-height: 72vh;
+}
+@media (max-width: 840px) {
+  .hp .rush-start,
+  .hp .rush-columns {
+    display: block;
+  }
+  .hp .rush-orders {
+    padding: 14px 18px;
+    border-top: 1px solid var(--edge);
+  }
+  .hp .rush-orders p {
+    font-size: 14px;
+    margin: 9px 0;
+  }
+  .hp .rush-columns .rush-other,
+  .hp .rush-columns > div > h2 {
+    display: none;
+  }
+  .hp .rush-columns .rush-active {
+    display: block;
+  }
+  .hp .rush-columns .rush-frame {
+    margin-bottom: 14px;
+  }
+  .hp .rush-switch {
+    display: flex;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    gap: 8px;
+    padding: 12px 0;
+    background: #0e1117;
+  }
+  .hp .rush-switch button {
+    flex: 1;
+    font-size: 16px;
+  }
+  .hp .rush-switch button:last-child[aria-pressed="true"] {
+    background: #ffc183;
+    border-color: #ffc183;
+  }
+  .rush-large svg {
+    max-height: none;
+  }
+}

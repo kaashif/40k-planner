@@ -1,3 +1,4 @@
+import { centreRush } from "../app/matchups/custodes-purge/rush.mjs";
 import { walkingOptions } from "../app/matchups/custodes-purge/routes.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -137,4 +138,61 @@ test("A forward Allarus screen blocks the first landing while leaving a second c
   assert.equal(edge(punish.K, punish.X, 160).toFixed(2), "6.20");
   assert.equal(edge(blocked.K, blocked.X, 160).toFixed(2), "7.50");
   assert.ok(distance(blocked.K[0], [21.55, 60 - 22.8]) < 50 / 25.4);
+});
+
+const tracks = centreRush(start);
+test("Rear screen denies every legal 40 mm centre in the first 11 inches", () => {
+  const { N, H } = tracks.deploy;
+  const radius = 40 / 50.8;
+  // A disk containing all four corners covers the whole rectangle. Use
+  // inscribed disks on the Hounds so this proof works for any rotation.
+  const cuts = [radius, 10, 13, 22.4, 31, 33, 35, 37, 44 - radius];
+  [...N, ...H].forEach((p, i) => {
+    const limit = 8 + radius + (i < 3 ? 40 : 35.5) / 50.8;
+    for (const x of [radius, 11])
+      for (const y of [cuts[i], cuts[i + 1]])
+        assert.ok(distance(p, [x, y]) <= limit, `uncovered corner ${x}, ${y}`);
+  });
+  for (const scene of Object.values(tracks)) {
+    assert.deepEqual(scene.N, N);
+    assert.deepEqual(scene.H, H);
+    for (const [unit, mm] of Object.entries({
+      H: 60,
+      P: 32,
+      G: 130,
+      B: 100,
+      L: 100,
+      S: 32,
+      K: 100,
+    })) {
+      if (scene[unit]) assert.ok(edge(scene[unit], [[3, 12]], mm + 40) > 8);
+    }
+  }
+});
+test("Centre rush routes, separation and Shadow links", () => {
+  const { deploy, first, reply, strike, escape, flip } = tracks;
+  const path = [deploy.X[0], [33, 14.25], [30.5, 14.5], reply.X[0]];
+  assert.equal(
+    path
+      .slice(1)
+      .reduce((n, p, i) => n + distance(path[i], p), 0)
+      .toFixed(2),
+    "14.79",
+  );
+  assert.equal(distance(deploy.Y[0], reply.Y[0]).toFixed(2), "14.77");
+  assert.equal(edge(reply.X, reply.G, 190).toFixed(2), "12.29");
+  assert.equal(distance(first.B[0], strike.B[0]).toFixed(2), "9.90");
+  assert.equal(edge(strike.X, strike.G, 190).toFixed(2), "5.57");
+  assert.equal(edge(strike.Y, strike.G, 230).toFixed(2), "9.75");
+  assert.equal(edge(strike.K, strike.X, 160).toFixed(2), "6.55");
+  assert.equal(edge(strike.K, strike.A, 140).toFixed(2), "6.28");
+  assert.equal(distance(deploy.G[0], escape.G[0]).toFixed(2), "6.82");
+  assert.equal(edge(escape.G, escape.X, 190).toFixed(2), "9.96");
+  assert.equal(distance(escape.B[0], flip.B[0]).toFixed(2), "8.89");
+  assert.ok(distance(flip.B[0], flip.K[0]) <= 6);
+  assert.equal(edge(flip.K, flip.Y, 200).toFixed(2), "6.58");
+  for (const board of Object.values(tracks)) {
+    assert.ok(edge(board.B, board.L, 200) <= 6);
+    if (board !== flip) assert.ok(edge(board.B, board.G, 230) <= 6);
+  }
 });

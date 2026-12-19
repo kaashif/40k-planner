@@ -31,13 +31,13 @@ export function ChoiceStrip({
     <div className="hp-choices">
       <div className="hp-choice-title">
         <div>
-          <small>Recommended plan · Layout A</small>
-          <h2>Hold the natural. Counter on one flank.</h2>
+          <small>Detailed board · alternative positions</small>
+          <h2>Test other deployments and threat ranges.</h2>
         </div>
         <p>
-          Start the Great Unclean One on foot. Reserve Skarbrand, the
-          Skullmaster and six Bloodcrushers. Choose a diagram for the position
-          you see.
+          These independent examples use the lower Scout screen and a deeper
+          Telemon. The <a href="#tracks">two rush tracks above</a> use the rear
+          screen.
         </p>
       </div>
       <div className="hp-branches">
