@@ -10,8 +10,35 @@
 <li><b>If he goes first,</b> check for space behind his attack, alongside it and on your own flank. Measure the entire 130 mm base against every screen. A standard Deep Strike needs more than 8″. A legal landing can still be an easy charge next turn.</li>
 <li><b>If you go first,</b> leave the Great Unclean One back when several units can reach the centre. A pickup after his turn brings him back after your round-two Command phase. The Plaguebearers need their own route onto your natural.</li>
 <li><b>If he reaches the screen,</b> check engagement after fighting. The Realm of Chaos can only lift unengaged units. Keep the countercharge if lifting would leave the corner undefended. <a target="_blank" href="https://wahapedia.ru/wh40k11ed/factions/chaos-daemons/">Daemonic Incursion rules</a></li></ul></section>
+<section id="charge"><h2>Can they charge home?</h2>
+<p>Eightbound at the forward corner can reach a model on the front lip. Flesh Hounds on the rear of the footprint are beyond their maximum. Measure again from the closest Goremonger, even if most of the unit is in the middle.</p>
+<p><a href="charge-lines.pdf" target="_blank">Print both charge maps</a> · <a href="charge-1.png" target="_blank">One roll</a> · <a href="charge-2.png" target="_blank">Full reroll</a></p>
+<label><input type="checkbox" id="rr"> Reroll a failed charge</label>
+<a id="zoom" href="charge-1.png" target="_blank"><img id="arcs" src="charge-1.png" alt="Charge probability lines from the forward corner and three Goremonger positions with +1 to charge"></a>
+<p>Both maps assume Unbridled Bloodlust. For extra clearance, these maps move the monsters slightly left compared with the overview above. Flesh Hounds start 5.6″ up from your edge, with their centres 5.85″, 7.35″, 8.85″, 10.35″ and 11.85″ from the left.</p>
+<h2>Measure your actual gap</h2>
+<p>Measure from the nearest enemy base or Rhino hull to the nearest point on your model before the movements listed. Another fraction of an inch can cost a full pip.</p>
+<label>Gap in inches <input id="dist" type="number" value="23.1" step=".1" min="0" max="75" style="font:inherit;width:6em;padding:5px"></label>　<label><input id="plus" type="checkbox" checked> +1 to charge in table</label>
+<div style="overflow-x:auto"><table style="width:100%;text-align:left;border-spacing:10px;font-variant-numeric:tabular-nums"><thead><tr><th>Attacker</th><th>80%+</th><th>50%+</th><th>Max</th><th>Chance</th></tr></thead><tbody id="rolls"></tbody></table></div>
+<p><small>Farthest whole-inch gaps meeting each threshold. Straight routes, full movement and legal charges assumed. The Rhino row includes 3″ disembarkation, 8″ movement and a D6″ Advance with Apoplectic Frenzy. A charge reroll costs another CP. No Advance reroll included. A 0% direct charge still allows contact through another target in the Fight phase.</small></p>
+<p><a href="https://wahapedia.ru/wh40k11ed/the-rules/core-rules/" target="_blank">Core rules</a> · <a href="https://wahapedia.ru/wh40k11ed/factions/world-eaters/" target="_blank">World Eaters</a> · <a href="https://wahapedia.ru/wh40k11ed/factions/world-eaters/Goremongers" target="_blank">Goremongers</a></p>
+<script>
+const byId=id=>document.getElementById(id);
+function updateOdds(){
+const bonus=Number(byId("plus").checked),reroll=byId("rr").checked,dist=byId("dist").valueAsNumber;
+const file=reroll?"charge-2.png":"charge-1.png";byId("zoom").href=file;byId("arcs").src=file;
+byId("rolls").innerHTML=[["Eightbound with full Scout",16],["Eightbound after Scouts, Exalted Eightbound or Slaughterbound",10],["Angron on foot",14],["Goremongers",9],["Khârn and Berzerkers from Rhino with Advance",null],["After all moves",0]].map(([name,m])=>{
+const moves=m===null?[12,13,14,15,16,17]:[m];
+function test(d){return moves.reduce((sum,move)=>{
+let pass=0;for(let i=1;i<=6;i++)for(let j=1;j<=6;j++)if(d<=move+Math.min(12,i+j+bonus))pass++;
+return sum+1-(1-pass/36)**(reroll?2:1)},0)/moves.length}
+function last(v){for(let n=29;n>=1;n--)if(test(n)+1e-9>=v)return n+"″"}
+return "<tr><td>"+name+"</td><td>"+last(.8)+"</td><td>"+last(.5)+"</td><td>"+last(.00001)+"</td><td>"+(dist>2&&dist<=75?(100*test(dist)).toFixed(1)+"%":"—")+"</td></tr>"}).join("")}
+document.querySelectorAll("#charge input").forEach(el=>el.oninput=updateOdds);updateOdds()
+</script></section>
 <h2>What competitive players did</h2><p>These games illustrate the decisions. None shows a turn-one switch across the table against World Eaters.</p>
 <section><h2>Michael Mann vs Imperial Knights · 2 December</h2><small>Art of War · War Room · members’ video</small>
+<p><a target="_blank" href="https://www.youtube.com/watch?v=OFZ7yFTKFgw&amp;t=6260s">1:44:20 · Final score</a> — Brian Jones’s Imperial Knights beat Michael Mann’s Daemons 85–70.</p>
 <ul><li><a target="_blank" href="https://www.youtube.com/watch?v=OFZ7yFTKFgw&amp;t=252s">4:12 · Deployment</a> — Be’lakor protects the corner group. <a target="_blank" href="https://www.youtube.com/watch?v=OFZ7yFTKFgw&amp;t=425s">7:05 · Turn order</a> — Mann explains the immediate pickup option going second.</li>
 <li><a target="_blank" href="https://www.youtube.com/watch?v=OFZ7yFTKFgw&amp;t=681s">11:21 · First decision</a> — Mann keeps the CP for a possible reroll.</li>
 <li><a target="_blank" href="https://www.youtube.com/watch?v=OFZ7yFTKFgw&amp;t=1592s">26:32 · After Knights turn two</a> — he spends 1 CP to lift the Great Unclean One and Lord of Change. <a target="_blank" href="https://www.youtube.com/watch?v=OFZ7yFTKFgw&amp;t=2146s">35:46 · After landing</a> — both stay on the same flank, with the Great Unclean One nearer the central ruin.</li></ul></section>
