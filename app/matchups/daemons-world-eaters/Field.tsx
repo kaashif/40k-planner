@@ -58,13 +58,13 @@ export default function Field() {
         <b>OPPONENT　 1,995 · Purge the Foe</b>
       </div>
       <div className="weTools weStudy">
+        <a href={study + "incursion.html"}>Daemonic Incursion · facing a rush ↗</a>
+        <a href={study + "rush.pdf"} target="_blank" rel="noreferrer">Rush deployment PDF ↗</a>
         <a href={study + "turn-one.png"} target="_blank" rel="noreferrer">Turn one · moves &amp; threat ranges ↗</a>
         <a href={study + "nurglings.png"} target="_blank" rel="noreferrer">Nurglings · both drop orders ↗</a>
         <a href={study + "turn-one.pdf"} target="_blank" rel="noreferrer">Turn one PDF ↗</a>
         <a href={study + "great-unclean-one.png"} target="_blank" rel="noreferrer">Great Unclean One · two centres ↗</a>
         <a href={study + "great-unclean-one.pdf"} target="_blank" rel="noreferrer">Two centres PDF ↗</a>
-        <a href={study + "uvv8ZZZS53A-270.jpg"} target="_blank" rel="noreferrer">DKHM40 · Daemons opening photo ↗</a>
-        <a href="https://www.youtube.com/watch?v=uvv8ZZZS53A&amp;t=270s" target="_blank" rel="noreferrer">World Eaters vs Daemons · 4m30s ↗</a>
         <a href="#prediction">Six cited predictions ↓</a>
         <a href={study}>Film study · 41 games ↗</a>
         <a href={study + "#study"}>Findings</a>
