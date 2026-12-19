@@ -6,6 +6,9 @@ import Ranges, { gap, diameters as dims } from "./Ranges";
 import { useState } from "react";
 import Link from "next/link";
 import positions from "./positions.json";
+import { walkingOptions } from "./routes.mjs";
+import { RouteMarks, ChoiceStrip, routeCaption } from "./Choices";
+const boards = [...positions, ...walkingOptions(positions)];
 import { roster, core, mission, gdm, gw, warp, golden } from "./roster";
 const labels: Record<string, string> = {
   B: "Be’lakor",
@@ -64,14 +67,15 @@ const steps = [
     "The Crushers stay in reserve for round three. Check for Vigil Unending, intervention and the Achillus countercharge before choosing the trade. Skip the attack if the Allarus cannot threaten your score.",
   ],
   [
-    "Walk · deploy",
+    "Deployment",
     "Start the Great Unclean One on the board",
     "Choose this before rolling for first turn. Keep 625 points in reserve. Centre the 130 mm base 13.75″ from your own short edge and 17.25″ from the top long edge, blue on the left.",
     "Be’lakor shifts back to (10, 20.5). Select Wreathed. The Great Unclean One is 0.43″ from him. A gun directly opposite on the red line needs to close 7.69″. Check actual sight lines.",
-    "The Achillus starts at (43.35, 13.55) here, 26.09″ away. A 6″ Advance and 12″ charge can reach in open ground. Allarus cannot walk and charge this far, even with an Advance. Check for a Telemon on the line too.",
+    "The Achillus shown needs a 6″ Advance and a 12″ charge. Allarus cannot reach the Great Unclean One on foot. Check for a Telemon on the line.",
+    "Put Hounds on home and Sloppity’s squad above the monsters. Keep Screamers low. Nurglings start 8.46″ off red to block the Witchseekers’ Scout. If the Sisters cannot threaten anything, screen your backfield instead of offering 3 VP.",
   ],
   [
-    "Walk · turn one",
+    "Dread at the gap",
     "Cross the light wall after he moves",
     "An Achillus advances 13.87″ to (29.5, 14.25) on a 5+. It stops 12.29″ from your starting base. After his turn check that the route still clears every enemy by more than 2″.",
     "Move the Great Unclean One 6.84″ to (20.45, 15.85), then move Be’lakor 1.75″ forward. The link is now 5.34″. The Achillus is 5.45″ away, close enough to shoot and threaten a very short charge next turn.",
@@ -83,6 +87,41 @@ const steps = [
     "If you reserved him, check again after the opponent’s second move. Here only the Achillus has advanced. The double hold is 5.45″ from it, illegal even with Denizens.",
     "The base at (21.30, 22.35) touches the near centre and is 7.79″ from the dread. It needs a legal 6″ setup such as 1 CP Denizens. Plaguebearers cover your natural. This narrow slot is lost if he pushes farther.",
     "If every centre slot is blocked, stay on your natural. Bring the Great Unclean One in behind your line with a walk next turn, or keep him for round three. Send Skarbrand at the exposed screen or take the opposite expansion if it is weak.",
+  ],
+  [
+    "I go first",
+    "Take the natural and keep the monsters together",
+    "Move three Plaguebearers around the upper wall onto your natural. The furthest moves 3.89″. Keep Sloppity behind them. They need to survive until your next Command phase to make it sticky.",
+    "I would give up the 3 VP here if his dreads threaten the triangle. Keep the Great Unclean One, Be’lakor and the Lord back under Wreathed. The upper Allarus need a combined 16″ from Advance and charge to reach the Plaguebearers.",
+    "If unengaged, pull Nurglings back 4.75″ in your Movement phase. They remain vulnerable. Slide Screamers 5.5″ along the lower flank if the tank cannot see them. Leave Hounds screening home.",
+  ],
+  [
+    "Open centre",
+    "Take both if he stays back",
+    "If he goes first and keeps his counterattack back, use the same Plaguebearer move. Walk the Great Unclean One 6.84″ onto both footprints. Check the actual wall corners before moving.",
+    "Follow with Be’lakor 1.75″. The link ends at 5.34″. The Lord stays put. From the starting positions shown, the Achillus is 19.28″ from the Great Unclean One and needs an 11+ after a normal move. An Advance can shorten that.",
+    "Score 3 for centre this turn. If both objectives survive his reply, score 10 at the end of your next Command phase. If a dread and Trajann both have short charges, choose They push instead.",
+  ],
+  [
+    "They push",
+    "Give up centre and keep the countercharge",
+    "Here the Achillus moves 8.81″ and Trajann’s unit follows through the ruins. Leave the Great Unclean One at its starting point. The dashed base is the tempting double hold.",
+    "After normal moves the dread needs 9+ into the starting spot or 3+ into the double hold. Trajann goes from out of reach to a possible 6+. These are open-ground minimums. He can still spend CP to Advance and charge.",
+    "Tag the natural with three Plaguebearers. The dread is 14.45″ away from them, so expect a fight. Keep Sloppity within 6″ of eligible infantry at the start of the Fight phase. Dreads are excluded. Save a landing lane above them.",
+  ],
+  [
+    "Counterattack",
+    "Punish an isolated Achillus",
+    "Turn two after holding back. In this example the Achillus advanced alone. Walk the Great Unclean One onto both objectives and follow with Be’lakor. Check enemy support before committing. Use Nurgle’s Rot on the dread if it is still there at the end of Movement.",
+    "Spend 1 CP on Denizens if needed. Drop Skarbrand at (29.50″, 4.90″), 6.20″ from the dread. He needs 7+ along the clear upper lane. Keep 1 CP to reroll. The Great Unclean One still contests centre if the charge fails.",
+    "Use the Lord on a separate threat if visible. If that support advances into the lane, reconsider the drop. Keep the led Bloodcrushers for round three unless all seven bases fit and the second charge changes the score.",
+  ],
+  [
+    "Drop blocked",
+    "Use the near triangle as a second landing",
+    "The upper Allarus moved 6.75″. The crossed-out drop is 4.30″ from them. Denizens cannot rescue it. Check this before moving the Great Unclean One or spending CP.",
+    "Against the same isolated dread, Skarbrand fits on the near triangle at (21.75″, 21.55″). He is 7.50″ away. Spend 1 CP for Denizens unless Warp Rifts applies. Roll 8+. His base overlaps centre even if he misses.",
+    "If both lanes are screened or Trajann can intervene, keep the natural and save Skarbrand for round three or a safe flank. If the Great Unclean One started in reserve, use Reserve fallback below. Shooting the screen comes too late for arrivals this turn.",
   ],
 ];
 const clips = [
@@ -132,12 +171,12 @@ function Board() {
   const [showNames, toggle] = useState(true);
   const [split, selectSplit] = useState("");
   const singles = split === "T" ? ["Trajann", "1", "2"] : ["1", "2", "3"];
-  const [step, move] = useState(0),
+  const [step, move] = useState(5),
     [mode, layer] = useState("Scout"),
     [flip, rotate] = useState(false),
-    [selected, pick] = useState("B");
+    [selected, pick] = useState("G");
   const [points, set] = useState<number[][]>([]);
-  const here = { ...positions[step] } as Record<string, number[][]>;
+  const here = { ...boards[step] } as Record<string, number[][]>;
   if (split) {
     const squad = here[split];
     delete here[split];
@@ -169,34 +208,41 @@ function Board() {
         "Wreathed",
         "Screen",
         "Clear",
-        "Wreathed",
+        "Scout",
         "Clear",
         "Clear",
-      ][i],
+      ][i] ?? "Plan",
     );
-    pick(["B", "P", "B", "G", "K", "G", "G", "G"][i]);
+    pick(["B", "P", "B", "G", "K", "G", "G", "G", "P", "G", "G", "K", "K"][i]);
   }
   return (
     <section id="board" className="hp-main">
+      <ChoiceStrip step={step} select={chooseStep} steps={steps} />
       <div className="hp-board">
         <div className="hp-controls">
           <button aria-pressed={showNames} onClick={() => toggle(!showNames)}>
             Names
           </button>
-          {["Scout", "Wreathed", "Charge", "Screen", "Ruler", "Clear"].map(
-            (v) => (
-              <button
-                key={v}
-                aria-pressed={mode === v}
-                onClick={() => {
-                  layer(v);
-                  set([]);
-                }}
-              >
-                {v}
-              </button>
-            ),
-          )}
+          {[
+            ...(step >= 8 ? ["Plan"] : []),
+            "Scout",
+            "Wreathed",
+            "Charge",
+            "Screen",
+            "Ruler",
+            "Clear",
+          ].map((v) => (
+            <button
+              key={v}
+              aria-pressed={mode === v}
+              onClick={() => {
+                layer(v);
+                set([]);
+              }}
+            >
+              {v}
+            </button>
+          ))}
           <button
             onClick={() => {
               rotate(!flip);
@@ -243,6 +289,7 @@ function Board() {
                 preserveAspectRatio="none"
               />
             </g>
+            {mode === "Plan" && <RouteMarks step={step} flip={flip} />}
             {list.flatMap(([key, pts]) =>
               pts.map(([x, y], j) => {
                 const [a, b] = path(x, y),
@@ -417,17 +464,19 @@ function Board() {
               : points.length
                 ? "Tap the end point"
                 : "Tap any two points to measure in inches"
-            : mode === "Charge"
-              ? "12″ from " +
-                name("BLHPNSGKJ".includes(active) ? active : "B") +
-                " · enemy must reach the line to try a 12 before modifiers"
-              : mode === "Scout"
-                ? "8″ from Nurgling bases · Scouts must finish outside"
-                : mode === "Screen"
-                  ? "8″ Deep Strike exclusion per friendly base · Check the full enemy base"
-                  : mode === "Wreathed"
-                    ? "If Wreathed is active, each shooter must reach the 18″ line of its target · Check the 6″ link"
-                    : "44 × 60 inches · Select a base to identify it"}
+            : mode === "Plan"
+              ? routeCaption[step]
+              : mode === "Charge"
+                ? "12″ from " +
+                  name("BLHPNSGKJ".includes(active) ? active : "B") +
+                  " · enemy must reach the line to try a 12 before modifiers"
+                : mode === "Scout"
+                  ? "8″ from Nurgling bases · Scouts must finish outside"
+                  : mode === "Screen"
+                    ? "8″ Deep Strike exclusion per friendly base · Check the full enemy base"
+                    : mode === "Wreathed"
+                      ? "If Wreathed is active, each shooter must reach the 18″ line of its target · Check the 6″ link"
+                      : "44 × 60 inches · Select a base to identify it"}
         </div>
         <div className="hp-legend">
           {list.map(([k]) => (
@@ -438,20 +487,9 @@ function Board() {
         </div>
       </div>
       <aside>
-        <div className="hp-tabs">
-          {steps.map(([s], i) => (
-            <button
-              key={s}
-              aria-pressed={step === i}
-              onClick={() => chooseStep(i)}
-            >
-              {s}
-            </button>
-          ))}
-        </div>
-        <div className="hp-intel">
+        <div className="hp-intel" aria-live="polite">
           <small>
-            0{step + 1} / 0{steps.length} &nbsp; · &nbsp;{" "}
+            {steps[step][0]} &nbsp; · &nbsp;{" "}
             {step === 0
               ? "24 models on board"
               : step === 5
@@ -511,8 +549,38 @@ function Board() {
           </strong>
         </div>
       </aside>
+      <details className="hp-variants">
+        <summary>
+          Alternative diagrams · reserve 910 points or test the contested walk
+        </summary>
+        <div className="hp-tabs">
+          {[0, 1, 2, 3, 4, 7, 6].map((i) => (
+            <button
+              key={i}
+              aria-pressed={step === i}
+              onClick={() => {
+                chooseStep(i);
+                document.getElementById("board")?.scrollIntoView();
+              }}
+            >
+              {steps[i][0]}
+            </button>
+          ))}
+        </div>
+        <p>
+          Choose reserves before the first turn roll. The first six views here
+          start the Great Unclean One off the board. Dread at the gap shows why
+          a legal walk can still be a bad trade.
+        </p>
+      </details>
       <Walk choose={chooseStep} />
-      <Ranges board={here} active={active} name={name} step={step} />
+      <Ranges
+        board={here}
+        active={active}
+        name={name}
+        step={step}
+        title={steps[step][0]}
+      />
     </section>
   );
 }
@@ -872,6 +940,7 @@ export default function Game() {
         </div>
       </div>
       <div className="hp-tabs">
+        <a href="#board">Game plan ↓</a> ·{" "}
         <a href="#guo">Great Unclean One · measured walk ↓</a> ·{" "}
         <a href="#go-turn">Turn two plan and ten annotated examples ↓</a> ·{" "}
         <a href="#threats">Enemy rules ↓</a>
@@ -879,11 +948,11 @@ export default function Game() {
       <Board />
       <div className="hp-note">
         Blue starts left. Each view is an alternative snapshot. Trajann joins
-        the pair here. The attack example moves the upper Allarus. The walking
-        and fallback examples change the Achillus position. Remeasure against
-        actual moves. Rotate for the opposite side. Leader lines point to the
-        attached character in led squads. Switch Names off to inspect bases. The
-        ruler measures points, not movement legality.{" "}
+        the pair here. The diagrams show alternative Custodes moves. Surviving
+        support units are shown in place. Recheck Scout moves and casualties.
+        Remeasure against actual moves. Rotate for the opposite side. Leader
+        lines point to the attached character in led squads. Switch Names off to
+        inspect bases. The ruler measures points, not movement legality.{" "}
         <a
           href={
             (process.env.NEXT_PUBLIC_BASE_PATH ?? "") +

@@ -1,3 +1,4 @@
+import { walkingOptions } from "../app/matchups/custodes-purge/routes.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
@@ -91,4 +92,49 @@ test("Walking Great Unclean One reaches both footprints despite the Achillus scr
   assert.equal(edge(start.G, walk.X, 190).toFixed(2), "12.29");
   assert.equal(edge(walk.G, walk.X, 190).toFixed(2), "5.45");
   assert.equal(edge(fallback.G, fallback.X, 190).toFixed(2), "7.79");
+});
+
+const [wait, open, push, punish, blocked] = walkingOptions([
+  deploy,
+  hold,
+  press,
+  stage,
+  attack,
+  start,
+  walk,
+  fallback,
+]);
+test("The walking plan preserves the aura and makes the exposed charge harder by holding back", () => {
+  for (const board of [wait, open, push, punish, blocked]) {
+    assert.ok(edge(board.B, board.G, 230) < 6);
+    assert.ok(edge(board.B, board.L, 200) < 6);
+    assert.ok(Math.max(...board.P.map((p, i) => distance(p, start.P[i]))) < 4);
+  }
+  assert.equal(edge(open.G, open.X, 190).toFixed(2), "19.28");
+  assert.equal(edge(push.G, push.X, 190).toFixed(2), "17.32");
+  assert.equal(edge(open.G, push.X, 190).toFixed(2), "10.49");
+  assert.equal(edge(push.P, push.X, 92).toFixed(2), "14.45");
+  assert.ok(distance(start.X[0], push.X[0]) < 9);
+  push.T.forEach((p, i) => assert.ok(distance(p, start.T[i]) <= (i ? 7 : 8)));
+});
+test("A forward Allarus screen blocks the first landing while leaving a second charge", () => {
+  for (const board of [blocked, punish]) {
+    for (const [id, mm] of Object.entries({
+      A: 40,
+      D: 40,
+      T: 40,
+      X: 60,
+      Y: 100,
+      C: 150,
+      W: 32,
+      Q: 32,
+      R: 32,
+    })) {
+      assert.ok(edge(board.K, board[id], 100 + mm) > 6, id);
+    }
+  }
+  assert.equal(edge(punish.K, blocked.A, 140).toFixed(2), "4.30");
+  assert.equal(edge(punish.K, punish.X, 160).toFixed(2), "6.20");
+  assert.equal(edge(blocked.K, blocked.X, 160).toFixed(2), "7.50");
+  assert.ok(distance(blocked.K[0], [21.55, 60 - 22.8]) < 50 / 25.4);
 });
