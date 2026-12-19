@@ -209,3 +209,54 @@
 .weGaps p {
   font-size: 13px;
 }
+.weField nav {
+  grid-template-columns: repeat(5, 1fr);
+}
+.weBand {
+  color: #98ebd5;
+  font-size: 12px;
+}
+.weField .weRisk {
+  margin-top: 12px;
+}
+.weRisk table {
+  width: 100%;
+  min-width: 335px;
+  font-size: 13px;
+  text-align: right;
+  margin: 12px 0;
+  font-variant-numeric: tabular-nums;
+}
+.weRisk th,
+.weRisk td {
+  padding: 8px 3px;
+  border-bottom: 1px solid #394556;
+}
+.weRisk :is(th, td):first-child {
+  text-align: left;
+}
+.weRisk .weTools,
+#broadcasts .weTools {
+  margin-top: 12px;
+}
+#broadcasts {
+  margin: 20px 0;
+}
+.weClips {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 12px 0;
+}
+@media (max-width: 620px) {
+  .weClips {
+    grid-template-columns: 1fr;
+  }
+  .weRisk table {
+    font-size: 11px;
+    min-width: 290px;
+  }
+  .weField nav button {
+    font-size: 11px;
+  }
+}

@@ -1,4 +1,6 @@
 "use client";
+import Film from "./Film";
+import { Pressure, Envelope, tips } from "./Pressure";
 import Link from "next/link";
 import { useState } from "react";
 import { units, steps, at, closest } from "./board";
@@ -16,8 +18,9 @@ const objectives: [[number, number, string], ...[number, number, string][]] = [
   [33.2, 26.5, "C"],
 ];
 export default function Field() {
-  const [step, go] = useState(0),
-    [id, pick] = useState("N"),
+  const [step, go] = useState(4),
+    [reach, change] = useState(29),
+    [id, pick] = useState("G"),
     [range, ring] = useState(0),
     [points, set] = useState<number[][]>([]),
     [ruler, measure] = useState(false),
@@ -50,16 +53,16 @@ export default function Field() {
         <b>OPPONENT　 1,995 · Purge the Foe</b>
       </div>
       <nav>
-        {steps.map((s, i) => (
+        {[4, 0, 1, 2, 3].map((i, j) => (
           <button
-            key={s.title}
+            key={steps[i].title}
             aria-pressed={step === i}
             onClick={() => {
               go(i);
-              select(s.focus);
+              select(steps[i].focus);
             }}
           >
-            <small>0{i + 1}</small> {s.title}
+            <small>0{j + 1}</small> {steps[i].title}
           </button>
         ))}
       </nav>
@@ -83,6 +86,28 @@ export default function Field() {
               {zoom ? "Fit" : "Zoom +"}
             </button>
           </div>
+          {step === 4 && (
+            <div className="weTools weBand">
+              <span>Threat from any blue edge</span>
+              {[0, 22, 26, 28, 29].map((n, i) => (
+                <button
+                  key={n}
+                  aria-pressed={n === reach}
+                  onClick={() => change(n)}
+                >
+                  {
+                    [
+                      "Off",
+                      "Exalted 22″",
+                      "Angron 26″",
+                      "Scouts 28″",
+                      "Rhino 29″",
+                    ][i]
+                  }
+                </button>
+              ))}
+            </div>
+          )}
           <div className="weScroll">
             <svg
               className="weBoard"
@@ -149,6 +174,7 @@ export default function Field() {
                 strokeWidth=".12"
                 strokeDasharray=".5 .3"
               />
+              {step === 4 && reach > 0 && <Envelope reach={reach} />}
               {range > 0 && (
                 <g opacity=".67">
                   {bases.map(([x, y, w, h], i) => (
@@ -168,7 +194,7 @@ export default function Field() {
               )}
               {units.map((u) => {
                 const b = at(u, step),
-                  a = at(u, step === 3 ? 2 : 0);
+                  a = at(u, step === 3 ? 2 : step === 4 ? 4 : 0);
                 if (!b.length) return null;
                 const [x, y] = b[0],
                   us = !u.enemy,
@@ -177,16 +203,19 @@ export default function Field() {
                 const cx = b.reduce((v, d) => v + d[0], 0) / b.length,
                   cy = b.reduce((v, d) => v + d[1], 0) / b.length;
                 const large = b.length === 1 && b[0][2] >= 80;
-                const ly = large
-                  ? cy
-                  : cy +
-                    (u.id === "P"
-                      ? 3.25
-                      : u.id === "M" || u.id === "D"
-                        ? -2.45
-                        : us
-                          ? 2.1
-                          : -1.95);
+                const ly =
+                  step === 4 && us && !large && cy > 36
+                    ? cy - (u.id === "P" ? 2.6 : 2.3)
+                    : large
+                      ? cy
+                      : cy +
+                        (u.id === "P"
+                          ? 3.25
+                          : u.id === "M" || u.id === "D"
+                            ? -2.45
+                            : us
+                              ? 2.1
+                              : -1.95);
                 return (
                   <g
                     key={u.id}
@@ -320,7 +349,9 @@ export default function Field() {
               </b>
             ) : (
               <>
-                H · Home　 C · Centre　 E · Expansion{" "}
+                {step === 4 && reach
+                  ? `Mint · beyond ${reach}″ from the blue zone. Keep the whole base inside.`
+                  : "H · Home　 C · Centre　 E · Expansion"}
                 <span>Your long edge ↑</span>
               </>
             )}
@@ -329,49 +360,53 @@ export default function Field() {
             <h2>{phase.headline}</h2>
             <p>{phase.body}</p>
           </article>
-          <div className="weGaps">
-            <h3>Closest base gaps · {phase.title}</h3>
-            {[
-              [
-                ["E1", "N"],
-                ["E1", "G"],
-                ["E2", "P"],
-                ["A", "T"],
-              ],
-              [
-                ["A", "B"],
-                ["E2", "P"],
-                ["G", "B"],
-                ["B", "T"],
-              ],
-              [
-                ["A", "P"],
-                ["E2", "P"],
-                ["A", "T"],
-                ["A", "B"],
-              ],
-              [
-                ["T", "A"],
-                ["B", "A"],
-                ["G", "A"],
-                ["T", "E2"],
-              ],
-            ][step].map(([a, b]) => (
-              <button key={a + b} onClick={() => select(a)}>
-                {a} → {b}　<strong>{closest(a, b, step).toFixed(2)}″</strong>
-              </button>
-            ))}
-            <p>
-              {
+          {step === 4 ? (
+            <Pressure id={id} select={select} />
+          ) : (
+            <div className="weGaps">
+              <h3>Closest base gaps · {phase.title}</h3>
+              {[
                 [
-                  "E1 starts just over 9″ from the screen. A straight 6″ Scout would finish inside the forbidden 8″. E2 has room to Scout, so guard the expansion.",
-                  "This view assumes neither Eightbound unit pushed forward. If E2 scouted, subtract its actual progress before risking the Plaguebearers. Be’lakor flies 9.67″ over the barricade.",
-                  "Angron is barely outside 12″ of the Plaguebearers here. E2 needs 11+ before modifiers. Remeasure on the table. Round gaps up to a whole inch for the roll before modifiers. Check the actual charge path through the ruins.",
-                  "The Bloodthirster flies 9.31″ over the barrier. Recheck the roll and room for the oval at the far end. A straight gap alone cannot guarantee a legal charge.",
-                ][step]
-              }
-            </p>
-          </div>
+                  ["E1", "N"],
+                  ["E1", "G"],
+                  ["E2", "P"],
+                  ["A", "T"],
+                ],
+                [
+                  ["A", "B"],
+                  ["E2", "P"],
+                  ["G", "B"],
+                  ["B", "T"],
+                ],
+                [
+                  ["A", "P"],
+                  ["E2", "P"],
+                  ["A", "T"],
+                  ["A", "B"],
+                ],
+                [
+                  ["T", "A"],
+                  ["B", "A"],
+                  ["G", "A"],
+                  ["T", "E2"],
+                ],
+              ][step].map(([a, b]) => (
+                <button key={a + b} onClick={() => select(a)}>
+                  {a} → {b}　<strong>{closest(a, b, step).toFixed(2)}″</strong>
+                </button>
+              ))}
+              <p>
+                {
+                  [
+                    "E1 starts just over 9″ from the screen. A straight 6″ Scout would finish inside the forbidden 8″. E2 has room to Scout, so guard the expansion.",
+                    "This view assumes neither Eightbound unit pushed forward. If E2 scouted, subtract its actual progress before risking the Plaguebearers. Be’lakor flies 9.67″ over the barricade.",
+                    "Angron is barely outside 12″ of the Plaguebearers here. E2 needs 11+ before modifiers. Remeasure on the table. Round gaps up to a whole inch for the roll before modifiers. Check the actual charge path through the ruins.",
+                    "The Bloodthirster flies 9.31″ over the barrier. Recheck the roll and room for the oval at the far end. A straight gap alone cannot guarantee a legal charge.",
+                  ][step]
+                }
+              </p>
+            </div>
+          )}
         </section>
         <aside>
           <article aria-live="polite">
@@ -381,7 +416,7 @@ export default function Field() {
             <h2>
               {id} · {active.name}
             </h2>
-            <p>{active.note}</p>
+            <p>{step === 4 ? (tips[id] ?? active.note) : active.note}</p>
             {bases.length > 0 && (
               <>
                 <div className="weTools">
@@ -430,6 +465,42 @@ export default function Field() {
           ))}
         </aside>
       </div>
+      {step === 4 && (
+        <div className="weNotes">
+          <article>
+            <small>01　 /　 BEFORE DEPLOYMENT</small>
+            <h2>Check the infiltrators</h2>
+            <p>
+              If Goremongers start near home, the mint area alone will not
+              protect you. Measure more than 21″ from them, or screen that lane.
+              They move 9″ before a 12″ charge. Leave room for 6″ pile-ins and
+              consolidations if Rage-fuelled Invigoration is active.
+            </p>
+          </article>
+          <article>
+            <small>02　 /　 BEFORE SCOUTS</small>
+            <h2>Protect the right flank</h2>
+            <p>
+              Place the Nurglings on the right only if legal. With all three
+              where shown, every Scout endpoint close enough to threaten the
+              Plaguebearers is inside their 8″ exclusion. Use N → 8″ to inspect
+              it. They can die for 3 VP. If the Rhino moves right, avoid that
+              lane too.
+            </p>
+          </article>
+          <article>
+            <small>03　 /　 YOUR FIRST TURN</small>
+            <h2>Accept a slower start</h2>
+            <p>
+              Keep the monsters back until you know who goes first. Use Wreathed
+              against the Forgefiends. Send Screamers to the expansion if safe
+              or Advance the led infantry. Hold the centre push if it would cost
+              a monster. Turn order examples 03–05 use the original setup.
+            </p>
+          </article>
+        </div>
+      )}
+      <Film />
       <div className="weNotes">
         <article>
           <small>TAKE AND HOLD</small>

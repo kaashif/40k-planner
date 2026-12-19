@@ -210,6 +210,27 @@ export const steps = [
       T: [33.2, 32.8],
     },
   },
+  {
+    title: "On the line",
+    focus: "G",
+    headline: "Protect the monsters in the deep left corner",
+    body: "Use this setup before the first-turn roll if he crowds the line. Put the big bases behind home, clear of the 14″ step. Leave the right wing deep. The Nurglings are an optional sacrifice to limit Scouts. You give up an easy turn-one centre in exchange for a counterattack.",
+    moves: {
+      A: [40.8, 14 - 100 / 50.8],
+      E1: [9, 8 - 40 / 50.8],
+      E2: [48.7, 14 - 40 / 50.8],
+      R: [3, 8 - 120 / 50.8],
+      F1: [9, 2.6],
+      L1: [14.8, 8 - 50 / 50.8],
+      L2: [56.6, 14 - 50 / 50.8],
+      X1: [31.2, 14 - 50 / 50.8],
+      X2: [19.6, 8 - 40 / 50.8],
+      B: [8.35, 41.7],
+      G: [3.1, 41.25],
+      T: [13.8, 41.9],
+      S: [55.2, 43.15],
+    },
+  },
 ] as {
   title: string;
   focus: string;
@@ -218,6 +239,14 @@ export const steps = [
   moves: Record<string, number[]>;
 }[];
 export function at(u: Unit, i: number): Base[] {
+  if (i === 4) {
+    if (u.id === "N") return group(46, 25, 40, 3, 3, 3.4);
+    if (u.id === "P") return group(46, 41.8, 32, 11, 6, 1.38);
+    if (u.id === "H")
+      return Array.from({ length: 5 }, (_, j) =>
+        base(5.9 + j * 1.65, 37.85, 35.5, 60),
+      );
+  }
   const to = steps[i].moves[u.id];
   return to
     ? u.b.map(([x, y, w, h]) =>
@@ -227,11 +256,11 @@ export function at(u: Unit, i: number): Base[] {
 }
 
 // Open-ground gap between the closest two bases, with a rectangular Rhino hull.
-export function closest(a: string, b: string, step: number) {
+export function closest(a: string, b: string, step: number, targetStep = step) {
   const bases = (id: string) =>
     at(
       units.find((u) => u.id === id)!,
-      step,
+      id === b ? targetStep : step,
     );
   let best = Infinity;
   for (const [x, y, w, h] of bases(a))
@@ -255,4 +284,36 @@ export function closest(a: string, b: string, step: number) {
       best = Math.min(best, d);
     }
   return best;
+}
+
+// Lower bound to ANY point of the opposing zone. A circle enclosing each
+// oval slightly overstates enemy reach. Distances are measured to base edges.
+export function lineGap(id: string, step: number) {
+  const u = units.find((u) => u.id === id)!;
+  return Math.min(
+    ...at(u, step).map(
+      ([x, y, w, h]) =>
+        Math.min(y - 8, Math.hypot(Math.max(0, 30 - x), y - 14)) -
+        Math.max(w, h) / 50.8,
+    ),
+  );
+}
+export function odds(
+  distance: number,
+  move: number,
+  bonus: number,
+  reroll: boolean,
+  advance = false,
+) {
+  let total = 0;
+  for (let d = 1; d <= 6; d++) {
+    const gap = distance - move - (advance ? d : 0);
+    let wins = 0;
+    for (let i = 1; i <= 6; i++)
+      for (let j = 1; j <= 6; j++)
+        if (gap <= 12 + 1e-8 && i + j + bonus >= gap - 1e-8) wins++;
+    const p = wins / 36;
+    total += reroll ? p * (2 - p) : p;
+  }
+  return total / 6;
 }
