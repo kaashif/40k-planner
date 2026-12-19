@@ -58,6 +58,7 @@ export default function Field() {
         <b>OPPONENT　 1,995 · Purge the Foe</b>
       </div>
       <div className="weTools weStudy">
+        <a href={study + "incursion.html#landings"}>Great Unclean One · drops and countercharges ↗</a>
         <a href={study + "incursion.html#charge"}>Home charges · 50% and 80% lines ↗</a>
         <a href={study + "incursion.html"}>Daemonic Incursion · facing a rush ↗</a>
         <a href={study + "rush.pdf"} target="_blank" rel="noreferrer">Rush deployment PDF ↗</a>

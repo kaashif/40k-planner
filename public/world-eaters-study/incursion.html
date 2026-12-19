@@ -1,10 +1,39 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Daemonic Incursion • Facing a rush</title>
 <style>*{box-sizing:border-box}body{background:#101924;color:#eaf2f5;margin:auto;max-width:1120px;font:18px/1.55 system-ui;padding:26px}a{color:#6ce1c7;text-underline-offset:4px}h1{font-size:clamp(32px,5vw,58px);line-height:1.1;margin:18px 0}h2{font-size:25px;margin:32px 0 10px}li{margin:10px 0}img{width:100%;border-radius:8px;display:block;margin:12px 0}section{padding:0 0 18px;border-bottom:1px solid #355065}small{color:#bbccd7}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,355px),1fr));gap:20px}p{max-width:85ch}</style>
-<a href="../">← Planner</a>　 <a href="rush.pdf" target="_blank">Open PDF</a>
+<a href="../">← Planner</a>　 <a href="great-unclean-one-rush.pdf" target="_blank">Open five-page turn guide</a>
 <h1>Daemonic Incursion against a rush</h1>
 <small>Sweeping Engagement · Take and Hold vs Purge the Foe · December 2026</small>
 <p><b>Protect the monsters first.</b> Expect every World Eaters threat to press forward. Keep the Bloodthirster available to countercharge. Decide who to pick up only after measuring where they could return.</p>
-<a href="rush.png" target="_blank"><img src="rush.png" alt="Left flank Nurglings screen, corner deployment and likely World Eaters pressure directions"></a>
+<section id="landings">
+<h2>Where can the Great Unclean One land?</h2>
+<p><b>Check the right Eightbound and the solo Slaughterbound first.</b> In the full rush below, they screen your natural even at 6″. If they stop short, test the outside corner. Neither example leaves a landing on a centre. Green and yellow shading shows where the <b>centre of the 130 mm base</b> fits.</p>
+<style>
+#landings{scroll-margin-top:1rem}#landings button{padding:11px 14px;border-radius:8px;font:600 16px system-ui;background:#21364a;color:#eaf2f5;border:1px solid #547084;cursor:pointer}#landings button[aria-pressed=true]{background:#6ce1c7;color:#102940}#landings button:focus-visible{outline:3px solid #ffc64d;outline-offset:2px}
+#scenarios{display:flex;flex-wrap:wrap;gap:9px}#scenarioNote{min-height:3em;margin-bottom:8px}#landings summary{cursor:pointer;color:#6ce1c7}
+</style>
+<div id="scenarios" role="group" aria-label="Compare turn plans"><button type="button" aria-pressed="true">Full rush</button><button type="button" aria-pressed="false">Right flank stops short</button><button type="button" aria-pressed="false">You go first</button><button type="button" aria-pressed="false">Countercharge</button></div>
+<p id="scenarioNote" aria-live="polite">If the Jakhals leave, try his home at 49″ across and 39¾″ up. If he screens it, check his natural or return on the left to support the countercharge.</p>
+<a target="_blank" href="landing-1.png" id="landingZoom"><img id="landingView" width="1840" style="height:auto" src="landing-1.png" alt="Great Unclean One landing areas after a full rush"></a>
+<a href="great-unclean-one-rush.pdf" target="_blank">Print all four maps and the turn guide</a> · <a href="landing-1.png" target="_blank" id="landingOpen">Enlarge this map</a>
+<script>
+(()=>{
+ const buttons=[...document.querySelectorAll('#scenarios button')], view=document.getElementById('landingView'),note=document.getElementById('scenarioNote');
+ const notes=[note.textContent,'Try 56″ from the left and 8″ up from your edge. The nearest Eightbound is 6.6″ away here. Check the real models after charges, pile-ins and consolidation.','Keep the four monsters back against this rush. Only the Skullmaster and six Bloodcrushers start in Deep Strike. Move the Plaguebearers up if the flank is worth the risk.','Use one route if the target is worth the trade. Test the space for Skarbrand first. Otherwise fly the Bloodthirster over the ruin and leave Be’lakor in support.'];
+ buttons.forEach((btn,i)=>btn.addEventListener('click',()=>{
+ const img='landing-'+(i+1)+'.png';
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+ document.getElementById('landingOpen').href=img;document.getElementById('landingZoom').href=img;
+ view.alt=btn.textContent+' on Sweeping Engagement. '+notes[i];view.src=img;note.textContent=notes[i];
+ }));
+})();
+</script>
+<details><summary>How to measure the landing and choose your reply</summary>
+<ul><li>Use a spare 130 mm circle before spending 1 CP on The Realm of Chaos at the end of his turn. Keep the centre more than 10.56″ from every enemy base edge or hull for a normal drop, or more than 8.56″ with Warp Rifts or Denizens of the Warp. Check physical walls and other bases too.</li>
+<li>Measure to the terrain footprints. Your natural and the near centre are about 5.36″ apart on this layout, just wider than the 5.12″ base. Plan on two units. Confirm the gap on the actual mats.</li>
+<li>Skarbrand can Advance and charge with Murderlust. If the Bloodthirster Advances, use Warp Surge in the Charge phase for 1 CP. The Bloodthirster is within its own Shadow aura. You normally cannot use Command Re-roll on the same unit in that phase.</li>
+<li>These are projected positions on the supplied layout. The full rush allows 6″ Scouts and a 6″ Advance for the right Eightbound. Other units spread across their lanes. Neither map assumes extra charge or consolidation moves. If units fight or stay home, measure again.</li></ul>
+<a href="https://wahapedia.ru/wh40k11ed/the-rules/core-rules/">Core rules</a> · <a href="https://wahapedia.ru/wh40k11ed/factions/chaos-daemons/">Daemonic Incursion</a> · <a href="https://wahapedia.ru/wh40k11ed/factions/chaos-daemons/Skarbrand">Skarbrand</a> · <a href="https://wahapedia.ru/wh40k11ed/factions/chaos-daemons/Bloodthirster">Bloodthirster</a> · <a href="https://wahapedia.ru/wh40k11ed/factions/chaos-daemons/Be-lakor">Be’lakor</a></details>
+</section>
 <section><h2>What changes when he rushes</h2><ul>
 <li><b>If you deploy Nurglings first,</b> protect the corner from Goremongers. This costs you the right Scout block. If he infiltrates first, check their 21″ threat before placing a monster.</li>
 <li><b>If he goes first,</b> check for space behind his attack, alongside it and on your own flank. Measure the entire 130 mm base against every screen. A standard Deep Strike needs more than 8″. A legal landing can still be an easy charge next turn.</li>
