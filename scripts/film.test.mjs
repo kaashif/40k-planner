@@ -1,4 +1,9 @@
-import { centreRush } from "../app/matchups/custodes-purge/rush.mjs";
+import {
+  sisters,
+  terminators,
+  strikeTargets,
+} from "../app/matchups/custodes-purge/melee.mjs";
+import { centreRush, scout } from "../app/matchups/custodes-purge/rush.mjs";
 import { walkingOptions } from "../app/matchups/custodes-purge/routes.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -188,11 +193,70 @@ test("Centre rush routes, separation and Shadow links", () => {
   assert.equal(edge(strike.K, strike.A, 140).toFixed(2), "6.28");
   assert.equal(distance(deploy.G[0], escape.G[0]).toFixed(2), "6.82");
   assert.equal(edge(escape.G, escape.X, 190).toFixed(2), "9.96");
-  assert.equal(distance(escape.B[0], flip.B[0]).toFixed(2), "8.89");
-  assert.ok(distance(flip.B[0], flip.K[0]) <= 6);
-  assert.equal(edge(flip.K, flip.Y, 200).toFixed(2), "6.58");
+  assert.ok(edge(flip.Y, [[21.5, 21.6]], 200) < 0);
+  assert.ok(edge(flip.D, [[21.7, 26.4]], 140) < 0);
+  assert.equal(edge(flip.X, flip.G, 190).toFixed(2), "2.46");
+  assert.equal(edge(flip.A, flip.P, 72).toFixed(2), "4.78");
+  assert.equal(flip.J.length, 7);
+  // Against the nearest Prosecutors use the horizontal gap between the vertical
+  // 90 x 52 mm ovals and 32 mm circles. Other units clear even 90 mm circles.
+  for (const [x] of flip.J)
+    for (const [u] of flip.R) assert.ok(x - u - (52 + 32) / 50.8 > 8);
+
+  for (const [key, size] of Object.entries({
+    X: 60,
+    Y: 100,
+    T: 40,
+    A: 40,
+    D: 40,
+    C: 150,
+    W: 32,
+    Q: 32,
+  }))
+    assert.ok(edge(flip.J, flip[key], 90 + size) > 8, key);
   for (const board of Object.values(tracks)) {
     assert.ok(edge(board.B, board.L, 200) <= 6);
-    if (board !== flip) assert.ok(edge(board.B, board.G, 230) <= 6);
+    assert.ok(edge(board.B, board.G, 230) <= 6);
   }
+});
+test("Every Custodes model advances down the board twice when Custodes go first", () => {
+  const { deploy, enemy, escape, squeeze } = tracks;
+  const steps = (a, b, max) =>
+    a.forEach((p, i) => {
+      assert.ok(p[0] > b[i][0], "toward Daemons");
+      assert.ok(distance(p, b[i]) <= max, `${p} to ${b[i]} exceeds ${max}`);
+    });
+  steps(deploy.W, scout, 7);
+  for (const [k, m] of Object.entries({
+    X: 9,
+    Y: 10,
+    T: 7,
+    A: 7,
+    D: 7,
+    W: 7,
+    Q: 7,
+    R: 7,
+    C: 8,
+  })) {
+    steps(k === "W" ? scout : deploy[k], enemy[k], m + 6);
+    steps(escape[k], squeeze[k], m + 6);
+  }
+  assert.ok(edge(enemy.W, deploy.S, 64) > 12);
+  assert.ok(edge(enemy.X, deploy.G, 190) > 12);
+});
+test("Full strength melee, damage breakpoints and no damage spill", () => {
+  const chance = (p) => (p * 100).toFixed(2);
+  assert.equal(chance(sisters()[0]), "60.29");
+  assert.equal(chance(sisters()[4]), "0.11");
+  assert.equal(sisters(1)[4], 0);
+  assert.equal(terminators(5 / 6, true).mean.toFixed(2), "1.31");
+  assert.equal(terminators(5 / 6, true, false, true).mean.toFixed(2), "1.80");
+  assert.equal(terminators(5 / 6, true, true).three, 0);
+  assert.equal(chance(terminators(5 / 6, false).three), "65.62");
+  const { achillus, caladius, telemon } = strikeTargets(5 / 6);
+  assert.deepEqual([achillus, caladius, telemon].map(chance), [
+    "76.15",
+    "70.84",
+    "25.93",
+  ]);
 });

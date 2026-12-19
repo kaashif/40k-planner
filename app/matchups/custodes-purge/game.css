@@ -658,9 +658,10 @@
 .hp .rush-columns > div {
   display: grid;
   grid-template-rows: subgrid;
-  grid-row: span 4;
+  grid-row: span 5;
 }
-.hp .rush-columns .rush-frame {
+.hp .rush-columns .rush-frame,
+.hp .rush-audit {
   height: 100%;
   border: 1px solid var(--edge);
 }
@@ -738,7 +739,8 @@
   .hp .rush-columns .rush-active {
     display: block;
   }
-  .hp .rush-columns .rush-frame {
+  .hp .rush-columns .rush-frame,
+  .hp .rush-audit {
     margin-bottom: 14px;
   }
   .hp .rush-switch {
@@ -760,5 +762,40 @@
   }
   .rush-large svg {
     max-height: none;
+  }
+}
+.hp .rush-shade {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.hp .rush-shade p {
+  flex-basis: 100%;
+  font-size: 14px;
+  margin: 0;
+}
+.hp .rush-audit {
+  background: var(--card);
+  border-radius: 12px;
+  min-width: 0;
+  overflow: auto;
+}
+.hp .rush-audit p {
+  font-size: 14px;
+}
+.hp #fights article.hp-scroll {
+  overflow-x: auto;
+}
+@media (max-width: 840px) {
+  .hp .rush-audit {
+    display: none;
+  }
+  .hp .rush-shade strong {
+    width: 100%;
+  }
+  .hp .rush-shade button {
+    flex: 1 1 44%;
   }
 }

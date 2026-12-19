@@ -1,5 +1,6 @@
 "use client";
 import { UnitLabels } from "../../UnitLabels";
+import { bin, sisters, terminators, strikeTargets } from "./melee.mjs";
 import Tracks from "./Tracks";
 import Walk from "./Walk";
 import { Playbook } from "./Playbook";
@@ -592,21 +593,14 @@ function Combat() {
     [save, setS] = useState(false);
   const [gap, change] = useState(9);
   const h = ((kap ? 4 : 5) / 6) * (bel ? 7 / 6 : 1);
-  function bin(n: number, k: number, p: number) {
-    let a = p ** k * (1 - p) ** (n - k);
-    for (let i = 1; i <= k; i++) a *= (n - i + 1) / i;
-    return a;
-  }
-  let kills = 0,
-    wipe = 0,
-    tj = 0;
+  const [bases, setBases] = useState(3);
+  const victims = sisters(bases);
+  const targets = strikeTargets(h);
+  const tank = strikeTargets((5 / 6) * (bel ? 7 / 6 : 1));
+  const bodyguards = terminators(h, vigil);
+  let tj = 0;
   const shots = (p: number) =>
     Array.from({ length: 10 }, (_, i) => bin(9, i, p));
-  shots((h * 5) / 12).forEach((p, i) => {
-    const dead = Math.min(3, Math.floor(i / (vigil ? 2 : 1)));
-    kills += p * dead;
-    if (dead === 3) wipe += p;
-  });
   shots((h * 5) / 6 / (save ? 3 : 2)).forEach((p, i) => {
     const wounds = i * (vigil ? 5 : 6);
     for (let j = 10; j <= wounds; j++) tj += p * bin(wounds, j, 2 / 3);
@@ -616,88 +610,230 @@ function Combat() {
     for (let j = 1; j <= 6; j++) if (i + j + 2 < gap) fails++;
   const pc = (v: number) => (100 * v).toFixed(1) + "%";
   return (
-    <section className="hp-grid" id="fights">
-      <article>
-        <small>Custodes · Lions + Dread Host</small>
-        <h2>Can they make the charge?</h2>
+    <section id="fights">
+      <div className="hp-grid">
+        <article>
+          <small>One Fight phase · no buffs</small>
+          <h2>Can Nurglings kill the Sisters?</h2>
+          <label>
+            Bases fighting{" "}
+            <select
+              value={bases}
+              onChange={(e) => setBases(Number(e.target.value))}
+            >
+              {[1, 2, 3].map((n) => (
+                <option key={n}>{n}</option>
+              ))}
+            </select>
+          </label>
+          <div className="hp-values">
+            <span>
+              <b>{victims.reduce((a, b) => a + b, 0).toFixed(2)}</b>Mean kills
+            </span>
+            <span>
+              <b>{pc(victims[0])}</b>Kill one or more
+            </span>
+            <span>
+              <b>
+                {victims[4] === 0
+                  ? "0%"
+                  : victims[4] < 0.0001
+                    ? "<0.01%"
+                    : (victims[4] * 100).toFixed(2) + "%"}
+              </b>
+              Wipe five
+            </span>
+          </div>
+          <p>
+            Against either five Witchseekers or five Prosecutors, the chance of
+            killing at least two is {pc(victims[1])}. Four attacks per base. A
+            six auto-wounds, a five needs a 5+ wound roll, and the Sisters save
+            on 3+. Each attack kills on 2 chances in 27.
+          </p>
+          <p>
+            Leave them screening. OC 0 cannot take the objective after a wipe.
+            Charge only to finish a straggler or put Mischief Makers on a fight
+            that matters. This assumes you reached combat with the selected
+            bases intact.
+          </p>
+          <a href={warp + "Nurglings"}>Nurglings ↗</a> ·{" "}
+          <a href={golden + "Witchseeker-Squad"}>Witchseekers ↗</a> ·{" "}
+          <a href={golden + "Prosecutor-Squad"}>Prosecutors ↗</a>
+        </article>
+        <article>
+          <small>One activation · melee only</small>
+          <h2>Where should Skarbrand strike?</h2>
+          <p>
+            Choose the Achillus if it threatens your natural or the Caladius if
+            it opens a flank. Leave a full 5+++ Telemon for a combined attack.
+          </p>
+          <div className="hp-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Fresh target</th>
+                  <th>Kill chance</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Achillus · 12 wounds</td>
+                  <td>{pc(targets.achillus)}</td>
+                </tr>
+                <tr>
+                  <td>Caladius · 14 wounds</td>
+                  <td>{pc(tank.caladius)}</td>
+                </tr>
+                <tr>
+                  <td>Telemon · 14 wounds · 5+++</td>
+                  <td>{pc(targets.telemon)}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Nine strikes. The Achillus takes two failed saves despite −1 to
+            wound. The Telemon’s damage reduction applies only to shooting.
+            Vigil Unending protects Terminators only.
+          </p>
+          <p>
+            These odds use {bel ? "Shadow Lord" : "no hit rerolls"} and{" "}
+            {kap ? "Kaptaris on eligible targets" : "no hit penalty"}. The
+            Caladius lacks Martial Ka’tah. Adjust below.
+          </p>
+          <a href={warp + "Skarbrand"}>Skarbrand ↗</a> ·{" "}
+          <a href={golden}>Custodes rules ↗</a>
+        </article>
+      </div>
+      <div className="hp-grid">
+        <article>
+          <small>Custodes · Lions + Dread Host</small>
+          <h2>Can they make the charge?</h2>
+          <p>
+            At the end of your Fight phase they can lift unengaged Terminators.
+            After ingress, Fury of the Emperor adds 2 to the charge for 1 CP.
+            Dread Host rerolls the charge.
+          </p>
+          <label>
+            Minimum whole inches to reach the target <strong>{gap}″</strong>
+            <input
+              aria-label="Required charge"
+              type="range"
+              min="9"
+              max="12"
+              value={gap}
+              onChange={(e) => change(+e.target.value)}
+            />
+          </label>
+          <div className="hp-values">
+            <span>
+              <b>{gap - 2}+</b>Roll needed
+            </span>
+            <span>
+              <b>{pc(1 - fails / 36)}</b>First roll
+            </span>
+            <span>
+              <b>{pc(1 - (fails / 36) ** 2)}</b>With reroll
+            </span>
+          </div>
+          <p>
+            Deep Strike must be more than 8″ away. Screen the landing area
+            around home and your natural. Even a 12″ charge is possible. Fury
+            boosts one unit. A Rapid Ingress on your turn does not qualify on
+            theirs.
+          </p>
+        </article>
+        <article>
+          <small>Daemons · Skarbrand’s nine strikes</small>
+          <h2>Bodyguards or Trajann?</h2>
+          <div className="hp-checks">
+            {[
+              [vigil, setV, "Vigil Unending · 2 CP · −1 D"],
+              [kap, setK, "Kaptaris · −1 hit"],
+              [bel, setB, "Shadow Lord · RR1"],
+              [save, setS, "Trajann · 3++"],
+            ].map(([v, fn, label]) => (
+              <label key={String(label)}>
+                <input
+                  type="checkbox"
+                  checked={Boolean(v)}
+                  onChange={() => {
+                    if (typeof fn === "function") fn(!v);
+                  }}
+                />
+                {String(label)}
+              </label>
+            ))}
+          </div>
+          <div className="hp-values">
+            <span>
+              <b>{bodyguards.mean.toFixed(2)}</b>Allarus slain
+            </span>
+            <span>
+              <b>{pc(bodyguards.three)}</b>Kill all three
+            </span>
+            <span>
+              <b>{pc(tj)}</b>Precision kill
+            </span>
+          </div>
+          <p>
+            {vigil
+              ? "A 5-damage strike leaves a fresh Allarus on 1W. Try to draw their 2 CP defence with another unit first."
+              : "Each failed save removes a full Allarus. Strike into the unit to remove OC."}{" "}
+            Epic Challenge costs 1 CP after selecting Skarbrand. Trajann must be
+            visible if attached.
+          </p>
+          <p>
+            Vigil only protects a Terminator unit against one enemy activation.
+            Separate targets here are three fresh 6W bodyguards or 10W Trajann
+            with 5+++. S16 wounds on 2+. No save reroll, prior damage or other
+            modifiers.
+          </p>
+        </article>
+      </div>
+      <article className="hp-scroll">
+        <small>Three Allarus · same hit modifiers as above</small>
+        <h2>Keep using strike into −1 damage</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Profile</th>
+              <th>Mean kills</th>
+              <th>At least one</th>
+              <th>At least two</th>
+              <th>All three</th>
+            </tr>
+          </thead>
+          <tbody>
+            {[
+              { label: "Strike · no Vigil", results: terminators(h, false) },
+              { label: "Strike · Vigil", results: terminators(h, true) },
+              {
+                label: "Strike · Vigil · first on 5 wounds",
+                results: terminators(h, true, false, true),
+              },
+              {
+                label: "Sweep · no Vigil",
+                results: terminators(h, false, true),
+              },
+              { label: "Sweep · Vigil", results: terminators(h, true, true) },
+            ].map(({ label, results: r }) => (
+              <tr key={label}>
+                <td>{label}</td>
+                <td>{r.mean.toFixed(2)}</td>
+                {[r.one, r.two, r.three].map((n, i) => (
+                  <td key={i}>{n > 0 && n < 0.0005 ? "<0.05%" : pc(n)}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
         <p>
-          At the end of your Fight phase they can lift unengaged Terminators.
-          After ingress, Fury of the Emperor adds 2 to the charge for 1 CP.
-          Dread Host rerolls the charge.
-        </p>
-        <label>
-          Minimum whole inches to reach the target <strong>{gap}″</strong>
-          <input
-            aria-label="Required charge"
-            type="range"
-            min="9"
-            max="12"
-            value={gap}
-            onChange={(e) => change(+e.target.value)}
-          />
-        </label>
-        <div className="hp-values">
-          <span>
-            <b>{gap - 2}+</b>Roll needed
-          </span>
-          <span>
-            <b>{pc(1 - fails / 36)}</b>First roll
-          </span>
-          <span>
-            <b>{pc(1 - (fails / 36) ** 2)}</b>With reroll
-          </span>
-        </div>
-        <p>
-          Deep Strike must be more than 8″ away. Screen the landing area around
-          home and your natural. Even a 12″ charge is possible. Fury boosts one
-          unit. A Rapid Ingress on your turn does not qualify on theirs.
-        </p>
-      </article>
-      <article>
-        <small>Daemons · Skarbrand’s nine strikes</small>
-        <h2>Bodyguards or Trajann?</h2>
-        <div className="hp-checks">
-          {[
-            [vigil, setV, "Vigil Unending · 2 CP · −1 D"],
-            [kap, setK, "Kaptaris · −1 hit"],
-            [bel, setB, "Shadow Lord · RR1"],
-            [save, setS, "Trajann · 3++"],
-          ].map(([v, fn, label]) => (
-            <label key={String(label)}>
-              <input
-                type="checkbox"
-                checked={Boolean(v)}
-                onChange={() => {
-                  if (typeof fn === "function") fn(!v);
-                }}
-              />
-              {String(label)}
-            </label>
-          ))}
-        </div>
-        <div className="hp-values">
-          <span>
-            <b>{kills.toFixed(2)}</b>Allarus slain
-          </span>
-          <span>
-            <b>{pc(wipe)}</b>Kill all three
-          </span>
-          <span>
-            <b>{pc(tj)}</b>Precision kill
-          </span>
-        </div>
-        <p>
-          {vigil
-            ? "A 5-damage strike leaves a fresh Allarus on 1W. Try to draw their 2 CP defence with another unit first."
-            : "Each failed save removes a full Allarus. Strike into the unit to remove OC."}{" "}
-          Epic Challenge costs 1 CP after selecting Skarbrand. Trajann must be
-          visible if attached.
-        </p>
-        <p>
-          Vigil only protects a Terminator unit against one enemy activation.
-          Separate targets here are three fresh 6W bodyguards or 10W Trajann
-          with 5+++. S16 wounds on 2+. No save reroll, prior damage or other
-          modifiers.
+          Vigil makes strike damage 5 and sweep damage 1. Take one wound off the
+          first Allarus before fighting and the first failed strike save kills
+          it. Use Bellow if in range, but check whether removing a model would
+          make the charge longer. Odds assume a successful charge or ongoing
+          combat, no save reroll and Skarbrand above 7 wounds.
         </p>
       </article>
     </section>

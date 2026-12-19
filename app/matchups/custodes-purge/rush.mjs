@@ -1,4 +1,16 @@
 // Diagram coordinates in inches from the left and top of the unrotated Layout A.
+const column = (x, y, count = 5, step = 1.55) =>
+  Array.from({ length: count }, (_, i) => [
+    x,
+    Number((y + i * step).toFixed(2)),
+  ]);
+export const scout = [
+  [36.9, 34.85],
+  [36.9, 36.4],
+  [36.9, 37.95],
+  [38.5, 36.55],
+  [38.5, 38.1],
+];
 export function centreRush(start) {
   const deploy = Object.fromEntries(
     Object.entries(start).map(([key, row]) => [
@@ -20,6 +32,12 @@ export function centreRush(start) {
     [9, 38.5],
   ];
   deploy.Y = [[46.75, 25]];
+  deploy.C = [[45.75, 40.75]];
+  deploy.S = [
+    [8.8, 41.75],
+    [7.2, 41.75],
+    [7.2, 40.1],
+  ];
   const stage = {
     P: [
       [18.55, 3],
@@ -33,11 +51,6 @@ export function centreRush(start) {
       [15.35, 3.55],
       [15.35, 5.1],
       [14, 5.1],
-    ],
-    S: [
-      [21, 41.75],
-      [19.4, 41.75],
-      [21, 40.1],
     ],
   };
   const rush = {
@@ -54,7 +67,13 @@ export function centreRush(start) {
       [38.75, 5.8],
     ],
   };
-  const first = { ...deploy, ...stage, B: [[11.6, 21.4]], L: [[12.1, 25.65]] };
+  const first = {
+    ...deploy,
+    ...stage,
+    S: deploy.S.map(([x, y]) => [x + 5.5, y]),
+    B: [[11.6, 21.4]],
+    L: [[12.1, 25.65]],
+  };
   const reply = { ...first, ...rush };
   const strike = {
     ...reply,
@@ -63,22 +82,56 @@ export function centreRush(start) {
     L: [[13, 24]],
     K: [[29.75, 6.55]],
   };
-  const enemy = { ...deploy, ...rush };
+  // High-roll scenario. Move the Witchseekers through their Scout positions first.
+  const enemy = {
+    ...deploy,
+    X: rush.X,
+    Y: rush.Y,
+    A: column(31.5, 2, 3, 1.9),
+    D: column(32, 28, 3, 1.9),
+    T: [
+      [33.75, 20.65],
+      [35.05, 21.9],
+      [36.8, 21.5],
+    ],
+    W: [...column(27.95, 34.95, 3), [27.6, 39.6], [27.6, 41.25]],
+    Q: column(40.5, 3),
+    R: column(41.25, 28),
+    C: [[31.85, 40.5]],
+  };
   const escape = { ...enemy, ...stage, G: [[17, 11.25]], B: deploy.G };
   const squeeze = {
     ...escape,
-    X: [[27.5, 16.25]],
-    A: [
-      [32, 2],
-      [32, 3.9],
-      [32, 5.8],
+    X: [[21.65, 15.35]],
+    T: [
+      [25.3, 18.5],
+      [26.95, 18.3],
+      [28.6, 18.1],
     ],
+    Y: [[25.3, 21.9]],
+    A: [
+      [24.75, 1.15],
+      [24.75, 4.65],
+      [24.75, 6.35],
+    ],
+    D: column(21, 27, 3, 1.75),
+    W: column(16.1, 35.5),
+    C: [[23.9, 40.95]],
+    Q: column(29, 3),
+    R: column(30, 28),
   };
+  // Preserve pre-charge positions for the landing check. Recheck after fights.
   const flip = {
     ...squeeze,
-    L: [[13, 24]],
-    B: [[21.5, 21.6]],
-    K: [[21.7, 26.4]],
+    J: [
+      [40.35, 32],
+      [40.35, 35.9],
+      [42.6, 32],
+      [44.85, 32],
+      [42.6, 35.9],
+      [44.85, 35.9],
+      [42.6, 39.8],
+    ],
   };
   return { deploy, first, reply, strike, enemy, escape, squeeze, flip };
 }
