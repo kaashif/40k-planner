@@ -2,6 +2,7 @@ import Link from 'next/link';
 import VodReview from './vod/VodReview';
 import './vod/vod.css';
 const tools=[
+ ["/matchups/daemons-world-eaters/","Monster Mash vs World Eaters · Sweeping Engagement","Take and Hold vs Purge the Foe. Set up on the long edge, measure Scout denial and compare both openings."],
  ["/film/","Chaos Daemons · Take and Hold film room","Match replays with labelled screenshots, tactical maps, unit tracking and event logs."],
  ["/matchups/custodes-purge/","Monster Mash vs Custodes · Hammer and Anvil","Take and Hold against Purge the Foe. Measure Layout A, compare profiles and plan the turn-two drops."],
  ['/armies/daemonic-incursion/','Daemonic Incursion: lists and winning games','Exact recent tournament rosters, confirmed winning VODs, Monster Mash comparisons and rules reminders.'],

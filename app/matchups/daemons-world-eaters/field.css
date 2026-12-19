@@ -1,0 +1,211 @@
+.weField {
+  max-width: 1460px;
+  margin: auto;
+  padding: 22px clamp(12px, 2.4vw, 38px);
+  color: #f4f1e9;
+  line-height: 1.45;
+}
+.weField header,
+.weMatch,
+.weTools,
+.weKey {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.weField header,
+.weField small,
+.weField h3,
+.weKey {
+  font: 600 11px/1.5 monospace;
+  letter-spacing: 0.09em;
+  color: #abb8ca;
+}
+.weField h1 {
+  font: bold clamp(26px, 3.7vw, 54px)/1.12 Georgia;
+  margin: 18px 0 10px;
+}
+.weField i {
+  font-weight: 400;
+  color: #8998a9;
+}
+.weMatch {
+  justify-content: start;
+  gap: 6px 22px;
+  color: #ffda90;
+  font-size: 13px;
+}
+.weMatch b + b {
+  color: #abe5ff;
+}
+.weField nav {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 22px 0 14px;
+  gap: 5px;
+}
+.weField button {
+  cursor: pointer;
+  border-radius: 5px;
+  padding: 6px 10px;
+  background: #1b2431;
+  color: #dae2ef;
+  border: 1px solid #344053;
+  font-size: 13px;
+}
+.weField nav button {
+  padding: 11px;
+  font-weight: bold;
+}
+.weField button:hover {
+  border-color: #aebdd0;
+}
+.weField button[aria-pressed="true"] {
+  border-color: #e4bc74;
+  background: #342e24;
+  color: #ffdb86;
+}
+.weField nav small {
+  margin-right: 8px;
+}
+.weLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(310px, 28%);
+  gap: 18px;
+}
+.weLayout section,
+.weLayout aside {
+  min-width: 0;
+}
+.weTools {
+  justify-content: start;
+  padding: 0 0 10px;
+}
+.weTools strong {
+  margin-right: auto;
+  font: bold 19px Georgia;
+}
+.weTools button {
+  padding: 5px 9px;
+  font-size: 12px;
+}
+.weScroll {
+  overflow: auto;
+  border-radius: 7px;
+  max-height: 85vh;
+  background: #101922;
+}
+.weBoard {
+  display: block;
+  user-select: none;
+}
+.weBoard text {
+  text-anchor: middle;
+  font-family: Arial;
+  font-weight: 800;
+}
+.weKey {
+  padding: 10px 0;
+  color: #c6cfdd;
+  letter-spacing: 0;
+}
+.weKey span,
+.weField article small {
+  color: #ffda90;
+}
+.weField article {
+  background: #19202b;
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid #303b49;
+}
+.weField h2 {
+  font: bold 21px/1.2 Georgia;
+  margin: 5px 0 8px;
+}
+.weField p,
+.weField details,
+.weField footer {
+  color: #c3cdd9;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.weField details {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.weField summary {
+  cursor: pointer;
+  color: #ffda90;
+}
+.weField aside .weTools {
+  margin-top: 14px;
+  font-size: 12px;
+}
+.weField h3 {
+  text-transform: uppercase;
+  margin: 18px 0 8px;
+}
+.weList {
+  display: grid;
+  gap: 3px;
+}
+.weList button {
+  text-align: left;
+  padding: 5px 8px;
+  font-size: 13px;
+}
+.weList b {
+  display: inline-block;
+  width: 32px;
+  font-family: monospace;
+}
+.weNotes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+}
+.weField footer {
+  font-size: 12px;
+  margin: 18px 0;
+}
+@media (max-width: 950px) {
+  .weLayout,
+  .weNotes {
+    grid-template-columns: 1fr;
+  }
+  .weList {
+    grid-template-columns: 1fr 1fr;
+  }
+  .weField nav button {
+    padding: 8px 2px;
+    font-size: 12px;
+  }
+  .weField nav small {
+    display: none;
+  }
+  .weTools strong {
+    font-size: 16px;
+  }
+  .weField header {
+    font-size: 10px;
+  }
+  .weList button {
+    font-size: 12px;
+  }
+  .weList b {
+    width: 22px;
+  }
+}
+.weGaps button {
+  margin: 0 5px 6px 0;
+}
+.weGaps strong {
+  color: #ffda90;
+}
+.weGaps p {
+  font-size: 13px;
+}
