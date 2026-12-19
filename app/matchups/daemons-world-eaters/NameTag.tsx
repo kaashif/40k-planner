@@ -17,13 +17,13 @@ export function NameTag({unit, step, mini=false}:{unit:Unit;step:number;mini?:bo
   const w=Math.max(...lines.map(l=>l.length))*.56*size+1.12;
   const h=lines.length*size*1.15+.5;
   const positions:Record<string,number[]>={
-    G:deep?[4,36]:[x,y+3.7], B:deep?[8.5,41.7]:[x,y],
-    T:deep?[17,38.6]:[x,y-2.9], H:deep?[11.8,33.55]:[10.7,35.2],
+    G:deep?[4,36]:[x-1,y+3.7], B:deep?[8.5,41.7]:[x,y],
+    T:deep?[17,38.6]:[x+1,y], H:deep?[11.8,33.55]:[10.7,40.1],
     P:[47.8,y-3.65], S:[56.6,y-2.2], N:[x,y-2.1],
-    A:[x,y], F1:[9,step===4?2.6:3.55],F2:[55.6,y],
+    A:[x,y], F1:[9,step===4?3.1:3.55],F2:[55.6,y],
     R:step===5?[33,1.1]:[4,1.05], E1:[x,y+2.05],E2:[x,y+2.15],
     L1:step===4?[18.5,2.9]:[12.45,8.8], L2:[55.1,10.1],
-    X1:deep?[32.2,15.7]:[30.4,6.35], X2:[x,y+2.05],
+    X1:deep?[32.2,15.7]:[30.4,6.35], X2:deep?[x,y+2.05]:[41,1.25],
     D:[48.4,4.55], M:[x,y+2.5],
   };
   const inset:Record<string,number[]>={
