@@ -58,6 +58,9 @@ export default function Field() {
         <b>OPPONENT　 1,995 · Purge the Foe</b>
       </div>
       <div className="weTools weStudy">
+        <a href={study + "turn-one.png"} target="_blank" rel="noreferrer">Turn one · moves &amp; threat ranges ↗</a>
+        <a href={study + "nurglings.png"} target="_blank" rel="noreferrer">Nurglings · both drop orders ↗</a>
+        <a href={study + "turn-one.pdf"} target="_blank" rel="noreferrer">Turn one PDF ↗</a>
         <a href="#prediction">Six cited predictions ↓</a>
         <a href={study}>Film study · 41 games ↗</a>
         <a href={study + "#study"}>Findings</a>
