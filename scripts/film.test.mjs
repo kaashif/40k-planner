@@ -3,7 +3,11 @@ import {
   terminators,
   strikeTargets,
 } from "../app/matchups/custodes-purge/melee.mjs";
-import { centreRush, scout } from "../app/matchups/custodes-purge/rush.mjs";
+import {
+  centreRush,
+  rearDrop,
+  scout,
+} from "../app/matchups/custodes-purge/rush.mjs";
 import { walkingOptions } from "../app/matchups/custodes-purge/routes.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -161,6 +165,10 @@ test("Rear screen denies every legal 40 mm centre in the first 11 inches", () =>
   for (const scene of Object.values(tracks)) {
     assert.deepEqual(scene.N, N);
     assert.deepEqual(scene.H, H);
+    const drop = rearDrop(scene);
+    assert.equal(drop.length, 3);
+    assert.equal(edge(drop, scene.P, 72).toFixed(2), "8.33");
+    assert.ok(edge(drop, scene.N, 80) < 8);
     for (const [unit, mm] of Object.entries({
       H: 60,
       P: 32,
@@ -170,7 +178,7 @@ test("Rear screen denies every legal 40 mm centre in the first 11 inches", () =>
       S: 32,
       K: 100,
     })) {
-      if (scene[unit]) assert.ok(edge(scene[unit], [[3, 12]], mm + 40) > 8);
+      if (scene[unit]) assert.ok(edge(scene[unit], drop, mm + 40) > 8);
     }
   }
 });

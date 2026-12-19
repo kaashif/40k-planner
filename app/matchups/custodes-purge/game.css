@@ -799,3 +799,19 @@
     flex: 1 1 44%;
   }
 }
+.hp .rush-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  font-size: 14px;
+}
+.hp .rush-toggles label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 600;
+}
+.hp .rush-toggles input {
+  width: 16px;
+  height: 16px;
+}

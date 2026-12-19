@@ -1,7 +1,14 @@
-import { createContext, useContext, useId, useRef, useState } from "react";
+import {
+  createContext,
+  useContext,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import positions from "./positions.json";
-import { centreRush, scout } from "./rush.mjs";
-import { diameters } from "./Ranges";
+import { centreRush, rearDrop, scout } from "./rush.mjs";
+import { diameters, gap } from "./Ranges";
 import { UnitLabels } from "../../UnitLabels";
 import { core, golden, warp, gdm, mission } from "./roster";
 
@@ -151,32 +158,70 @@ function Mark({
     </g>
   );
 }
-const modes = ["Whole army", "Rear pair", "Without Nurglings", "Off"];
-const Screen = createContext(0);
+const modes = ["Whole army", "Rear pair", "Without Nurglings"];
+const Screen = createContext({ mode: 0, dots: true, shade: true });
 const halfWidth = (k: string) =>
   (({ H: 35.5, C: 95, J: 52 }) as Record<string, number>)[k] ?? diameters[k];
 // For an oval, move each point along the outward normal. Simply enlarging
 // both radii of an ellipse would understate the diagonal clearance.
 const exclusionRadius = 8 + 40 / 50.8;
-const houndBoundary = Array.from({ length: 256 }, (_, i) => {
-  const angle = (i * Math.PI) / 128;
-  const a = halfWidth("H") / 50.8,
-    b = diameters.H / 50.8;
+function boundaryPoint(k: string, angle: number) {
+  const a = halfWidth(k) / 50.8,
+    b = diameters[k] / 50.8;
   const c = Math.cos(angle),
-    s = Math.sin(angle);
-  const d = Math.hypot(a * c, b * s);
+    s = Math.sin(angle),
+    d = Math.hypot(a * c, b * s);
   return [
     (exclusionRadius + (a * a) / d) * c,
     (exclusionRadius + (b * b) / d) * s,
-  ]
+  ];
+}
+const houndBoundary = Array.from({ length: 256 }, (_, i) =>
+  boundaryPoint("H", (i * Math.PI) / 128)
     .map((n) => n.toFixed(4))
-    .join(",");
-}).join(" ");
+    .join(","),
+).join(" ");
+
+// Show overlap between units but suppress interior arcs within a squad.
+// Ranges.gap takes the short axis of the board first.
+function screenDots(k: string, bases: number[][]) {
+  const count = Math.round(
+    (2 * Math.PI * (diameters[k] / 50.8 + exclusionRadius)) / 0.62,
+  );
+  const points = Array.from({ length: count }, (_, i) =>
+    boundaryPoint(k, (2 * Math.PI * i) / count),
+  );
+  return bases
+    .map(([x, y], index) => {
+      const others = bases
+        .filter((_, i) => i !== index)
+        .map(([u, v]) => [v, u]);
+      return points
+        .map(([dx, dy]) => {
+          const u = x + dx,
+            v = y + dy;
+          if (others.length && gap({ [k]: others, A: [[v, u]] }, k, "A") < 8)
+            return "";
+          return `M${u.toFixed(3)} ${v.toFixed(3)}h.001`;
+        })
+        .join("");
+    })
+    .join("");
+}
 function Denial({ scene }: { scene: string }) {
-  const mode = useContext(Screen),
+  const { mode, dots, shade } = useContext(Screen),
     clip = useId();
-  if (mode === 3) return null;
   const keys = ["NHBGLPSK", "NH", "HBGLPSK"][mode];
+  const outline = useMemo(
+    () =>
+      dots
+        ? Array.from(keys)
+            .map((k) => (maps[scene][k] ? screenDots(k, maps[scene][k]) : ""))
+            .join("")
+        : "",
+    [keys, scene, dots],
+  );
+  if (!shade && !dots) return null;
   const r = 40 / 50.8;
   return (
     <>
@@ -186,27 +231,37 @@ function Denial({ scene }: { scene: string }) {
         </clipPath>
       </defs>
       <g clipPath={`url(#${clip})`}>
-        <rect width={30} height={44} fill="#7e243e" opacity=".22" />
-        <g fill="#30ffc0" opacity=".36">
-          {Array.from(keys).map((k) =>
-            maps[scene][k]?.map(([x, y], i) =>
-              k === "H" ? (
-                <polygon
-                  key={k + i}
-                  transform={`translate(${x} ${y})`}
-                  points={houndBoundary}
-                />
-              ) : (
-                <circle
-                  key={k + i}
-                  cx={x}
-                  cy={y}
-                  r={diameters[k] / 50.8 + exclusionRadius}
-                />
-              ),
-            ),
-          )}
-        </g>
+        {shade && (
+          <>
+            <rect width={30} height={44} fill="#7e243e" opacity=".22" />
+            <g fill="#30ffc0" opacity=".36">
+              {Array.from(keys).map((k) =>
+                maps[scene][k]?.map(([x, y], i) =>
+                  k === "H" ? (
+                    <polygon
+                      key={k + i}
+                      transform={`translate(${x} ${y})`}
+                      points={houndBoundary}
+                    />
+                  ) : (
+                    <circle
+                      key={k + i}
+                      cx={x}
+                      cy={y}
+                      r={diameters[k] / 50.8 + exclusionRadius}
+                    />
+                  ),
+                ),
+              )}
+            </g>
+          </>
+        )}
+        {dots && (
+          <g className="rush-dots" strokeLinecap="round" fill="none">
+            <path d={outline} stroke="#052c35" strokeWidth=".39" />
+            <path d={outline} stroke="#defff4" strokeWidth=".23" />
+          </g>
+        )}
       </g>
       <path
         d="M18 0V44"
@@ -222,7 +277,6 @@ function Denial({ scene }: { scene: string }) {
           strokeWidth=".13"
         />
       )}
-      {mode === 2 && <Mark x={3} y={12} r={r} color="#ffbb7a" />}
     </>
   );
 }
@@ -253,7 +307,11 @@ function Push({ scene }: { scene: string }) {
   );
 }
 function Diagram({ scene, full = false }: { scene: string; full?: boolean }) {
-  const board = maps[scene];
+  const { mode, dots, shade } = useContext(Screen);
+  const example = mode === 2 && (dots || shade);
+  const board: Record<string, number[][]> = example
+    ? { ...maps[scene], N: rearDrop(maps[scene]) }
+    : maps[scene];
   const units = Object.keys(board).filter((k) => board[k].length);
   const rush = scene === "enemy" || scene === "reply";
   const pins = units
@@ -263,9 +321,9 @@ function Diagram({ scene, full = false }: { scene: string; full?: boolean }) {
         i = key === "P" ? 10 : key === "T" ? 0 : Math.floor(row.length / 2);
       const [x, y] = row[i];
       return {
-        name: names[key],
+        name: example && key === "N" ? "Possible Allarus drop" : names[key],
         code: key,
-        enemy: enemy.includes(key),
+        enemy: enemy.includes(key) || (example && key === "N"),
         x: x / 0.0375,
         y: y / 0.0375,
       };
@@ -360,12 +418,15 @@ function Diagram({ scene, full = false }: { scene: string; full?: boolean }) {
               rx={halfWidth(k) / 50.8}
               ry={diameters[k] / 50.8}
               fill={
-                k === focus[scene]
-                  ? "#fff"
-                  : enemy.includes(k)
-                    ? "#ffb169"
-                    : "#78edcf"
+                example && k === "N"
+                  ? "#ffb169"
+                  : k === focus[scene]
+                    ? "#fff"
+                    : enemy.includes(k)
+                      ? "#ffb169"
+                      : "#78edcf"
               }
+              strokeDasharray={example && k === "N" ? ".29 .15" : undefined}
               stroke="#112330"
               strokeWidth=".12"
             />
@@ -415,13 +476,35 @@ export default function Tracks() {
   const [scene, setScene] = useState("deploy"),
     [second, setSecond] = useState(true);
   const [mode, setMode] = useState(0);
+  const [dots, setDots] = useState(true);
+  const [shade, setShade] = useState(true);
+  const controls = (
+    <div className="rush-toggles">
+      <label>
+        <input
+          type="checkbox"
+          checked={dots}
+          onChange={(e) => setDots(e.target.checked)}
+        />
+        Dotted screen lines
+      </label>
+      <label>
+        <input
+          type="checkbox"
+          checked={shade}
+          onChange={(e) => setShade(e.target.checked)}
+        />
+        Shading
+      </label>
+    </div>
+  );
   const modal = useRef<HTMLDialogElement>(null);
   function expand(id: string) {
     setScene(id);
     modal.current?.showModal();
   }
   return (
-    <Screen.Provider value={mode}>
+    <Screen.Provider value={{ mode, dots, shade }}>
       <section className="rush" id="tracks">
         <div className="rush-shade">
           <strong>Deep Strike · 40 mm Allarus</strong>
@@ -434,17 +517,18 @@ export default function Tracks() {
               {m}
             </button>
           ))}
+          {controls}
           <p>
-            Green blocks the centre of a 40 mm base on your half. The white line
-            marks deployment. Pink still needs space for the base.{" "}
-            {
-              [
-                "All 18″ of your deployment are covered in these positions.",
-                "Nurglings and Flesh Hounds alone close the first 11″ to the dotted green line.",
-                "The orange ring at (3, 12) is a legal drop without the Nurglings.",
-                "Overlay hidden.",
-              ][mode]
-            }
+            {dots &&
+              "Dots trace each unit’s 8″ exclusion zone for the centre of a 40 mm Allarus base. "}
+            {shade && "Green blocks the drop. "}
+            {dots || shade
+              ? [
+                  "The entire 18″ deployment zone is covered.",
+                  "Nurglings and Flesh Hounds alone close the first 11″.",
+                  "The three dashed orange bases show where Allarus could land 8.33″ behind Sloppity.",
+                ][mode]
+              : "Overlay hidden."}
           </p>
         </div>
         <div className="rush-start">
@@ -463,9 +547,10 @@ export default function Tracks() {
               Screamers until the Sisters commit.
             </p>
             <p>
-              <strong>Keep both units back while he can redeploy.</strong> The
-              rear pair closes 11″ even if your monsters leave. Test the gap
-              with “Without Nurglings” above. Home itself scores you no primary.
+              <strong>Nurglings guard Sloppity’s back.</strong> Remove them and
+              three Allarus fit 8.33″ behind his unit. Toggle “Without
+              Nurglings” to see the drop. Keep them here while he can redeploy.
+              The Hounds cover the lower edge.
             </p>
             <p>
               <strong>Flesh Hounds</strong> · Point the long axes up the board.
@@ -595,6 +680,7 @@ export default function Tracks() {
             <strong>{stages[scene][1]}</strong>
             <button onClick={() => modal.current?.close()}>Close ×</button>
           </div>
+          {controls}
           <div className="rush-large">
             <Diagram scene={scene} full />
           </div>

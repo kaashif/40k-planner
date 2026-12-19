@@ -135,3 +135,9 @@ export function centreRush(start) {
   };
   return { deploy, first, reply, strike, enemy, escape, squeeze, flip };
 }
+
+// A hypothetical landing behind Sloppity, measured from his base centre.
+export function rearDrop(board) {
+  const [x, y] = board.P[10];
+  return column(x - 9.75, y, 3, 2);
+}
