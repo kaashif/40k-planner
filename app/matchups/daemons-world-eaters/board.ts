@@ -111,17 +111,17 @@ foe(
 );
 foe(
   "X1",
-  "Glaive Slaughterbound + Exalted",
+  "Exalted Eightbound + Slaughterbound (Berzerker Glaive)",
   260,
   [base(31.1, 3.2, 50), ...group(33.1, 3.2, 40, 3, 3, 1.8)],
-  "Three Exalted with the enhanced leader. No Scout. Scorn the Witch can protect this unit against charge mortals for 1 CP.",
+  "Three Exalted Eightbound with the enhanced leader. No Scout. Scorn the Witch can protect this unit against charge mortals for 1 CP.",
 );
 foe(
   "X2",
   "Exalted Eightbound",
   135,
   group(39.5, 3.5, 40, 3, 3, 1.8),
-  "Three unled Exalted. Confirm whether these start in Deep Strike before setting up your rear screen.",
+  "Three Exalted Eightbound without a leader. Confirm whether these start in Deep Strike before setting up your rear screen.",
 );
 foe(
   "L1",
@@ -139,7 +139,7 @@ foe(
 );
 foe(
   "R",
-  "Rhino + Khârn’s squad",
+  "Chaos Rhino with Khârn and Khorne Berzerkers",
   375,
   [base(3, 4.4, 80, 120)],
   "Assumed embarked. Rhino 80, Khârn 115 and ten Berzerkers 180. Hull estimated at 80 × 120 mm. Measure disembarkation and Advance separately.",
@@ -177,14 +177,14 @@ export const steps = [
     title: "Deployment",
     focus: "N",
     headline: "Deny the left Scout lane",
-    body: "Place Nurglings first if legal. Put Hounds on home, then the right wing. Wait for Angron before placing the monsters. If he lines up left, pull back from the front lip.",
+    body: "Place Nurglings first if legal. Put Flesh Hounds on home, then the right wing. Wait for Angron before placing the monsters. If he lines up left, pull back from the front lip.",
     moves: {},
   },
   {
     title: "You go first",
     focus: "B",
     headline: "Touch one centre for 3 VP",
-    body: "Only take this line if the return charge is manageable. Fly Be’lakor onto the near triangle, stage the GUO to his left and keep the axe back. Walk the Plaguebearers onto the expansion and keep Screamers back.",
+    body: "Only take this line if the return charge is manageable. Fly Be’lakor onto the near triangle, stage the Great Unclean One to his left and keep the Bloodthirster back. Walk the Plaguebearers onto the expansion and keep Screamers back.",
     moves: {
       B: [29.5, 28.85],
       G: [21.1, 28.8],
@@ -202,7 +202,7 @@ export const steps = [
     title: "Your reply",
     focus: "T",
     headline: "Keep the countercharge open",
-    body: "If Angron stayed here and your screen survived, fly Be’lakor toward centre and bring the axe up behind him. Check the charge path before committing. If Angron made contact instead, target him with Rot if within 12″ and reassess from his real base.",
+    body: "If Angron stayed here and your screen survived, fly Be’lakor toward centre and bring the Bloodthirster up behind him. Check the charge path before committing. If Angron made contact instead, target him with Rot if within 12″ and reassess from his real base.",
     moves: {
       A: [40.6, 24.9],
       E2: [44.8, 25.4],

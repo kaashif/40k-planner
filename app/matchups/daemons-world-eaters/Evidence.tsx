@@ -1,24 +1,25 @@
+import { NameTag } from "./NameTag";
 import { at, units } from "./board";
 
 const cases = [
-  ["Split the two guns", "David Hall vs Mason Mutz", "13 Dec · Orks", "ftX7n8BCiKo", 27960,
+  ["Split the Forgefiends", "David Hall vs Mason Mutz", "13 Dec · Orks", "ftX7n8BCiKo", 27960,
     "World Eaters are at the bottom. The two gun positions are far apart. The broadcast logo partly covers the left gun.",
-    "Expect F1 near his expansion and F2 near home. Check both sight lines before showing the Plaguebearers. Hall had two Rhinos and no Angron.", ["F1","F2","P"]],
+    "Expect one Forgefiend near his expansion and the other near his home objective. Check both sight lines before showing the Plaguebearers. Hall had two Rhinos and no Angron.", ["F1","F2","P"]],
   ["Keep Angron near the Rhino", "Matthew Brewer vs Keven Rand", "12 Dec · Aeldari", "SBp83F2NcWk", 17760,
     "At lower left, the red Rhino sits in front of Angron between two ruins. Three models occupy the inner edge.",
-    "Look for R and A on either side of the central angle. Measure from the hull for Khârn and from Angron’s base for the second wave.", ["R","A","T"]],
-  ["Push one Scout lane", "Sam Anderson vs Erik Rostamo", "6 Dec · Blood Angels", "pa7KeMZXC4Y", 2252,
+    "Look for Khârn’s Rhino and Angron on either side of the central angle. Measure from the hull for Khârn and from Angron’s base for the second wave.", ["R","A","T"]],
+  ["Send Eightbound down one flank", "Sam Anderson vs Erik Rostamo", "6 Dec · Blood Angels", "pa7KeMZXC4Y", 2252,
     "Three models are forward on the right of the stepped deployment. The winged model is farther back near the middle.",
-    "Expect E2 to threaten your right expansion. N can shorten that Scout if the position is legal. The image alone cannot identify every model.", ["E2","N","P"]],
-  ["Keep the second wave covered", "Chantal Carver vs Colyn Dillard", "5 Dec · Tyranids", "RS0mpM2TIwI", 5102,
+    "Expect the Eightbound on the right to threaten your expansion. Nurglings can shorten that Scout move if the position is legal. The image alone cannot identify every model.", ["E2","N","P"]],
+  ["Keep Angron behind the infantry", "Chantal Carver vs Colyn Dillard", "5 Dec · Tyranids", "RS0mpM2TIwI", 5102,
     "Infantry are closer to the fight while Angron is still behind the wall at the right. This is an early turn, after deployment.",
-    "Expect the Glaive unit X1 to wait near the middle. Preserve the Bloodthirster’s path around your screen until the heavier unit commits.", ["X1","A","T"]],
+    "Expect the Slaughterbound with the Berzerker Glaive and his Exalted Eightbound to wait near the middle. Preserve the Bloodthirster’s path around your screen until the heavier unit commits.", ["X1","A","T"]],
   ["Watch the other flank", "Nicholas Redford vs Corey Lohnes", "21 Nov · Emperor’s Children", "ajx68uTPbmw", 1762,
     "World Eaters are on the lower side. One unit uses the small left ruin while the other wing sits deeper.",
-    "Look for E1 and the solo L1 guarding his expansion. Keep L2 in mind on your right. The solo assignments are my projection from his roster.", ["E1","L1","L2"]],
+    "Expect Eightbound and a solo Slaughterbound guarding his expansion on your left. Watch for the other solo Slaughterbound on your right. Those character positions are estimates.", ["E1","L1","L2"]],
   ["Guard the home pocket", "George Tong vs Mark Pepper", "12 Dec · Deathwatch", "sr5ZvrmqKMw", 14220,
     "The right side shows several layers of cover. A large base leads, the winged model is deeper and the vehicle is high on the board.",
-    "I would leave Jakhals D on home and keep X2 free to reinforce a flank. Confirm X2’s reserve status. Measure infiltrating Goremongers M separately.", ["D","X2","M"]]
+    "I would leave Jakhals on the home objective and keep the unled Exalted Eightbound free to reinforce a flank. Check whether those Exalted Eightbound start in reserve. Measure from the Goremongers separately.", ["D","X2","M"]]
 ] as const;
 
 export default function Evidence({study, terrain}:{study:string;terrain:string}) {
@@ -44,9 +45,9 @@ export default function Evidence({study, terrain}:{study:string;terrain:string})
             </g>
             {units.filter(u=>ids.some(id=>id===u.id)).map(u=>{
               const [x,y]=at(u,5)[0];
-              return <g key={u.id} transform={"translate("+x+" "+Math.min(y,40)+")"}>
-                <circle r="3.25" fill={u.enemy?"#185476":"#80430c"} stroke="#fff" strokeWidth=".45"/>
-                <text textAnchor="middle" y="1.15" fontSize="3.4" fontWeight="bold" fill="white">{u.id}</text></g>
+              return <g key={u.id}><g transform={"translate("+x+" "+y+")"}>
+                <circle r="1.45" fill={u.enemy?"#185476":"#80430c"} stroke="#fff" strokeWidth=".45"/>
+                </g><NameTag unit={u} step={5} mini/></g>
             })}
           </svg>
         </div>

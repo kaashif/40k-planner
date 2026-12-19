@@ -1,10 +1,12 @@
 "use client";
+import { NameTag } from "./NameTag";
 import Evidence from "./Evidence";
 import Film from "./Film";
 import { Pressure, Envelope, tips } from "./Pressure";
 import Link from "next/link";
 import { useState } from "react";
 import { units, steps, at, closest } from "./board";
+const unitName = (id:string) => units.find(u=>u.id===id)!.name;
 const path =
   (process.env.NEXT_PUBLIC_BASE_PATH ?? "") +
   "/matchups/sweeping-engagement.png";
@@ -109,10 +111,10 @@ export default function Field() {
                   {
                     [
                       "Off",
-                      "Exalted 22″",
+                      "Exalted Eightbound 22″",
                       "Angron 26″",
-                      "Scouts 28″",
-                      "Rhino 29″",
+                      "Scouting Eightbound 28″",
+                      "Rhino passengers 29″",
                     ][i]
                   }
                 </button>
@@ -165,16 +167,14 @@ export default function Field() {
               </g>
               {objectives.map(([x, y, k]) => (
                 <g key={x}>
-                  <circle
-                    cx={x}
-                    cy={y}
-                    r={1.63}
+                  <rect
+                    x={x - 2.7} y={y - .72} width={5.4} height={1.44} rx={.38}
                     stroke="#183637"
                     strokeWidth=".12"
                     fill="#fffcf0"
                   />
-                  <text x={x} y={y + 0.49} fill="#193e3e" fontSize="1.45">
-                    {k}
+                  <text x={x} y={y + 0.28} fill="#193e3e" fontSize=".86">
+                    {k === "H" ? "Home" : k === "C" ? "Centre" : "Expansion"}
                   </text>
                 </g>
               ))}
@@ -211,22 +211,7 @@ export default function Field() {
                   us = !u.enemy,
                   color = us ? gold : sky;
                 const moved = x !== a[0][0] || y !== a[0][1];
-                const cx = b.reduce((v, d) => v + d[0], 0) / b.length,
-                  cy = b.reduce((v, d) => v + d[1], 0) / b.length;
                 const large = b.length === 1 && b[0][2] >= 80;
-                const ly =
-                  step >= 4 && us && !large && cy > 36
-                    ? cy - (u.id === "P" ? 2.6 : 2.3)
-                    : large
-                      ? cy
-                      : cy +
-                        (u.id === "P"
-                          ? 3.25
-                          : u.id === "M" || u.id === "D"
-                            ? -2.45
-                            : us
-                              ? 2.1
-                              : -1.95);
                 return (
                   <g
                     key={u.id}
@@ -294,40 +279,13 @@ export default function Field() {
                         </g>
                       );
                     })}
-                    {labels && (
-                      <g>
-                        {!large && (
-                          <>
-                            <path
-                              d={`M${cx} ${cy}V${ly}`}
-                              stroke="#172634"
-                              strokeWidth=".11"
-                            />
-                            <rect
-                              x={cx - 1.05}
-                              y={ly - 0.71}
-                              width="2.1"
-                              height="1.42"
-                              rx=".33"
-                              stroke={color}
-                              strokeWidth=".08"
-                              fill={us ? "#682334" : "#122b43"}
-                            />
-                          </>
-                        )}
-                        <text
-                          x={cx}
-                          y={ly + (large ? 0.48 : 0.37)}
-                          fill={color}
-                          fontSize={large ? 1.4 : 1.06}
-                        >
-                          {u.id}
-                        </text>
-                      </g>
-                    )}
                   </g>
                 );
               })}
+              {labels && units.map(u=><g key={u.id} style={{cursor:ruler?"crosshair":"pointer"}} onClick={()=>{if(!ruler)select(u.id)}}>
+                <title>{u.name}</title>
+                <NameTag unit={u} step={step}/>
+              </g>)}
               {points.map(([x, y], i) => (
                 <circle
                   key={i}
@@ -362,7 +320,7 @@ export default function Field() {
               <>
                 {step === 4 && reach
                   ? `Mint · beyond ${reach}″ from the blue zone. Keep the whole base inside.`
-                  : "H · Home　 C · Centre　 E · Expansion"}
+                  : "Objectives · Home, Centre and Expansion"}
                 <span>Your long edge ↑</span>
               </>
             )}
@@ -404,17 +362,17 @@ export default function Field() {
                 [], [["E2","N"],["E2","P"],["A","T"],["R","H"]],
               ][step].map(([a, b]) => (
                 <button key={a + b} onClick={() => select(a)}>
-                  {a} → {b}　<strong>{closest(a, b, step).toFixed(2)}″</strong>
+                  {unitName(a)} → {unitName(b)}　<strong>{closest(a, b, step).toFixed(2)}″</strong>
                 </button>
               ))}
               <p>
                 {
                   [
-                    "E1 starts just over 9″ from the screen. A straight 6″ Scout would finish inside the forbidden 8″. E2 has room to Scout, so guard the expansion.",
-                    "This view assumes neither Eightbound unit pushed forward. If E2 scouted, subtract its actual progress before risking the Plaguebearers. Be’lakor flies 9.67″ over the barricade.",
-                    "Angron is barely outside 12″ of the Plaguebearers here. E2 needs 11+ before modifiers. Remeasure on the table. Round gaps up to a whole inch for the roll before modifiers. Check the actual charge path through the ruins.",
+                    "The Eightbound on the left start just over 9″ from the screen. A straight 6″ Scout would finish inside the forbidden 8″. The Eightbound on the right have room to Scout, so guard the expansion.",
+                    "This view assumes neither Eightbound unit pushed forward. If the Eightbound on the right scouted, subtract its actual progress before risking the Plaguebearers. Be’lakor flies 9.67″ over the barricade.",
+                    "Angron is barely outside 12″ of the Plaguebearers here. The Eightbound on the right need 11+ before modifiers. Remeasure on the table. Round gaps up to a whole inch for the roll before modifiers. Check the actual charge path through the ruins.",
                     "The Bloodthirster flies 9.31″ over the barrier. Recheck the roll and room for the oval at the far end. A straight gap alone cannot guarantee a legal charge.",
-                    "", "Measure again after Scouts. If the Rhino shifts left, check its actual hull against your Hounds. Goremongers can start closer than any other threat.",
+                    "", "Measure again after Scouts. If the Rhino shifts left, check its actual hull against your Flesh Hounds. Goremongers can start closer than any other threat.",
                   ][step]
                 }
               </p>
@@ -427,7 +385,7 @@ export default function Field() {
               {active.enemy ? "WORLD EATERS" : "DAEMONS"}　 /　 {active.pts} PTS
             </small>
             <h2>
-              {id} · {active.name}
+              {active.name}
             </h2>
             <p>{step >= 4 ? (tips[id] ?? active.note) : active.note}</p>
             {bases.length > 0 && (
@@ -468,9 +426,9 @@ export default function Field() {
                       aria-pressed={id === u.id}
                       onClick={() => select(u.id)}
                     >
-                      <b style={{ color: enemy ? sky : gold }}>{u.id}</b>
+
                       {u.name}
-                      {!u.b.length ? " · DS" : ""}
+                      {!u.b.length ? " · Deep Strike" : ""}
                     </button>
                   ))}
               </div>
@@ -544,7 +502,7 @@ export default function Field() {
             Stage the Bloodthirster for a Khorne drop. Fit the whole arriving
             unit within 6″ of a matching Greater Daemon or wholly in Shadow to
             set up more than 6″ from enemies. Otherwise stay more than 8″ away.
-            If space is tight, bring Skarbrand alone and put the cavalry
+            If space is tight, bring Skarbrand alone and put the Bloodcrushers
             elsewhere.
           </p>
         </article>

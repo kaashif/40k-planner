@@ -35,8 +35,8 @@ export function Envelope({ reach }: { reach: number }) {
 const threats: [string, number, boolean?][] = [
   ["Angron", 14],
   ["Eightbound · full Scout", 16],
-  ["Exalted / solo", 10],
-  ["Rhino → Berzerkers", 11, true],
+  ["Exalted Eightbound or Slaughterbound", 10],
+  ["Khorne Berzerkers from Rhino", 11, true],
   ["Goremongers · shown", 9],
 ];
 const pct = (p: number) =>
@@ -58,8 +58,8 @@ export function Pressure({
       <h2>How exposed is {units.find((u) => u.id === target)?.name}?</h2>
       <div className="weTools">
         {Array.from("GBTPSHN").map((k) => (
-          <button key={k} aria-pressed={k === target} onClick={() => select(k)}>
-            {k}
+          <button key={units.find(u => u.id === k)?.name} aria-pressed={k === target} onClick={() => select(k)}>
+            {units.find(u => u.id === k)?.name}
           </button>
         ))}
       </div>
