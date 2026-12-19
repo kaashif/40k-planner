@@ -1,0 +1,897 @@
+{
+  "title": "Byron Sidhu vs Ashley Brown",
+  "opponent": "Imperial Fists",
+  "event": "The Kent Teams · Final",
+  "date": "2026-11-08",
+  "video": "VAZ8XY1BJ1k",
+  "mission": "Disruption vs Take and Hold",
+  "result": "47–100",
+  "intro": "Sidhu starts at the bottom with Daemonic Incursion. His five monsters face two blocks of Terminators and two Impulsors. The players confirm Layout A at 5:03:50. The deployment and primary missions differ from your game against Custodes.",
+  "lesson": "Watch the gap between the yellow and blue Lords of Change. Brown uses a single charge to reach both. Your only Lord carries the Everstave, so measure the route from the enemy’s nearest base to your Lord’s firing position before you move.",
+  "sources": [
+    [
+      "Comp | Play · Daemon list",
+      "https://www.youtube.com/watch?v=VAZ8XY1BJ1k&t=17700s"
+    ],
+    [
+      "Game record",
+      "https://40kvodindex.com/games/byron-sidhu-chaos-daemons-vs-ashley-brown-space-marines-17100"
+    ],
+    [
+      "Death Trap and scoring",
+      "https://wahapedia.ru/wh40k11ed/the-rules/warhammer-event-companion/"
+    ],
+    [
+      "Be’lakor’s auras",
+      "https://wahapedia.ru/wh40k11ed/factions/chaos-daemons/Be-lakor"
+    ],
+    [
+      "The Everstave",
+      "https://wahapedia.ru/wh40k11ed/factions/chaos-daemons/Lord-of-Change"
+    ],
+    [
+      "Skarbrand review",
+      "https://www.youtube.com/watch?v=VAZ8XY1BJ1k&t=25440s"
+    ],
+    [
+      "Team score",
+      "https://www.youtube.com/watch?v=VAZ8XY1BJ1k&t=26290s"
+    ]
+  ],
+  "board": [
+    16.5,
+    10.3,
+    67.9,
+    89.7
+  ],
+  "terrain": [
+    [
+      29.1,
+      84.9,
+      13.4,
+      14.3,
+      0
+    ],
+    [
+      72.9,
+      26.0,
+      13.1,
+      14.3,
+      0
+    ],
+    [
+      50.8,
+      56.0,
+      13.4,
+      19.0,
+      0
+    ],
+    [
+      29.1,
+      38.3,
+      13.4,
+      14.4,
+      0
+    ],
+    [
+      73.0,
+      72.6,
+      13.2,
+      14.7,
+      0
+    ],
+    [
+      33.1,
+      22.5,
+      8.4,
+      8.2,
+      -22
+    ],
+    [
+      49.6,
+      28.9,
+      12.0,
+      7.5,
+      41
+    ],
+    [
+      59.1,
+      30.3,
+      8.7,
+      5.3,
+      -53
+    ],
+    [
+      35.9,
+      61.5,
+      7.4,
+      7.9,
+      49
+    ],
+    [
+      29.7,
+      60.3,
+      6.0,
+      3.6,
+      -48
+    ],
+    [
+      68.4,
+      48.1,
+      7.7,
+      7.2,
+      54
+    ],
+    [
+      74.6,
+      50.8,
+      5.9,
+      3.2,
+      -23
+    ],
+    [
+      43.8,
+      81.2,
+      6.6,
+      4.7,
+      -54
+    ],
+    [
+      52.8,
+      81.2,
+      8.8,
+      6.4,
+      44
+    ],
+    [
+      68.9,
+      89.0,
+      7.9,
+      7.1,
+      -21
+    ]
+  ],
+  "objectives": [
+    [
+      29.1,
+      84.9,
+      "Daemons home"
+    ],
+    [
+      72.9,
+      26.0,
+      "Fists home"
+    ],
+    [
+      50.8,
+      56.0,
+      "Centre"
+    ],
+    [
+      29.1,
+      38.3,
+      "Left"
+    ],
+    [
+      73.0,
+      72.6,
+      "Right"
+    ]
+  ],
+  "units": {
+    "B": [
+      "Be’lakor · black wings",
+      "d"
+    ],
+    "G": [
+      "Great Unclean One · tan",
+      "d"
+    ],
+    "Y": [
+      "Lord of Change · yellow",
+      "d"
+    ],
+    "E": [
+      "Lord of Change · blue, Everstave",
+      "d"
+    ],
+    "K": [
+      "Skarbrand",
+      "d"
+    ],
+    "F": [
+      "Fiends · three purple bases",
+      "d"
+    ],
+    "P": [
+      "Plaguebearers · home",
+      "d"
+    ],
+    "Q": [
+      "Plaguebearers · right",
+      "d"
+    ],
+    "L": [
+      "Lysander, banner and Assault Terminators",
+      "e"
+    ],
+    "T": [
+      "Librarian and Terminators · reserve",
+      "e"
+    ],
+    "A": [
+      "Tor Garadon · solo",
+      "e"
+    ],
+    "C": [
+      "Company Heroes with Apothecary",
+      "e"
+    ],
+    "I": [
+      "Inceptors · three red models",
+      "e"
+    ],
+    "S": [
+      "Scouts",
+      "e"
+    ],
+    "R": [
+      "Reivers",
+      "e"
+    ],
+    "V": [
+      "Impulsor · left",
+      "e"
+    ],
+    "W": [
+      "Impulsor · right",
+      "e"
+    ],
+    "M": [
+      "Eradicators · left",
+      "e"
+    ],
+    "N": [
+      "Eradicators · right",
+      "e"
+    ]
+  },
+  "frames": [
+    {
+      "time": 18570,
+      "phase": "Deployment · before Scouts",
+      "title": "Identify the Everstave before following the wings",
+      "read": "At 4:55:30 Sidhu identifies the blue Lord as the Everstave bearer. The yellow Lord stands directly in front of it. The Great Unclean One is the round tan model beside the Plaguebearers. Sidhu wins first turn here and Brown starts his Scout moves.",
+      "plan": "Check the transport and its passengers before deploying Nurglings. Against exposed Witchseekers, cover their useful Scout destinations, including the sideways move that would put a ruin between them and your Lord.",
+      "status": "Skarbrand and the Librarian’s Terminators are in reserve. Scouts ride on the left, Reivers on the right. At 5:15:00 both Eradicator squads are confirmed outside. Compare 5:03:26 for Company Heroes and 5:08:30 for Garadon on the ruin. The broadcast roster links have expired.",
+      "labels": [
+        [
+          "G",
+          39.1,
+          76.8
+        ],
+        [
+          "B",
+          44.5,
+          88.6
+        ],
+        [
+          "Y",
+          47.7,
+          83.5
+        ],
+        [
+          "E",
+          50.7,
+          89.3
+        ],
+        [
+          "P",
+          32.7,
+          77.1
+        ],
+        [
+          "Q",
+          74.3,
+          87.1
+        ],
+        [
+          "F",
+          27.8,
+          92.5
+        ],
+        [
+          "V",
+          21.0,
+          22.2
+        ],
+        [
+          "W",
+          76.5,
+          34.9
+        ],
+        [
+          "I",
+          73.7,
+          17.2
+        ],
+        [
+          "A",
+          70.7,
+          27.2
+        ],
+        [
+          "N",
+          66.4,
+          29.6
+        ],
+        [
+          "L",
+          59.1,
+          30.7
+        ],
+        [
+          "M",
+          27.6,
+          18.5
+        ],
+        [
+          "C",
+          27.5,
+          25.0
+        ]
+      ],
+      "arrows": [
+        [
+          21.0,
+          22.2,
+          22.8,
+          25.6,
+          "e"
+        ],
+        [
+          76.5,
+          34.9,
+          72.9,
+          45.0,
+          "e"
+        ]
+      ],
+      "caption": "The blue Lord has the Everstave. The second Lord sets up alongside him."
+    },
+    {
+      "time": 19223,
+      "phase": "Daemons 1 · Shooting",
+      "title": "Four traps open a 31–10 lead",
+      "read": "At 5:12:20 the Plaguebearers secure home and Be’lakor takes Shadow Lord to reroll hit rolls of 1. At 5:17:20 he stays back to support blue. At 5:19:00–40 two trapped objectives and two other areas give 5 + 5 + 2 + 2 primary. Centre Ground adds 5 and Display of Might adds 2 on top of the opening 10.",
+      "plan": "Your Take and Hold game pays nothing for traps. If the Caladius has a lane, consider Wreathed in Shadows. Keep the Lord within 6″ of Be’lakor and check whether any firing model can move within 18″ of its target.",
+      "status": "The Scouts and Reivers remain aboard. Both reserve threats are still off the table. The four actions are confirmed by the players, but the camera does not resolve every marker or which model performed each one.",
+      "labels": [
+        [
+          "B",
+          47.6,
+          83.9
+        ],
+        [
+          "Y",
+          50.3,
+          56.7
+        ],
+        [
+          "G",
+          43.0,
+          69.3
+        ],
+        [
+          "E",
+          52.9,
+          68.9
+        ],
+        [
+          "F",
+          25.6,
+          75.1
+        ],
+        [
+          "P",
+          32.0,
+          77.1
+        ],
+        [
+          "Q",
+          72.0,
+          80.8
+        ],
+        [
+          "V",
+          22.3,
+          24.6
+        ],
+        [
+          "W",
+          73.1,
+          45.3
+        ],
+        [
+          "I",
+          73.7,
+          17.2
+        ],
+        [
+          "A",
+          70.7,
+          27.2
+        ],
+        [
+          "N",
+          66.4,
+          29.6
+        ],
+        [
+          "L",
+          59.1,
+          30.7
+        ],
+        [
+          "M",
+          27.6,
+          18.5
+        ],
+        [
+          "C",
+          27.5,
+          25.0
+        ]
+      ],
+      "arrows": [
+        [
+          47.7,
+          83.8,
+          50.3,
+          57.1,
+          "d"
+        ],
+        [
+          50.7,
+          89.4,
+          53.0,
+          69.0,
+          "d"
+        ]
+      ],
+      "caption": "Plaguebearers secure home and the Daemons trap four areas for 14 VP."
+    },
+    {
+      "time": 20666,
+      "phase": "Imperial Fists 1 · Fight",
+      "title": "One charge catches both Lords",
+      "read": "At 5:23:50 Brown says he will accept Terminator casualties to lock the Lords in combat. At 5:40:30–50 he measures the charge to reach both. The right Impulsor also reaches blue. Brown puts the hammer attacks into yellow at 5:45:30 and removes it at 5:47:00.",
+      "plan": "Leave a gap between the monster contesting the objective and your shooting base. Measure around the wall and through any part infantry may cross. An 18″ targeting restriction cannot prevent a charge.",
+      "status": "The Eradicators board the left and right Impulsors at 5:29:10 and 5:31:40. The Scouts spread along the upper edge. Reivers pressure the right Plaguebearers. Skarbrand and the second Terminator squad are still off the board.",
+      "labels": [
+        [
+          "B",
+          47.6,
+          83.9
+        ],
+        [
+          "Y",
+          50.3,
+          56.7
+        ],
+        [
+          "G",
+          43.0,
+          69.3
+        ],
+        [
+          "E",
+          52.9,
+          68.9
+        ],
+        [
+          "F",
+          25.6,
+          75.1
+        ],
+        [
+          "P",
+          32.0,
+          77.1
+        ],
+        [
+          "Q",
+          72.0,
+          80.8
+        ],
+        [
+          "C",
+          25.6,
+          27.4
+        ],
+        [
+          "S",
+          32.7,
+          17.8
+        ],
+        [
+          "A",
+          58.4,
+          24.7
+        ],
+        [
+          "I",
+          66.7,
+          29.2
+        ],
+        [
+          "R",
+          75.9,
+          71.9
+        ],
+        [
+          "L",
+          54.4,
+          55.3
+        ],
+        [
+          "V",
+          23.5,
+          63.2
+        ],
+        [
+          "W",
+          58.8,
+          65.8
+        ]
+      ],
+      "arrows": [
+        [
+          58.9,
+          30.6,
+          53.9,
+          55.0,
+          "e"
+        ],
+        [
+          72.7,
+          45.0,
+          59.0,
+          65.8,
+          "e"
+        ],
+        [
+          22.3,
+          24.7,
+          23.4,
+          62.4,
+          "e"
+        ]
+      ],
+      "caption": "One Terminator charge catches both Lords. The yellow Lord falls first."
+    },
+    {
+      "time": 21730,
+      "phase": "Daemons 2 · Reinforcements",
+      "title": "Skarbrand takes the far side",
+      "read": "At 5:51:10 Sidhu explains why he saved CP for Skarbrand’s charge reroll. He measures toward the Inceptors at 5:58:20. Brown answers with Rapid Ingress on the right. The blue Lord destroys the right Impulsor at 6:04:10, exposing the Eradicators beside Be’lakor’s charge lane.",
+      "plan": "Before dropping Skarbrand behind the Sisters, trace the tank’s next firing lane and an Allarus response. If the only payoff is clearing a cheap squad, check whether the Bloodcrushers can take the same ground and leave Skarbrand free.",
+      "status": "Yellow is gone. Both reserve units have arrived. Both Eradicator squads are still inside their transports at this instant. Arrows show the charges about to happen.",
+      "labels": [
+        [
+          "C",
+          25.6,
+          27.4
+        ],
+        [
+          "S",
+          32.7,
+          17.8
+        ],
+        [
+          "A",
+          58.4,
+          24.7
+        ],
+        [
+          "F",
+          29.3,
+          51.5
+        ],
+        [
+          "G",
+          34.6,
+          70.3
+        ],
+        [
+          "V",
+          23.9,
+          63.3
+        ],
+        [
+          "P",
+          31.7,
+          76.7
+        ],
+        [
+          "T",
+          74.5,
+          48.9
+        ],
+        [
+          "K",
+          74.1,
+          15.0
+        ],
+        [
+          "I",
+          66.6,
+          29.2
+        ],
+        [
+          "L",
+          52.7,
+          56.8
+        ],
+        [
+          "E",
+          52.7,
+          68.9
+        ],
+        [
+          "B",
+          59.1,
+          79.9
+        ],
+        [
+          "W",
+          59.1,
+          65.7
+        ],
+        [
+          "R",
+          74.4,
+          74.0
+        ],
+        [
+          "Q",
+          70.1,
+          80.7
+        ]
+      ],
+      "arrows": [
+        [
+          74.1,
+          15.0,
+          66.3,
+          20.7,
+          "d"
+        ],
+        [
+          59.1,
+          79.9,
+          58.5,
+          67.4,
+          "d"
+        ]
+      ],
+      "caption": "Sidhu reserves a CP for Skarbrand’s charge reroll."
+    },
+    {
+      "time": 22652,
+      "phase": "End of Daemons 2",
+      "title": "Both charges land and the counterattack is still there",
+      "read": "At 6:07:40 both charges need a seven. Be’lakor succeeds and Skarbrand rerolls into an eight at 6:08:10. Be’lakor splits attacks between Eradicators and Terminators at 6:11:00. At 6:16:20 the players correct the score for a kill in a trapped area. Sidhu now leads 44–26.",
+      "plan": "Check where a successful charge leaves each monster. Against your opponent, measure from Trajann, the Achillus and the nearest Allarus to where each monster will finish. Keep a second unit free to contest the objective after the fight.",
+      "status": "Inceptors, Reivers and the right Impulsor are gone. The left Eradicators remain embarked. The Fiends secure Engage on All Fronts at 6:16:10. The surviving right Eradicators overlap Be’lakor’s wing.",
+      "labels": [
+        [
+          "C",
+          25.6,
+          27.4
+        ],
+        [
+          "S",
+          32.7,
+          17.8
+        ],
+        [
+          "A",
+          58.4,
+          24.7
+        ],
+        [
+          "F",
+          29.3,
+          51.5
+        ],
+        [
+          "G",
+          34.6,
+          70.3
+        ],
+        [
+          "V",
+          23.9,
+          63.3
+        ],
+        [
+          "P",
+          31.7,
+          76.7
+        ],
+        [
+          "T",
+          74.5,
+          48.9
+        ],
+        [
+          "K",
+          66.2,
+          19.9
+        ],
+        [
+          "L",
+          51.2,
+          62.2
+        ],
+        [
+          "E",
+          52.7,
+          69.2
+        ],
+        [
+          "B",
+          58.8,
+          67.8
+        ],
+        [
+          "N",
+          59.9,
+          60.0,
+          "?"
+        ],
+        [
+          "Q",
+          73.0,
+          76.0
+        ]
+      ],
+      "arrows": [],
+      "caption": "Be’lakor makes his charge and Skarbrand rerolls into an eight."
+    },
+    {
+      "time": 24112,
+      "phase": "End of Imperial Fists 2",
+      "title": "Three monsters die in the reply",
+      "read": "Eradicators kill blue at 6:26:40. Missiles deal 13 to Skarbrand at 6:31:40 before Tor Garadon finishes him at 6:37:50. At 6:38:40 five Assault Terminators deal 12 devastating damage to Be’lakor with 11 wounds left. Brown leads 45–44.",
+      "plan": "If the enemy has a clear shot into the far objective, ask how many points you still score if the arriving monster dies there. In your game, the return fire can also help the Custodes score Purge.",
+      "status": "At 6:44:00 the players confirm only the Great Unclean One and home Plaguebearers remain. The Fiends and right Plaguebearers are gone. The left Impulsor died at 6:41:00 and its Eradicators disembarked beside home.",
+      "labels": [
+        [
+          "G",
+          25.5,
+          70.7
+        ],
+        [
+          "P",
+          29.7,
+          76.9
+        ],
+        [
+          "M",
+          22.6,
+          89.3
+        ],
+        [
+          "C",
+          28.0,
+          48.5
+        ],
+        [
+          "S",
+          32.3,
+          17.6
+        ],
+        [
+          "A",
+          66.8,
+          21.2
+        ],
+        [
+          "N",
+          54.7,
+          52.8,
+          "?"
+        ],
+        [
+          "L",
+          56.0,
+          64.2
+        ],
+        [
+          "T",
+          75.6,
+          70.8
+        ]
+      ],
+      "arrows": [
+        [
+          60.4,
+          29.6,
+          66.8,
+          21.2,
+          "e"
+        ],
+        [
+          52.3,
+          54.9,
+          56.8,
+          64.7,
+          "e"
+        ],
+        [
+          73.8,
+          48.8,
+          75.5,
+          70.8,
+          "e"
+        ]
+      ],
+      "caption": "Eradicators finish the blue Lord, then Skarbrand and Be’lakor fall in succession."
+    },
+    {
+      "time": 26237,
+      "phase": "Final · round 5",
+      "title": "Death Trap scores nothing after round two",
+      "read": "Sidhu explains at 7:04:00–7:05:20 that he needed Skarbrand to survive, kill Garadon, then trap and hold the enemy home. At 7:08:20 Brown lifts Lysander’s block to go after the opposite end. The Great Unclean One dies at 7:15:50. The final score is 47–100 VP, a 0–20 team result.",
+      "plan": "Spread the Flesh Hounds across the approach to home while Plaguebearers secure your nearer flank objective. Recheck landing space when the opponent picks up Terminators. A sticky marker alone cannot screen a reserve arrival.",
+      "status": "All Daemons are out. The tan base at the left edge is a removed model. The Librarian died at 7:03:00. The remaining grey infantry at upper left overlap, and the lone Eradicator assignments are inferred. Some ruin walls have been moved.",
+      "labels": [
+        [
+          "L",
+          27.7,
+          88.3
+        ],
+        [
+          "T",
+          23.0,
+          50.3
+        ],
+        [
+          "S",
+          30.6,
+          31.1,
+          "?"
+        ],
+        [
+          "C",
+          24.0,
+          30.0,
+          "?"
+        ],
+        [
+          "A",
+          72.9,
+          21.2,
+          "?"
+        ],
+        [
+          "N",
+          49.4,
+          52.2,
+          "?"
+        ],
+        [
+          "M",
+          18.5,
+          97.1,
+          "?"
+        ]
+      ],
+      "arrows": [],
+      "caption": "Sidhu needed Skarbrand alive to remove Garadon and trap more terrain."
+    }
+  ],
+  "outcome": "Loss"
+}

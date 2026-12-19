@@ -1,4 +1,7 @@
 "use client";
+import { UnitLabels } from "../../UnitLabels";
+import { Playbook } from "./Playbook";
+import Ranges, { gap, diameters as dims } from "./Ranges";
 import { useState } from "react";
 import Link from "next/link";
 import positions from "./positions.json";
@@ -23,54 +26,48 @@ const labels: Record<string, string> = {
   Q: "Prosecutors · home",
   R: "Prosecutors · screen",
 };
-const dims: Record<string, number> = {
-  B: 100,
-  L: 100,
-  H: 60,
-  P: 32,
-  N: 40,
-  S: 32,
-  T: 40,
-  A: 40,
-  D: 40,
-  X: 60,
-  Y: 100,
-  C: 150,
-  W: 32,
-  Q: 32,
-  R: 32,
-  G: 130,
-  K: 100,
-  J: 90,
-};
 const steps = [
   [
-    "Deployment",
-    "Protect both launch lanes",
-    "Keep the Hounds on home and aim the led Plaguebearers at the upper expansion. The Caladius has a long shot into your support units. Keep them out of sight.",
-    "Start Be’lakor and the Lord 3.06″ apart edge to edge. Choose Wreathed if the guns can see them. Both front edges are 27.03″ from the enemy line, so a 10″ move straight at them can beat the screen.",
-    "The Nurglings sit 8.46″ off red. A Witchseeker directly opposite has less than half an inch of forward Scout movement. Slide the screen to match the real deployment.",
+    "Deploy",
+    "Make him cross the gap",
+    "Start Be’lakor and the Lord 3.06″ apart, each 28.28″ off red. Wreathed requires more than a 10″ move to get within 18″ even on the line. From the Telemon shown, it needs 15.97″ or 15.31″ to shoot them. Both require a 6″ Advance and Assault from there. Directly opposite on red it only needs to Advance 1″.",
+    "Hide Hounds on home. Stage Sloppity’s squad behind the upper expansion. The nearest Allarus are 26.58″ away, beyond their 25″ maximum. The Achillus needs 27.34″ and reaches 27″. The tank can still shoot visible support units.",
+    "Deploy Nurglings opposite Witchseekers, more than 8″ from the zone and all enemies. Here the gap to red is 8.46″. A Scout directly from the line straight at a base gains under 0.47″. A diagonal route or different deployment changes that.",
   ],
   [
-    "Turn one",
-    "Take the near triangle if safe",
-    "Only push Be’lakor here after checking the dreadnoughts. This example uses a 9.93″ move taking to the skies. If you go first into a full countercharge, concede the 3 VP and stay back.",
-    "Move the Plaguebearers onto your natural. Make it sticky at the end of your next Command phase. Keep Sloppity near the contested edge for his 6″ test.",
-    "Stage Screamers on the lower flank. The opposing expansion is too far for a 14″ Normal move from deployment. Avoid gifting Purge a cheap kill.",
+    "T1 first",
+    "Protect the counterattack",
+    "Move Plaguebearers first. Two bases touch the near expansion with the back rank trailing. Sloppity stays behind them. The Allarus are 23.63″ away and need at least a 5″ Advance plus a 12″ charge, or a 6″ Advance and 11+. The Achillus still threatens on a long roll.",
+    "If the Scout block has done its job, pull Nurglings 4.75″ back behind the lower wall. They remain vulnerable to a charge. Keep them in the lane if denying a dread move is worth a kill.",
+    "Keep the monster pair back and concede 3 VP if the centre is a trap. Move Screamers only 5.5″ along the lower edge, outside straight 19″ flamer reach after Scouts have resolved unless the Sisters Advance.",
   ],
   [
-    "Turn two",
-    "Land in two waves",
-    "The GUO lands 8.45″ from the lower Allarus in this example. Put Nurgle’s Rot on a reachable enemy at the end of your Movement phase. Keep Be’lakor on the near centre.",
-    "Use the top lane for Skarbrand and the led Crushers. Their nearest gaps to the illustrated enemy are 12.60″ and 8.87″. These are staging drops. Skarbrand cannot charge from that spot.",
-    "If going second, consider 1 CP Rapid Ingress at the end of their second Movement phase behind cover instead. Defer a blocked unit to round three. Recheck all distances after their moves.",
+    "T1 press",
+    "Take the triangle only if the lane opens",
+    "Going second, remeasure after his moves. If his guns or countercharges are still live, use T1 first instead. This example moves the Plaguebearers, then flies Be’lakor 9.91″ onto the near triangle for 3 VP.",
+    "The Lord moves 7.42″ to remain 4.68″ from Be’lakor. The Achillus shown only has to close 3.01″ to shoot Be’lakor and the Telemon 6.15″. Wreathed is no substitute for cover now.",
+    "The Screamers are 14.34″ from the Witchseekers. Only take this position out of sight or after removing the flamers. The Nurglings shown forward are a deliberate speed bump, not a scoring unit.",
+  ],
+  [
+    "T2 stage",
+    "Hold the middle if he screens well",
+    "Against a patient opponent the GUO can land on the near centre with an 8.45″ gap to the lower Allarus. Debuff the threat within 12″. Keep the Lord within 6″ of Be’lakor.",
+    "Skarbrand is 12.60″ from his closest target here. He cannot declare. The led Crushers are 8.87″ away and need 8+ with the instrument before accounting for walls. These are staging positions.",
+    "If either unit would die on the return, leave it in reserve for round three. Keep the Hounds spread across home. Watch for one 40 mm base behind the natural.",
+  ],
+  [
+    "T2 attack",
+    "Punish a committed flank",
+    "The upper three Allarus have moved 5.05″ forward in this alternative. Their closest edge is now 16.80″ from the led Plaguebearers. They threaten your next primary.",
+    "Skarbrand arrives 6.55″ from that squad via Denizens for 1 CP. The top corridor fits his 100 mm base. A 7+ reaches, with a full reroll if you kept 1 CP. The GUO still occupies centre if he fails.",
+    "The Crushers stay in reserve for round three. Check for Vigil Unending, intervention and the Achillus countercharge before choosing the trade. Skip the attack if the Allarus cannot threaten your score.",
   ],
 ];
 const clips = [
   [
     "02 DEC 2026",
     "Art of War · Imperial Knights",
-    "Same four monsters, both enhancements, Hounds and Plaguebearers. Different mission pairing. Members only, based on the published chapters.",
+    "Same four monsters, both enhancements, Hounds and Plaguebearers. Different mission pairing. Members only. See the offline film room for annotated frames.",
     "GCvjuyOvmQs",
     "13:07",
     "28:18",
@@ -110,8 +107,9 @@ const clips = [
   ],
 ];
 function Board() {
+  const [showNames, toggle] = useState(true);
   const [split, selectSplit] = useState("");
-  const singles = split === "T" ? ["T", "1", "2"] : ["1", "2", "3"];
+  const singles = split === "T" ? ["Trajann", "1", "2"] : ["1", "2", "3"];
   const [step, move] = useState(0),
     [mode, layer] = useState("Scout"),
     [flip, rotate] = useState(false),
@@ -130,7 +128,7 @@ function Board() {
       ? labels[k]
       : k === "T0"
         ? "Trajann alone"
-        : "Solo Allarus · " + k[0] + singles[+k[1]];
+        : "Solo Allarus " + singles[+k[1]];
   const active = here[selected] ? selected : "B";
   const coords = here[active];
   const list = Object.entries(here);
@@ -143,18 +141,23 @@ function Board() {
     <section id="board" className="hp-main">
       <div className="hp-board">
         <div className="hp-controls">
-          {["Scout", "Wreathed", "Screen", "Ruler", "Clear"].map((v) => (
-            <button
-              key={v}
-              aria-pressed={mode === v}
-              onClick={() => {
-                layer(v);
-                set([]);
-              }}
-            >
-              {v}
-            </button>
-          ))}
+          <button aria-pressed={showNames} onClick={() => toggle(!showNames)}>
+            Names
+          </button>
+          {["Scout", "Wreathed", "Charge", "Screen", "Ruler", "Clear"].map(
+            (v) => (
+              <button
+                key={v}
+                aria-pressed={mode === v}
+                onClick={() => {
+                  layer(v);
+                  set([]);
+                }}
+              >
+                {v}
+              </button>
+            ),
+          )}
           <button
             onClick={() => {
               rotate(!flip);
@@ -164,179 +167,210 @@ function Board() {
             ↻ Rotate
           </button>
         </div>
-        <svg
-          viewBox="0 0 60 44"
-          style={{ cursor: mode === "Ruler" ? "crosshair" : "default" }}
-          aria-label="Hammer and Anvil measured deployment plan"
-          onClick={(e) => {
-            if (mode !== "Ruler") return;
-            const box = e.currentTarget.getBoundingClientRect();
-            const v = [
-              (60 * (e.clientX - box.left)) / box.width,
-              (44 * (e.clientY - box.top)) / box.height,
-            ];
-            set(points.length === 1 ? [...points, v] : [v]);
-          }}
-        >
-          <g
-            transform={
-              flip
-                ? "translate(0 44) rotate(-90)"
-                : "translate(60 0) rotate(90)"
-            }
+        <div style={{ overflow: "auto" }}>
+          <svg
+            viewBox="0 0 60 44"
+            style={{
+              minWidth: showNames && mode !== "Ruler" ? "650px" : undefined,
+              cursor: mode === "Ruler" ? "crosshair" : "default",
+            }}
+            aria-label="Hammer and Anvil measured deployment plan"
+            onClick={(e) => {
+              if (mode !== "Ruler") return;
+              const box = e.currentTarget.getBoundingClientRect();
+              const v = [
+                (60 * (e.clientX - box.left)) / box.width,
+                (44 * (e.clientY - box.top)) / box.height,
+              ];
+              set(points.length === 1 ? [...points, v] : [v]);
+            }}
           >
-            <image
-              href={
-                (process.env.NEXT_PUBLIC_BASE_PATH ?? "") +
-                "/matchups/hammer-anvil.png"
+            <g
+              transform={
+                flip
+                  ? "translate(0 44) rotate(-90)"
+                  : "translate(60 0) rotate(90)"
               }
-              x={(-269 * 44) / 1115}
-              y={(-757 * 60) / 1520}
-              width={(1653 * 44) / 1115}
-              height={(2833 * 60) / 1520}
-              preserveAspectRatio="none"
-            />
-          </g>
-          {list.flatMap(([key, pts]) =>
-            pts.map(([x, y], j) => {
-              const [a, b] = path(x, y),
-                pad =
-                  mode === "Scout" && key === "N"
-                    ? 8
-                    : mode === "Wreathed" && "BL".includes(key)
-                      ? 18
-                      : mode === "Screen" && "BLHPNSGKJ".includes(key)
+            >
+              <image
+                href={
+                  (process.env.NEXT_PUBLIC_BASE_PATH ?? "") +
+                  "/matchups/hammer-anvil.png"
+                }
+                x={(-269 * 44) / 1115}
+                y={(-757 * 60) / 1520}
+                width={(1653 * 44) / 1115}
+                height={(2833 * 60) / 1520}
+                preserveAspectRatio="none"
+              />
+            </g>
+            {list.flatMap(([key, pts]) =>
+              pts.map(([x, y], j) => {
+                const [a, b] = path(x, y),
+                  pad =
+                    mode === "Charge" &&
+                    key === ("BLHPNSGKJ".includes(active) ? active : "B")
+                      ? 12
+                      : mode === "Scout" && key === "N"
                         ? 8
-                        : 0;
-              if (!pad) return null;
-              const r = dims[key] / 50.8;
-              if (key === "H" || key === "J") {
-                // An oval's offset follows its outward normals, not an enlarged ellipse.
-                const rx = (key === "H" ? 35.5 : 52) / 50.8;
-                const outline = Array.from({ length: 360 }, (_, i) => {
-                  const t = (i * Math.PI) / 180,
-                    c = Math.cos(t),
-                    s = Math.sin(t),
-                    n = Math.hypot(c / rx, s / r);
-                  return [
-                    a + rx * c + (pad * c) / rx / n,
-                    b + r * s + (pad * s) / r / n,
-                  ].join(",");
-                }).join(" ");
+                        : mode === "Wreathed" &&
+                            "BLHPNSGKJ".includes(key) &&
+                            gap(here, key, "B") <= 6
+                          ? 18
+                          : mode === "Screen" && "BLHPNSGKJ".includes(key)
+                            ? 8
+                            : 0;
+                if (!pad) return null;
+                const r = dims[key] / 50.8;
+                if (key === "H" || key === "J") {
+                  // An oval's offset follows its outward normals, not an enlarged ellipse.
+                  const rx = (key === "H" ? 35.5 : 52) / 50.8;
+                  const outline = Array.from({ length: 360 }, (_, i) => {
+                    const t = (i * Math.PI) / 180,
+                      c = Math.cos(t),
+                      s = Math.sin(t),
+                      n = Math.hypot(c / rx, s / r);
+                    return [
+                      a + rx * c + (pad * c) / rx / n,
+                      b + r * s + (pad * s) / r / n,
+                    ].join(",");
+                  }).join(" ");
+                  return (
+                    <polygon
+                      key={key + j}
+                      points={outline}
+                      stroke={mode === "Charge" ? "#bd2852" : "#058978"}
+                      strokeWidth=".13"
+                      strokeDasharray=".42 .19"
+                      fill="none"
+                    />
+                  );
+                }
                 return (
-                  <polygon
-                    key={key + j}
-                    points={outline}
-                    stroke="#058978"
-                    strokeWidth=".13"
-                    strokeDasharray=".42 .19"
-                    fill="none"
-                  />
-                );
-              }
-              return (
-                <ellipse
-                  key={key + j}
-                  cx={a}
-                  cy={b}
-                  rx={pad + r}
-                  ry={pad + r}
-                  fill={mode === "Screen" ? "none" : "#00baac10"}
-                  stroke={
-                    key === "L"
-                      ? "#ab56db"
-                      : mode === "Scout"
-                        ? "#c43b29"
-                        : "#058978"
-                  }
-                  strokeWidth=".13"
-                  strokeDasharray=".42 .19"
-                />
-              );
-            }),
-          )}
-          {list.flatMap(([key, pts]) =>
-            pts.map(([x, y], j) => {
-              const [a, b] = path(x, y),
-                enemy = "TADXYCWQR".includes(key[0]),
-                r = dims[key[0]] / 50.8;
-              const code =
-                key.length > 1
-                  ? singles[+key[1]]
-                  : key === "T" && j > 0
-                    ? "2"
-                    : key === "P" && j === 10
-                      ? "F"
-                      : key === "J" && j === 6
-                        ? "M"
-                        : key;
-              return (
-                <g
-                  key={key + j}
-                  onClick={() => {
-                    if (mode !== "Ruler") pick(key);
-                  }}
-                  style={{ cursor: mode === "Ruler" ? "crosshair" : "pointer" }}
-                >
-                  <title>
-                    {name(key) + " · " + (60 - y).toFixed(2) + ", " + x}
-                  </title>
                   <ellipse
+                    key={key + j}
                     cx={a}
                     cy={b}
-                    rx={
-                      (key === "H"
-                        ? 35.5
-                        : key === "C"
-                          ? 95
-                          : key === "J"
-                            ? 52
-                            : dims[key[0]]) / 50.8
+                    rx={pad + r}
+                    ry={pad + r}
+                    fill={mode === "Screen" ? "none" : "#00baac10"}
+                    stroke={
+                      mode === "Charge"
+                        ? "#bd2852"
+                        : key === "L"
+                          ? "#ab56db"
+                          : mode === "Scout"
+                            ? "#c43b29"
+                            : "#058978"
                     }
-                    ry={r}
-                    fill={
-                      key === active ? "#fff" : enemy ? "#ffb66c" : "#73edce"
-                    }
-                    stroke="#142637"
-                    strokeWidth=".12"
+                    strokeWidth=".13"
+                    strokeDasharray=".42 .19"
                   />
-                  <text
-                    x={a}
-                    y={b + 0.026}
-                    fill="#102431"
-                    fontSize={Math.min(1.45, r * 1.06)}
-                    textAnchor="middle"
-                    dominantBaseline="central"
-                    fontWeight="bold"
+                );
+              }),
+            )}
+            {list.flatMap(([key, pts]) =>
+              pts.map(([x, y], j) => {
+                const [a, b] = path(x, y),
+                  enemy = "TADXYCWQR".includes(key[0]),
+                  r = dims[key[0]] / 50.8;
+                return (
+                  <g
+                    key={key + j}
+                    onClick={() => {
+                      if (mode !== "Ruler") pick(key);
+                    }}
+                    style={{
+                      cursor: mode === "Ruler" ? "crosshair" : "pointer",
+                    }}
                   >
-                    {code}
-                  </text>
-                </g>
-              );
-            }),
-          )}
-          {points.length === 2 && (
-            <line
-              x1={points[0][0]}
-              y1={points[0][1]}
-              x2={points[1][0]}
-              y2={points[1][1]}
-              stroke="#ff2c72"
-              strokeWidth=".2"
-            />
-          )}
-          {points.map(([x, y], i) => (
-            <circle
-              key={i}
-              cx={x}
-              cy={y}
-              r=".34"
-              fill="#ff2c72"
-              stroke="white"
-              strokeWidth=".1"
-            />
-          ))}
-        </svg>
+                    <title>
+                      {name(key) + " · " + (60 - y).toFixed(2) + ", " + x}
+                    </title>
+                    <ellipse
+                      cx={a}
+                      cy={b}
+                      rx={
+                        (key === "H"
+                          ? 35.5
+                          : key === "C"
+                            ? 95
+                            : key === "J"
+                              ? 52
+                              : dims[key[0]]) / 50.8
+                      }
+                      ry={r}
+                      fill={
+                        key === active ? "#fff" : enemy ? "#ffb66c" : "#73edce"
+                      }
+                      stroke="#142637"
+                      strokeWidth=".12"
+                    />
+                  </g>
+                );
+              }),
+            )}
+            {showNames && mode !== "Ruler" && (
+              <g transform="scale(0.0375)">
+                <UnitLabels
+                  height={44 / 0.0375}
+                  selected={active}
+                  choose={pick}
+                  pins={list.map(([key, pts]) => {
+                    const index =
+                      key === "T"
+                        ? 0
+                        : key === "P"
+                          ? 10
+                          : key === "J"
+                            ? 6
+                            : Math.floor(pts.length / 2);
+                    const [x, y] = path(pts[index][0], pts[index][1]);
+                    return {
+                      code: key,
+                      name: name(key),
+                      x: x / 0.0375,
+                      y: y / 0.0375,
+                      enemy: "TADXYCWQR".includes(key[0]),
+                    };
+                  })}
+                  avoid={list.flatMap(([k, pts]) =>
+                    pts.map(([x, y]) => {
+                      const [u, v] = path(x, y);
+                      return {
+                        cx: u / 0.0375,
+                        cy: v / 0.0375,
+                        w: dims[k[0]] / 25.4 / 0.0375,
+                        h: dims[k[0]] / 25.4 / 0.0375,
+                      };
+                    }),
+                  )}
+                />
+              </g>
+            )}
+            {points.length === 2 && (
+              <line
+                x1={points[0][0]}
+                y1={points[0][1]}
+                x2={points[1][0]}
+                y2={points[1][1]}
+                stroke="#ff2c72"
+                strokeWidth=".2"
+              />
+            )}
+            {points.map(([x, y], i) => (
+              <circle
+                key={i}
+                cx={x}
+                cy={y}
+                r=".34"
+                fill="#ff2c72"
+                stroke="white"
+                strokeWidth=".1"
+              />
+            ))}
+          </svg>
+        </div>
         <div className="hp-caption">
           {mode === "Ruler"
             ? points.length === 2
@@ -344,26 +378,21 @@ function Board() {
               : points.length
                 ? "Tap the end point"
                 : "Tap any two points to measure in inches"
-            : mode === "Scout"
-              ? "8″ from Nurgling bases · Scouts must finish outside"
-              : mode === "Screen"
-                ? "8″ Deep Strike exclusion per friendly base · Check the full enemy base"
-                : mode === "Wreathed"
-                  ? "18″ from Be’lakor and the Lord · Check the 6″ link after moving"
-                  : "44 × 60 inches · Select a base to identify it"}
+            : mode === "Charge"
+              ? "12″ from " +
+                name("BLHPNSGKJ".includes(active) ? active : "B") +
+                " · enemy must reach the line to try a 12 before modifiers"
+              : mode === "Scout"
+                ? "8″ from Nurgling bases · Scouts must finish outside"
+                : mode === "Screen"
+                  ? "8″ Deep Strike exclusion per friendly base · Check the full enemy base"
+                  : mode === "Wreathed"
+                    ? "If Wreathed is active, each shooter must reach the 18″ line of its target · Check the 6″ link"
+                    : "44 × 60 inches · Select a base to identify it"}
         </div>
         <div className="hp-legend">
           {list.map(([k]) => (
             <button key={k} aria-pressed={active === k} onClick={() => pick(k)}>
-              <b
-                style={{
-                  color: "TADXYCWQR".includes(k[0])
-                    ? "var(--sand)"
-                    : "var(--mint)",
-                }}
-              >
-                {k.length === 1 ? k : singles[+k[1]]}
-              </b>{" "}
               {name(k)}
             </button>
           ))}
@@ -378,7 +407,8 @@ function Board() {
               onClick={() => {
                 move(i);
                 set([]);
-                layer(["Scout", "Wreathed", "Screen"][i]);
+                layer(["Scout", "Screen", "Wreathed", "Screen", "Clear"][i]);
+                pick(["B", "P", "B", "G", "K"][i]);
               }}
             >
               {s}
@@ -387,8 +417,8 @@ function Board() {
         </div>
         <div className="hp-intel">
           <small>
-            0{step + 1} / 03 &nbsp; · &nbsp;{" "}
-            {step === 0 ? "24 Daemons on board" : "Example position"}
+            0{step + 1} / 05 &nbsp; · &nbsp;{" "}
+            {step === 0 ? "24 models on board" : "Example position"}
           </small>
           <h2>{steps[step][1]}</h2>
           {steps[step].slice(2).map((s, i) => (
@@ -443,6 +473,7 @@ function Board() {
           </strong>
         </div>
       </aside>
+      <Ranges board={here} active={active} name={name} step={step} />
     </section>
   );
 }
@@ -801,12 +832,17 @@ export default function Game() {
           </b>
         </div>
       </div>
+      <div className="hp-tabs">
+        <a href="#go-turn">Turn two plan and ten annotated examples ↓</a> ·{" "}
+        <a href="#threats">Enemy rules ↓</a>
+      </div>
       <Board />
       <div className="hp-note">
-        Blue deploys left. Custodes positions, Trajann with the pair, and
-        unchanged enemy positions between steps are examples. Rotate for the
-        opposite side. F in the Plaguebearers is Sloppity. M in the Crushers is
-        the Skullmaster. The ruler measures points, not movement legality.{" "}
+        Blue starts left. Each view is an alternative snapshot. Trajann joins
+        the pair here. The Custodes stay put except for the upper Allarus in T2
+        attack. Remeasure against actual moves. Rotate for the opposite side.
+        Leader lines point to the attached character in led squads. Switch Names
+        off to inspect bases. The ruler measures points, not movement legality.{" "}
         <a
           href={
             (process.env.NEXT_PUBLIC_BASE_PATH ?? "") +
@@ -817,6 +853,7 @@ export default function Game() {
         </a>{" "}
         · <a href={gdm}>GDMissions ↗</a> · <a href={gw}>GW p.12 ↗</a>
       </div>
+      <Playbook />
       <section aria-label="Mission cards">
         <div className="hp-grid">
           <article>
@@ -1015,6 +1052,9 @@ export default function Game() {
       <section id="vods">
         <small>04 / Film room</small>
         <h2>Monster Mash on stream</h2>
+        <Link href="/film/">
+          Browse the annotated games and tactical maps →
+        </Link>
         <p>
           Closest list first, then matchup studies. These games predate the
           December update. Use them for deployment decisions and timing.

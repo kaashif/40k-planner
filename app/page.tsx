@@ -2,6 +2,7 @@ import Link from 'next/link';
 import VodReview from './vod/VodReview';
 import './vod/vod.css';
 const tools=[
+ ["/film/","Chaos Daemons · Take and Hold film room","Match replays with labelled screenshots, tactical maps, unit tracking and event logs."],
  ["/matchups/custodes-purge/","Monster Mash vs Custodes · Hammer and Anvil","Take and Hold against Purge the Foe. Measure Layout A, compare profiles and plan the turn-two drops."],
  ['/armies/daemonic-incursion/','Daemonic Incursion: lists and winning games','Exact recent tournament rosters, confirmed winning VODs, Monster Mash comparisons and rules reminders.'],
  ['/matchups/custodes/','Daemonic Incursion vs Custodes','Skullmaster roster, reserve timing, matchup rules and 11th-edition profiles for both armies.'],

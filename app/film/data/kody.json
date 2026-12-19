@@ -1,0 +1,1183 @@
+{
+  "title": "Kody McKinnon vs Robert Moreau",
+  "opponent": "Orks",
+  "event": "The Challengers Cup 2026",
+  "date": "2026-09-12",
+  "video": "X172BWIepS0",
+  "mission": "Take and Hold vs Reconnaissance",
+  "result": "64–94 · 5–15 team points",
+  "intro": "McKinnon plays Plague Legion and Warptide with four led Plaguebearer squads. The Orks take Reconnaissance. That gives Daemons Purge and Secure, a different primary from your Custodes pairing. Watch how the screen affects the aircraft and where the Nurgle infantry go next.",
+  "lesson": "Give the Nurglings a specific lane. Keep another unit behind them that actually has OC. McKinnon protects his near expansion for several turns but the aircraft and Deffkoptas force him to keep defending his own side.",
+  "sources": [
+    [
+      "Barely Battle Ready · Daemon list",
+      "https://www.youtube.com/watch?v=X172BWIepS0&t=1590s"
+    ],
+    [
+      "Ork aircraft and walkers",
+      "https://www.youtube.com/watch?v=X172BWIepS0&t=1830s"
+    ],
+    [
+      "Nurglings correction",
+      "https://www.youtube.com/watch?v=X172BWIepS0&t=3840s"
+    ],
+    [
+      "Result on screen",
+      "https://www.youtube.com/watch?v=X172BWIepS0&t=14150s"
+    ],
+    [
+      "40K VOD Index",
+      "https://40kvodindex.com/games/kody-mckinnon-chaos-daemons-vs-robert-moreau-orks-1503"
+    ],
+    [
+      "Primary missions",
+      "https://wahapedia.ru/wh40k11ed/the-rules/warhammer-event-companion/"
+    ],
+    [
+      "Sloppity Bilepiper",
+      "https://wahapedia.ru/wh40k11ed/factions/chaos-daemons/Sloppity-Bilepiper"
+    ],
+    [
+      "Plaguebearers",
+      "https://wahapedia.ru/wh40k11ed/factions/chaos-daemons/Plaguebearers"
+    ]
+  ],
+  "units": {
+    "G": [
+      "Great Unclean One",
+      "d"
+    ],
+    "R": [
+      "Rotigus",
+      "d"
+    ],
+    "S": [
+      "Plaguebearers + Sloppity Bilepiper",
+      "d"
+    ],
+    "E": [
+      "Plaguebearers + Epidemius",
+      "d"
+    ],
+    "P": [
+      "Plaguebearers + enhanced Poxbringer",
+      "d"
+    ],
+    "Q": [
+      "Plaguebearers + second Poxbringer",
+      "d"
+    ],
+    "B": [
+      "Beast of Nurgle",
+      "d"
+    ],
+    "N": [
+      "Nurglings",
+      "d"
+    ],
+    "H": [
+      "Blue Horrors · upper",
+      "d"
+    ],
+    "I": [
+      "Blue Horrors · middle",
+      "d"
+    ],
+    "A": [
+      "Skull Cannon · upper",
+      "d"
+    ],
+    "C": [
+      "Skull Cannon · home",
+      "d"
+    ],
+    "D": [
+      "Skull Cannon · lower",
+      "d"
+    ],
+    "1": [
+      "Big Mek Dakkarig · red",
+      "e"
+    ],
+    "2": [
+      "Big Mek Dakkarig · dark",
+      "e"
+    ],
+    "3": [
+      "Big Mek Dakkarig · blue",
+      "e"
+    ],
+    "K": [
+      "Killa Kans",
+      "e"
+    ],
+    "V": [
+      "Warbikers + Warboss on Warbike · upper",
+      "e"
+    ],
+    "W": [
+      "Warbikers + Warboss on Warbike · lower",
+      "e"
+    ],
+    "X": [
+      "Gretchin · upper",
+      "e"
+    ],
+    "Y": [
+      "Gretchin · lower",
+      "e"
+    ],
+    "O": [
+      "Warboss or solo character",
+      "e"
+    ],
+    "J": [
+      "Deffkoptas · left edge",
+      "e"
+    ],
+    "L": [
+      "Deffkoptas · upper",
+      "e"
+    ],
+    "M": [
+      "Deffkoptas · right edge",
+      "e"
+    ],
+    "F": [
+      "Ork aircraft · likely Wazbom Blastajet",
+      "e"
+    ],
+    "T": [
+      "Ork aircraft · second",
+      "e"
+    ]
+  },
+  "board": [
+    26.95,
+    11.67,
+    64.45,
+    84.58
+  ],
+  "terrain": [
+    [
+      44.69,
+      28.61,
+      7.58,
+      24.44,
+      0
+    ],
+    [
+      56.25,
+      24.03,
+      2.03,
+      11.39,
+      0
+    ],
+    [
+      60.78,
+      32.22,
+      6.33,
+      3.61,
+      0
+    ],
+    [
+      70.08,
+      28.47,
+      2.73,
+      18.89,
+      0
+    ],
+    [
+      82.73,
+      35.14,
+      7.42,
+      21.25,
+      0
+    ],
+    [
+      38.75,
+      45.69,
+      3.75,
+      11.94,
+      0
+    ],
+    [
+      44.61,
+      57.78,
+      5.39,
+      11.25,
+      0
+    ],
+    [
+      59.22,
+      54.17,
+      12.19,
+      19.72,
+      0
+    ],
+    [
+      73.83,
+      43.33,
+      4.77,
+      12.22,
+      0
+    ],
+    [
+      80.39,
+      60.56,
+      4.14,
+      10.97,
+      0
+    ],
+    [
+      36.72,
+      71.53,
+      7.81,
+      20.83,
+      0
+    ],
+    [
+      48.59,
+      73.19,
+      2.73,
+      19.31,
+      0
+    ],
+    [
+      58.36,
+      76.67,
+      6.41,
+      3.61,
+      0
+    ],
+    [
+      62.66,
+      79.86,
+      2.34,
+      10.83,
+      0
+    ],
+    [
+      74.53,
+      77.22,
+      7.81,
+      22.5,
+      0
+    ]
+  ],
+  "objectives": [
+    [
+      83.2,
+      35.83,
+      "Home"
+    ],
+    [
+      74.3,
+      76.11,
+      "Near"
+    ],
+    [
+      59.3,
+      55.0,
+      "Centre"
+    ],
+    [
+      43.2,
+      31.67,
+      "Far"
+    ],
+    [
+      36.41,
+      72.08,
+      "Orks"
+    ]
+  ],
+  "frames": [
+    {
+      "time": 3700,
+      "phase": "Deployment",
+      "title": "Leave room for the last infiltrator",
+      "read": "McKinnon calls out two Blue Horror units and Nurglings at 0:36:40. At 0:54:20 he places Sloppity’s squad by the home ruin, then checks exposure at 0:55:40. The two Blue Horror screens are down here. The Nurglings are missing. He acknowledges the omission at 1:04:00.",
+      "plan": "Put your Nurglings beside the Hounds before deployment as a physical reminder. Once the Witchseekers are down, measure the legal infiltrator strip and place all three bases before Scouts.",
+      "status": "The top-right blue marker is Daemon home. The sidebar changes order when the first player is selected. The fourth Plaguebearer squad has no clear starting location. The rigs, bosses and repeated squads are inferred from shape, deployment order and commentary. The planes and more Koptas are off camera.",
+      "labels": [
+        [
+          "G",
+          86.25,
+          64.17
+        ],
+        [
+          "R",
+          85.39,
+          52.08
+        ],
+        [
+          "S",
+          82.27,
+          48.75
+        ],
+        [
+          "E",
+          81.72,
+          71.53
+        ],
+        [
+          "P",
+          75.55,
+          33.61
+        ],
+        [
+          "B",
+          81.41,
+          81.25,
+          "?"
+        ],
+        [
+          "H",
+          61.17,
+          26.53
+        ],
+        [
+          "I",
+          76.64,
+          43.47
+        ],
+        [
+          "A",
+          73.91,
+          24.31
+        ],
+        [
+          "C",
+          81.25,
+          32.5
+        ],
+        [
+          "D",
+          85.7,
+          79.44
+        ],
+        [
+          "1",
+          31.56,
+          28.47,
+          "?"
+        ],
+        [
+          "2",
+          33.36,
+          46.11,
+          "?"
+        ],
+        [
+          "3",
+          45.55,
+          85.42,
+          "?"
+        ],
+        [
+          "K",
+          43.05,
+          74.31
+        ],
+        [
+          "V",
+          36.02,
+          55.14,
+          "?"
+        ],
+        [
+          "W",
+          42.73,
+          90.28,
+          "?"
+        ],
+        [
+          "X",
+          35.39,
+          30.97
+        ],
+        [
+          "Y",
+          37.73,
+          72.78
+        ],
+        [
+          "J",
+          29.61,
+          71.94,
+          "?"
+        ],
+        [
+          "O",
+          39.45,
+          71.53,
+          "?"
+        ]
+      ],
+      "arrows": [
+        [
+          76.56,
+          43.19,
+          66.8,
+          55.28,
+          "d"
+        ],
+        [
+          81.95,
+          71.94,
+          75.0,
+          72.08,
+          "d"
+        ]
+      ],
+      "caption": "Two Blue Horror units and Nurglings prepare to limit the Orks’ arrival options."
+    },
+    {
+      "time": 4200,
+      "phase": "Round 1 · Daemons",
+      "title": "The screen has three layers",
+      "read": "After the placement correction, the three Nurgling bases appear in a vertical line immediately left of the lower-right ruin. Epidemius stages behind that line at 1:05:10. Sloppity’s move is discussed at 1:06:30. A second line of small blue models sits outside the central square.",
+      "plan": "Use the Nurglings to deny a route, then shelter the models that will score. Blue Horrors supply the second screen here. Your list has none, so keep the Screamers free unless their presence changes the score.",
+      "status": "The fourth Plaguebearer squad remains unlocated. The Beast is the small multicoloured base at the bottom. The two oval bike groups and the walkers overlap in the Ork deployment area. Aircraft have not arrived.",
+      "labels": [
+        [
+          "G",
+          83.91,
+          71.81
+        ],
+        [
+          "R",
+          85.78,
+          53.06
+        ],
+        [
+          "S",
+          79.69,
+          59.72,
+          "?"
+        ],
+        [
+          "E",
+          76.09,
+          71.81
+        ],
+        [
+          "P",
+          74.92,
+          33.47
+        ],
+        [
+          "B",
+          79.45,
+          86.11,
+          "?"
+        ],
+        [
+          "N",
+          69.84,
+          76.94
+        ],
+        [
+          "H",
+          59.06,
+          26.81
+        ],
+        [
+          "I",
+          66.56,
+          56.39
+        ],
+        [
+          "A",
+          73.83,
+          24.31
+        ],
+        [
+          "C",
+          81.56,
+          31.67
+        ],
+        [
+          "D",
+          83.12,
+          81.94
+        ],
+        [
+          "1",
+          31.56,
+          28.47,
+          "?"
+        ],
+        [
+          "2",
+          33.36,
+          46.11,
+          "?"
+        ],
+        [
+          "3",
+          45.55,
+          85.42,
+          "?"
+        ],
+        [
+          "K",
+          43.05,
+          74.31
+        ],
+        [
+          "V",
+          36.02,
+          55.14,
+          "?"
+        ],
+        [
+          "W",
+          42.73,
+          90.28,
+          "?"
+        ],
+        [
+          "X",
+          35.39,
+          30.97
+        ],
+        [
+          "Y",
+          37.73,
+          72.78
+        ],
+        [
+          "J",
+          29.61,
+          71.94,
+          "?"
+        ],
+        [
+          "O",
+          39.45,
+          71.53,
+          "?"
+        ]
+      ],
+      "arrows": [
+        [
+          69.84,
+          76.53,
+          60.31,
+          76.67,
+          "d"
+        ],
+        [
+          66.64,
+          56.25,
+          59.22,
+          55.69,
+          "d"
+        ]
+      ],
+      "caption": "Three Nurgling bases extend the screen in front of the Plaguebearers."
+    },
+    {
+      "time": 5000,
+      "phase": "Round 1 · Orks",
+      "title": "The aircraft take the long way around",
+      "read": "At 1:18:00 Moreau credits the screen when checking an aircraft entry. At 1:20:30 he shifts the planes back to reduce exposure to the Daemons. Their wings overlap at the bottom. The Kans have entered the central square, with Horrors on the other side and Nurglings still beside the expansion.",
+      "plan": "Your opponent can land one Allarus in a much smaller gap. Test the whole 40 mm base against your screen before moving the Hounds. Cover the shortest approach to the natural first.",
+      "status": "The flight stands overlap and the lower overlay hides part of the wings. Both aircraft positions are approximate. A Wazbom is mentioned at 0:31:50. The second type is unclear. The lower support unit and boss labels are inferred. The fourth Plaguebearer unit is unresolved.",
+      "labels": [
+        [
+          "G",
+          83.83,
+          73.47
+        ],
+        [
+          "R",
+          85.16,
+          53.89
+        ],
+        [
+          "S",
+          80.39,
+          59.86,
+          "?"
+        ],
+        [
+          "E",
+          76.41,
+          71.39
+        ],
+        [
+          "P",
+          74.14,
+          34.31
+        ],
+        [
+          "B",
+          79.38,
+          85.69,
+          "?"
+        ],
+        [
+          "N",
+          70.0,
+          77.64
+        ],
+        [
+          "H",
+          59.53,
+          27.08
+        ],
+        [
+          "I",
+          66.64,
+          56.11
+        ],
+        [
+          "A",
+          74.14,
+          23.75
+        ],
+        [
+          "C",
+          81.88,
+          31.39
+        ],
+        [
+          "D",
+          83.05,
+          82.78
+        ],
+        [
+          "1",
+          37.42,
+          33.19,
+          "?"
+        ],
+        [
+          "2",
+          33.12,
+          46.81,
+          "?"
+        ],
+        [
+          "3",
+          51.95,
+          72.36,
+          "?"
+        ],
+        [
+          "K",
+          55.78,
+          58.47
+        ],
+        [
+          "V",
+          52.97,
+          36.25,
+          "?"
+        ],
+        [
+          "W",
+          63.91,
+          88.06,
+          "?"
+        ],
+        [
+          "X",
+          40.55,
+          30.0
+        ],
+        [
+          "Y",
+          42.19,
+          70.69
+        ],
+        [
+          "J",
+          29.45,
+          71.81,
+          "?"
+        ],
+        [
+          "O",
+          38.91,
+          71.11,
+          "?"
+        ],
+        [
+          "F",
+          52.58,
+          91.53,
+          "?"
+        ],
+        [
+          "T",
+          57.11,
+          90.14,
+          "?"
+        ]
+      ],
+      "arrows": [
+        [
+          43.2,
+          74.31,
+          55.16,
+          59.58,
+          "e"
+        ],
+        [
+          35.7,
+          55.97,
+          52.89,
+          37.22,
+          "e"
+        ]
+      ],
+      "caption": "The screen forces Moreau to reconsider where an aircraft can enter."
+    },
+    {
+      "time": 7620,
+      "phase": "Round 2 · Orks",
+      "title": "Recount the bodies at the expansion",
+      "read": "The caster and players discuss the Beast fighting at 2:00:20. By 2:03:10 Moreau says his first two skirmishing groups are gone. The Nurgling line has also disappeared. A fresh line of Plaguebearers now stretches across the bottom edge of the expansion, while another squad follows the top wall.",
+      "plan": "Your list only has one Plaguebearer squad. If you lose the screen, keep that unit alive until it can make the expansion sticky. If Sloppity needs to force a test, measure 6″ from him.",
+      "status": "The lower Plaguebearer groups overlap, so the leaders are provisional. The aircraft have left this view. The upper and central Horrors include smaller replacement models. The status of individual biker characters is unclear.",
+      "labels": [
+        [
+          "G",
+          81.02,
+          78.33
+        ],
+        [
+          "R",
+          79.45,
+          50.69
+        ],
+        [
+          "S",
+          75.7,
+          71.53,
+          "?"
+        ],
+        [
+          "E",
+          68.83,
+          82.64,
+          "?"
+        ],
+        [
+          "P",
+          61.33,
+          22.78,
+          "?"
+        ],
+        [
+          "B",
+          71.64,
+          89.86,
+          "?"
+        ],
+        [
+          "H",
+          59.06,
+          36.25
+        ],
+        [
+          "I",
+          66.48,
+          50.83
+        ],
+        [
+          "A",
+          74.22,
+          21.11
+        ],
+        [
+          "C",
+          85.7,
+          26.11
+        ],
+        [
+          "D",
+          83.75,
+          85.69
+        ],
+        [
+          "1",
+          37.42,
+          33.33,
+          "?"
+        ],
+        [
+          "2",
+          32.97,
+          46.25,
+          "?"
+        ],
+        [
+          "3",
+          51.95,
+          72.36,
+          "?"
+        ],
+        [
+          "K",
+          55.78,
+          58.19
+        ],
+        [
+          "X",
+          41.02,
+          29.58
+        ],
+        [
+          "Y",
+          42.58,
+          72.08
+        ],
+        [
+          "J",
+          29.77,
+          73.06,
+          "?"
+        ],
+        [
+          "O",
+          39.22,
+          71.94,
+          "?"
+        ]
+      ],
+      "arrows": [
+        [
+          75.86,
+          70.83,
+          64.77,
+          66.67,
+          "d"
+        ]
+      ],
+      "caption": "The fight around the Beast comes down to how many bodies reach the expansion."
+    },
+    {
+      "time": 9831,
+      "phase": "Round 3 · Daemons",
+      "title": "Pushing out exposes the rear",
+      "read": "At 2:35:50 the players discuss leaving a screen open to the planes, then check the edges of the exclusion zones at 2:37:10. By 2:43:20 they weigh denying six Recon points against losing primary. Green infantry are moving left towards the Kans. Two big monsters are still on the right.",
+      "plan": "Before pushing to the other central ruin, check where a lone Allarus could land. Flipping your expansion from round two can give Custodes 3 VP for a new objective. If you still lack it at your next primary check, you lose another 5 VP.",
+      "status": "The small groups near the central ruin overlap. The two Plaguebearer groups with Sloppity and the second Poxbringer are visible but their leaders are uncertain. The Beast and Epidemius are no longer distinct. At least one plane is clipped by the lower edge. The upper Kopta group is visible by the Ork expansion.",
+      "labels": [
+        [
+          "G",
+          81.17,
+          77.92
+        ],
+        [
+          "R",
+          76.95,
+          60.14
+        ],
+        [
+          "S",
+          65.7,
+          71.25,
+          "?"
+        ],
+        [
+          "Q",
+          65.7,
+          61.39,
+          "?"
+        ],
+        [
+          "I",
+          66.09,
+          55.69,
+          "?"
+        ],
+        [
+          "A",
+          73.67,
+          29.03
+        ],
+        [
+          "C",
+          86.95,
+          34.44
+        ],
+        [
+          "D",
+          83.28,
+          86.11
+        ],
+        [
+          "1",
+          49.61,
+          24.44,
+          "?"
+        ],
+        [
+          "2",
+          60.55,
+          39.86,
+          "?"
+        ],
+        [
+          "3",
+          52.42,
+          67.36,
+          "?"
+        ],
+        [
+          "K",
+          56.33,
+          74.58
+        ],
+        [
+          "X",
+          33.36,
+          28.19
+        ],
+        [
+          "Y",
+          41.48,
+          83.06
+        ],
+        [
+          "J",
+          30.55,
+          68.19,
+          "?"
+        ],
+        [
+          "L",
+          45.08,
+          19.86,
+          "?"
+        ],
+        [
+          "O",
+          47.66,
+          69.72,
+          "?"
+        ],
+        [
+          "F",
+          51.48,
+          92.22,
+          "?"
+        ]
+      ],
+      "arrows": [
+        [
+          74.45,
+          71.53,
+          65.55,
+          70.97,
+          "d"
+        ],
+        [
+          55.47,
+          58.33,
+          56.56,
+          74.03,
+          "e"
+        ]
+      ],
+      "caption": "The ground push opens space behind the Daemons for the returning aircraft."
+    },
+    {
+      "time": 11500,
+      "phase": "Round 3 · Orks",
+      "title": "The far edge becomes a second front",
+      "read": "The planes cycle off at 3:00:20. At 3:07:40 the next aircraft entry is discussed. By 3:11:40 a group of Koptas is already on the extreme right, behind the monsters. McKinnon later names both Kopta units as priorities at 3:22:40. He is ahead 38–28 on the live overlay here.",
+      "plan": "Look behind the monsters before committing Skarbrand. A unit holding the centre cannot also protect both board edges. Keep a mobile answer where it can reach a single Allarus after a split.",
+      "status": "The lower infantry string is likely Sloppity’s squad. Several earlier units are missing or mixed with casualties. Kopta squad boundaries at the edges are hard to distinguish. Wing and base overlap obscures the exact aircraft count.",
+      "labels": [
+        [
+          "G",
+          74.77,
+          81.81
+        ],
+        [
+          "R",
+          77.03,
+          60.83
+        ],
+        [
+          "S",
+          58.91,
+          79.44,
+          "?"
+        ],
+        [
+          "A",
+          73.83,
+          28.89
+        ],
+        [
+          "C",
+          86.72,
+          34.03
+        ],
+        [
+          "D",
+          80.23,
+          80.83
+        ],
+        [
+          "1",
+          62.81,
+          20.0,
+          "?"
+        ],
+        [
+          "2",
+          67.58,
+          16.94,
+          "?"
+        ],
+        [
+          "3",
+          52.27,
+          67.08,
+          "?"
+        ],
+        [
+          "K",
+          50.78,
+          84.17
+        ],
+        [
+          "X",
+          40.62,
+          29.44
+        ],
+        [
+          "Y",
+          38.52,
+          83.06
+        ],
+        [
+          "L",
+          45.23,
+          18.89,
+          "?"
+        ],
+        [
+          "M",
+          90.16,
+          65.0,
+          "?"
+        ],
+        [
+          "O",
+          47.66,
+          69.86,
+          "?"
+        ],
+        [
+          "F",
+          40.7,
+          91.53,
+          "?"
+        ]
+      ],
+      "arrows": [
+        [
+          90.08,
+          65.0,
+          79.3,
+          57.64,
+          "e"
+        ]
+      ],
+      "caption": "The aircraft leave the board and Moreau measures another entry on the opposite edge."
+    },
+    {
+      "time": 14150,
+      "phase": "Final score",
+      "title": "The late swing is visible on the scoreboard",
+      "read": "At 3:30:40 the Great Unclean One charges towards the Koptas. The Kans later charge Sloppity’s group at 3:45:10. Moreau reports all four quarters at 3:53:40. The players correct Daemon primary at 3:54:50 and agree on 94–64 at 3:55:10. The 5–15 listing is the team result.",
+      "plan": "Against Purge the Foe, concentrate on the nearer expansion and either central triangle. Immovable Object pays 3 VP for a central objective at the end of your turn. Ask what each screen actually protects before sacrificing it.",
+      "status": "The players have begun wrapping up. The rightmost cannon, walkers, two planes, large monsters and upper-left infantry can be seen. Loose models near the phone are uncertain. Do not infer final control from this frame alone.",
+      "labels": [
+        [
+          "R",
+          63.52,
+          68.89,
+          "?"
+        ],
+        [
+          "G",
+          87.66,
+          67.22,
+          "?"
+        ],
+        [
+          "D",
+          89.77,
+          77.08,
+          "?"
+        ],
+        [
+          "H",
+          49.06,
+          42.64,
+          "?"
+        ],
+        [
+          "1",
+          66.72,
+          17.5,
+          "?"
+        ],
+        [
+          "2",
+          77.58,
+          22.22,
+          "?"
+        ],
+        [
+          "K",
+          60.55,
+          84.03,
+          "?"
+        ],
+        [
+          "X",
+          40.47,
+          29.58
+        ],
+        [
+          "Y",
+          37.5,
+          87.22
+        ],
+        [
+          "M",
+          64.14,
+          43.75,
+          "?"
+        ],
+        [
+          "F",
+          51.25,
+          90.83,
+          "?"
+        ],
+        [
+          "T",
+          68.75,
+          91.11,
+          "?"
+        ]
+      ],
+      "arrows": [],
+      "caption": "The GUO goes after Deffkoptas and the Kans hit Sloppity’s unit in the closing exchanges."
+    }
+  ],
+  "outcome": "Loss"
+}

@@ -1,0 +1,1085 @@
+{
+  "title": "Dillon Schramm vs Marcel Parra",
+  "opponent": "Tyranids",
+  "event": "Las Vegas Open · Round 2",
+  "date": "2026-10-02",
+  "video": "a5vltjZ3dXo",
+  "mission": "Take and Hold vs Reconnaissance",
+  "result": "54–100",
+  "intro": "How much ground should three Nurglings buy? In their postgame, Parra and Schramm trace a first-turn Genestealer charge back to deployment. Look for the open route down the right edge.",
+  "lesson": "Schramm played Plague Legion and Warptide. His Take and Hold card was Purge and Secure. Parra could score Reconnaissance Sweep by spreading into quarters. The lesson for your game is to block a specific Scout destination and leave room for your monsters to get out.",
+  "sources": [
+    [
+      "TacticalTortoise · Postgame",
+      "https://www.youtube.com/watch?v=a5vltjZ3dXo&t=25260s"
+    ],
+    [
+      "40K VOD Index",
+      "https://40kvodindex.com/games/dillon-schramm-chaos-daemons-vs-marcel-parra-tyranids-14701"
+    ],
+    [
+      "Schramm · BCP",
+      "https://www.bestcoastpairings.com/list/C2Ru5sVmhvBv"
+    ],
+    [
+      "Parra · BCP",
+      "https://www.bestcoastpairings.com/list/LCeDaSahEH3n"
+    ],
+    [
+      "Infiltrators and Scouts",
+      "https://wahapedia.ru/wh40k11ed/the-rules/core-rules/"
+    ],
+    [
+      "Sloppity Bilepiper",
+      "https://wahapedia.ru/wh40k11ed/factions/chaos-daemons/Sloppity-Bilepiper"
+    ],
+    [
+      "Nurglings",
+      "https://wahapedia.ru/wh40k11ed/factions/chaos-daemons/Nurglings"
+    ],
+    [
+      "Mission scoring",
+      "https://wahapedia.ru/wh40k11ed/the-rules/warhammer-event-companion/"
+    ]
+  ],
+  "units": {
+    "N": [
+      "3 Nurglings",
+      "d"
+    ],
+    "P1": [
+      "Plaguebearers · left",
+      "d"
+    ],
+    "P2": [
+      "Plaguebearers + Sloppity Bilepiper",
+      "d"
+    ],
+    "P3": [
+      "Plaguebearers · right",
+      "d"
+    ],
+    "B1": [
+      "Blue Horrors · centre",
+      "d"
+    ],
+    "B2": [
+      "Blue Horrors · right",
+      "d"
+    ],
+    "R": [
+      "Rotigus",
+      "d"
+    ],
+    "G1": [
+      "Great Unclean One · pale",
+      "d"
+    ],
+    "G2": [
+      "Great Unclean One · sword",
+      "d"
+    ],
+    "K1": [
+      "Skull Cannon · left",
+      "d"
+    ],
+    "K2": [
+      "Skull Cannon · right",
+      "d"
+    ],
+    "D": [
+      "Plague Drones",
+      "d"
+    ],
+    "S": [
+      "The Swarmlord",
+      "e"
+    ],
+    "T": [
+      "The Red Terror",
+      "e"
+    ],
+    "E": [
+      "Deathleaper",
+      "e"
+    ],
+    "A": [
+      "Biovore",
+      "e"
+    ],
+    "N1": [
+      "Neurolictor · left",
+      "e"
+    ],
+    "N2": [
+      "Neurolictor · right",
+      "e"
+    ],
+    "V1": [
+      "Von Ryan’s Leapers · smaller pack",
+      "e"
+    ],
+    "V2": [
+      "Von Ryan’s Leapers · larger pack",
+      "e"
+    ],
+    "H": [
+      "Hormagaunts + Tyranid Prime",
+      "e"
+    ],
+    "J1": [
+      "Genestealers + Broodlord · inside",
+      "e"
+    ],
+    "J2": [
+      "Genestealers + Broodlord · edge",
+      "e"
+    ],
+    "Z": [
+      "Zoanthropes",
+      "e"
+    ],
+    "L": [
+      "Lictor",
+      "e"
+    ],
+    "X": [
+      "Raveners + Hyperadapted Raveners",
+      "e"
+    ]
+  },
+  "board": [
+    0,
+    0,
+    76.5,
+    100
+  ],
+  "terrain": [
+    [
+      12.97,
+      36.88,
+      15.62,
+      16.81,
+      0
+    ],
+    [
+      60.2,
+      16.46,
+      14.92,
+      16.53,
+      0
+    ],
+    [
+      37.81,
+      49.17,
+      15.0,
+      22.5,
+      0
+    ],
+    [
+      62.97,
+      61.32,
+      15.62,
+      17.08,
+      0
+    ],
+    [
+      16.13,
+      82.22,
+      15.39,
+      16.39,
+      0
+    ],
+    [
+      11.17,
+      13.89,
+      8.44,
+      6.11,
+      37
+    ],
+    [
+      20.16,
+      16.53,
+      8.75,
+      10.97,
+      -47
+    ],
+    [
+      33.28,
+      19.86,
+      8.36,
+      5.83,
+      44
+    ],
+    [
+      41.33,
+      21.81,
+      8.52,
+      9.72,
+      -39
+    ],
+    [
+      60.08,
+      37.64,
+      13.2,
+      6.11,
+      18
+    ],
+    [
+      12.89,
+      57.78,
+      12.81,
+      6.25,
+      31
+    ],
+    [
+      34.53,
+      75.56,
+      8.83,
+      9.86,
+      -43
+    ],
+    [
+      42.27,
+      76.39,
+      7.97,
+      5.56,
+      44
+    ],
+    [
+      55.94,
+      80.28,
+      7.97,
+      11.11,
+      -47
+    ],
+    [
+      63.59,
+      82.92,
+      10.16,
+      6.39,
+      42
+    ]
+  ],
+  "objectives": [
+    [
+      15.94,
+      82.78,
+      "Daemons home"
+    ],
+    [
+      12.81,
+      37.22,
+      "Expansion"
+    ],
+    [
+      37.89,
+      49.03,
+      "Centre"
+    ],
+    [
+      62.66,
+      60.97,
+      "Expansion"
+    ],
+    [
+      60.31,
+      16.39,
+      "Tyranids home"
+    ]
+  ],
+  "frames": [
+    {
+      "time": 14900,
+      "phase": "Early deployment",
+      "title": "The first screen belongs to the Tyranids",
+      "read": "Daemons deploy along the bottom. Tyranid infiltrators already occupy the central ruin and the line above the right expansion. Blue Horrors are behind the green deployment marks. At 4:36:20 the commentator links Parra’s early drops to the lack of room for a Daemon Scout block.",
+      "plan": "If you need the lane in front of the Witchseekers, claim it while it is legal. Every Nurgling base must start more than 8″ horizontally from enemy models and the enemy deployment zone. An early enemy infiltrator can close that space.",
+      "status": "Deployment is incomplete. The central six and the three on the right appear to be separate Leaper packs. Loose models beyond the mat and the phone are excluded. The players name Raveners, a Lictor and Zoanthropes in reserve at 4:05:10–20.",
+      "labels": [
+        [
+          "P1",
+          16.33,
+          83.06
+        ],
+        [
+          "K1",
+          16.95,
+          95.42
+        ],
+        [
+          "B1",
+          38.05,
+          80.56
+        ],
+        [
+          "B2",
+          63.44,
+          82.22
+        ],
+        [
+          "S",
+          15.47,
+          13.06,
+          "?"
+        ],
+        [
+          "E",
+          8.52,
+          26.11,
+          "?"
+        ],
+        [
+          "N1",
+          15.47,
+          51.53,
+          "?"
+        ],
+        [
+          "V2",
+          37.11,
+          49.17,
+          "?"
+        ],
+        [
+          "V1",
+          62.42,
+          49.86,
+          "?"
+        ]
+      ],
+      "arrows": [],
+      "caption": "Schramm has three Nurgling bases to block a wide Genestealer approach."
+    },
+    {
+      "time": 15600,
+      "phase": "Before the rush",
+      "title": "The Nurglings cover only one approach",
+      "read": "Watch the redeployments at 4:16:00–4:17:50. The Leapers clear the centre. Schramm’s three Nurglings form a short row behind his line. That leaves a route from the Genestealers in the upper right through the right expansion to the pale Great Unclean One. The arrow shows that lane.",
+      "plan": "Look along the outside edge of your screen. Can a Scout unit get past the last base and still end more than 8″ from every model? Move the line sideways to close the most damaging route. Terrain may already block the other one.",
+      "status": "Parra wins first turn. The sword-bearing Great Unclean One and the Drones are off board. Both Genestealer groups crowd the top edge. Infantry tags include leaders. The commentary mentions a Poxbringer and Spoilpox Scrivener but their attachments are unclear.",
+      "labels": [
+        [
+          "P1",
+          16.33,
+          83.06
+        ],
+        [
+          "K1",
+          16.95,
+          95.42
+        ],
+        [
+          "B1",
+          38.05,
+          80.56
+        ],
+        [
+          "B2",
+          65.23,
+          82.36
+        ],
+        [
+          "P2",
+          37.66,
+          86.25,
+          "?"
+        ],
+        [
+          "P3",
+          57.73,
+          84.58,
+          "?"
+        ],
+        [
+          "N",
+          49.45,
+          76.94
+        ],
+        [
+          "K2",
+          56.25,
+          94.17
+        ],
+        [
+          "R",
+          38.28,
+          93.61
+        ],
+        [
+          "G1",
+          70.7,
+          89.58
+        ],
+        [
+          "S",
+          15.39,
+          13.19
+        ],
+        [
+          "E",
+          28.59,
+          40.42
+        ],
+        [
+          "N1",
+          15.47,
+          51.53,
+          "?"
+        ],
+        [
+          "N2",
+          62.58,
+          30.83,
+          "?"
+        ],
+        [
+          "V1",
+          7.5,
+          49.17,
+          "?"
+        ],
+        [
+          "V2",
+          58.12,
+          36.94,
+          "?"
+        ],
+        [
+          "T",
+          30.23,
+          22.22
+        ],
+        [
+          "A",
+          64.3,
+          15.28
+        ],
+        [
+          "H",
+          39.92,
+          18.75,
+          "?"
+        ],
+        [
+          "J1",
+          49.38,
+          19.86,
+          "?"
+        ],
+        [
+          "J2",
+          70.23,
+          18.75,
+          "?"
+        ]
+      ],
+      "arrows": [
+        [
+          70.7,
+          23.19,
+          70.16,
+          67.5,
+          "e"
+        ]
+      ],
+      "caption": "The screen leaves a route into the Daemons’ deployment zone."
+    },
+    {
+      "time": 15970,
+      "phase": "Tyranids 1 · Charges",
+      "title": "Two broods reach the same flank",
+      "read": "At 4:20:40 the players allow Parra to take a missed Scout move. He counts an 8″ Scout, 8″ move and 5″ Advance. At 4:23:50 the Zoanthropes arrive on the right, then wound the Great Unclean One. Deathleaper has reached Schramm’s line. Both Genestealer units charge by 4:28:10.",
+      "plan": "Resolve Scouts before normal movement. Blocking that move only denies its forward head start. Against Custodes, measure a second time for the Witchseekers’ regular move and flamer range.",
+      "status": "The arrows show the next contacts. The two Genestealer squads become hard to distinguish once they overlap. The Raveners and lone Lictor remain off board, as do the second Great Unclean One and Drones.",
+      "labels": [
+        [
+          "P1",
+          16.33,
+          83.06
+        ],
+        [
+          "K1",
+          16.95,
+          95.42
+        ],
+        [
+          "B1",
+          38.05,
+          80.56
+        ],
+        [
+          "B2",
+          65.23,
+          82.36
+        ],
+        [
+          "P2",
+          37.66,
+          86.25,
+          "?"
+        ],
+        [
+          "P3",
+          57.73,
+          84.58,
+          "?"
+        ],
+        [
+          "N",
+          49.45,
+          76.94
+        ],
+        [
+          "K2",
+          56.25,
+          94.17
+        ],
+        [
+          "R",
+          38.28,
+          93.61
+        ],
+        [
+          "G1",
+          70.7,
+          89.58
+        ],
+        [
+          "S",
+          17.5,
+          25.0
+        ],
+        [
+          "E",
+          32.19,
+          84.17
+        ],
+        [
+          "N1",
+          7.42,
+          58.75,
+          "?"
+        ],
+        [
+          "N2",
+          68.52,
+          40.42,
+          "?"
+        ],
+        [
+          "V1",
+          7.73,
+          65.14,
+          "?"
+        ],
+        [
+          "V2",
+          51.33,
+          60.97
+        ],
+        [
+          "T",
+          37.11,
+          33.06
+        ],
+        [
+          "A",
+          64.3,
+          15.28
+        ],
+        [
+          "H",
+          39.92,
+          18.75,
+          "?"
+        ],
+        [
+          "J1",
+          61.02,
+          63.61,
+          "?"
+        ],
+        [
+          "J2",
+          69.77,
+          68.06,
+          "?"
+        ],
+        [
+          "Z",
+          74.45,
+          56.25
+        ]
+      ],
+      "arrows": [
+        [
+          60.55,
+          67.22,
+          61.41,
+          79.17,
+          "e"
+        ],
+        [
+          70.39,
+          71.81,
+          71.02,
+          83.47,
+          "e"
+        ],
+        [
+          51.25,
+          64.86,
+          50.31,
+          73.89,
+          "e"
+        ]
+      ],
+      "caption": "The players allow a missed Scout move. Both Genestealer units reach combat in turn one."
+    },
+    {
+      "time": 17085,
+      "phase": "Tyranids 1 · Fight",
+      "title": "Sloppity checks before anyone piles in",
+      "read": "At 4:30:30–4:31:40 they stop to check Sloppity’s range before piling in. Deathleaper leaves him on one wound at 4:32:30. Leapers swing into the Nurglings at 4:37:40. By 4:42:40 the pale Great Unclean One is down to six wounds and still tied up.",
+      "plan": "At the start of every Fight phase, measure 6″ from Sloppity himself. Test each enemy unit there except Monsters and Vehicles. If the Custodes player splits his Allarus, check each one separately. Schramm’s Cankerblight enhancement belongs to a different detachment.",
+      "status": "Both reserve groups are unchanged. The right Blue Horrors have taken casualties. Their marker indicates the likely remnants near the wall. The dense cluster makes individual survivors difficult to count.",
+      "labels": [
+        [
+          "P1",
+          16.33,
+          83.06
+        ],
+        [
+          "K1",
+          16.95,
+          95.42
+        ],
+        [
+          "B1",
+          38.05,
+          80.56
+        ],
+        [
+          "B2",
+          65.62,
+          83.89,
+          "?"
+        ],
+        [
+          "P2",
+          37.58,
+          86.81,
+          "?"
+        ],
+        [
+          "P3",
+          56.88,
+          82.36,
+          "?"
+        ],
+        [
+          "N",
+          50.86,
+          78.06,
+          "?"
+        ],
+        [
+          "K2",
+          56.25,
+          94.17
+        ],
+        [
+          "R",
+          38.28,
+          93.61
+        ],
+        [
+          "G1",
+          70.7,
+          89.58
+        ],
+        [
+          "S",
+          17.5,
+          25.0
+        ],
+        [
+          "E",
+          32.19,
+          84.17
+        ],
+        [
+          "N1",
+          7.42,
+          58.75,
+          "?"
+        ],
+        [
+          "N2",
+          68.52,
+          40.42,
+          "?"
+        ],
+        [
+          "V1",
+          7.73,
+          65.14,
+          "?"
+        ],
+        [
+          "V2",
+          50.78,
+          70.42
+        ],
+        [
+          "T",
+          37.11,
+          33.06
+        ],
+        [
+          "A",
+          64.3,
+          15.28
+        ],
+        [
+          "H",
+          39.92,
+          18.75,
+          "?"
+        ],
+        [
+          "J1",
+          61.88,
+          76.39,
+          "?"
+        ],
+        [
+          "J2",
+          71.64,
+          79.03,
+          "?"
+        ],
+        [
+          "Z",
+          74.45,
+          56.25
+        ]
+      ],
+      "arrows": [],
+      "caption": "The players check which attackers are within Sloppity’s range before piling in."
+    },
+    {
+      "time": 19247,
+      "phase": "Daemons 1 · End",
+      "title": "The counterattack leaves the lane blocked",
+      "read": "At 4:54:50 Schramm calls home sticky. Blue Horrors move up under centre and the Plaguebearers push right. Sloppity catches three units at 5:09:20. The pale Great Unclean One is gone after the return fight, confirmed in the recap at 6:06:00. Schramm finishes his turn trailing 10–21.",
+      "plan": "Before charging into a crowded objective, identify one enemy unit you can finish. This mission rewards qualifying kills on objectives. In your Purge matchup, keeping your scoring units alive and holding a centre matters more.",
+      "status": "Deathleaper is no longer visible. Sloppity’s unit is likely the squad fighting by the right ruin. The right Horrors have split or fallen back, leaving a few possible bases below the wall. The sword-bearing Great Unclean One, Drones, Raveners and the lone Lictor have yet to arrive.",
+      "labels": [
+        [
+          "P1",
+          8.67,
+          68.61,
+          "?"
+        ],
+        [
+          "P2",
+          58.59,
+          72.5,
+          "?"
+        ],
+        [
+          "P3",
+          51.33,
+          88.61,
+          "?"
+        ],
+        [
+          "K1",
+          7.34,
+          83.47
+        ],
+        [
+          "K2",
+          66.56,
+          93.19
+        ],
+        [
+          "R",
+          38.28,
+          79.03
+        ],
+        [
+          "N",
+          49.45,
+          77.78,
+          "?"
+        ],
+        [
+          "B1",
+          41.72,
+          62.22
+        ],
+        [
+          "B2",
+          60.78,
+          89.58,
+          "?"
+        ],
+        [
+          "S",
+          17.5,
+          25.0
+        ],
+        [
+          "N1",
+          4.22,
+          53.19,
+          "?"
+        ],
+        [
+          "N2",
+          68.52,
+          40.42,
+          "?"
+        ],
+        [
+          "V1",
+          8.52,
+          62.5,
+          "?"
+        ],
+        [
+          "V2",
+          51.33,
+          70.83
+        ],
+        [
+          "T",
+          37.11,
+          33.06
+        ],
+        [
+          "A",
+          64.3,
+          15.28
+        ],
+        [
+          "H",
+          39.92,
+          18.75,
+          "?"
+        ],
+        [
+          "J1",
+          60.47,
+          64.17,
+          "?"
+        ],
+        [
+          "J2",
+          69.3,
+          79.86,
+          "?"
+        ],
+        [
+          "Z",
+          74.45,
+          56.25
+        ]
+      ],
+      "arrows": [
+        [
+          38.67,
+          80.56,
+          41.41,
+          65.14,
+          "d"
+        ]
+      ],
+      "caption": "Home goes sticky and the Blue Horrors try to reclaim space below centre."
+    },
+    {
+      "time": 21726,
+      "phase": "Daemons 2",
+      "title": "Two reserve plays, very different risks",
+      "read": "The second Great Unclean One enters near the Swarmlord at 5:31:20. Schramm clears a Spore Mine and drops the Drones for Plunder (6:02:10–20). The Raveners on the left intervene into the monster at 6:03:30. It takes 15 damage during its own turn (6:11:30) and is gone by 6:25:20.",
+      "plan": "Check possible interventions before sending a monster after a lone target. If one unit can join and kill you, keep your charge away from it or plan to hit it first. A separate safe scoring drop can earn points without a charge.",
+      "status": "Sloppity’s unit is reported gone at 5:48:30. The right Cannon and Horrors have disappeared. Left Leapers and the second Neurolictor cannot be separated reliably. The arrow shows the projected intervention.",
+      "labels": [
+        [
+          "P1",
+          12.58,
+          62.92,
+          "?"
+        ],
+        [
+          "P3",
+          49.77,
+          89.17,
+          "?"
+        ],
+        [
+          "K1",
+          18.44,
+          92.08
+        ],
+        [
+          "R",
+          37.97,
+          67.22
+        ],
+        [
+          "N",
+          47.34,
+          77.36,
+          "?"
+        ],
+        [
+          "D",
+          40.39,
+          12.08
+        ],
+        [
+          "G2",
+          14.14,
+          23.75
+        ],
+        [
+          "S",
+          4.84,
+          28.06
+        ],
+        [
+          "T",
+          15.78,
+          68.47
+        ],
+        [
+          "A",
+          64.3,
+          15.83
+        ],
+        [
+          "V2",
+          52.66,
+          82.78,
+          "?"
+        ],
+        [
+          "H",
+          40.62,
+          52.22,
+          "?"
+        ],
+        [
+          "N1",
+          24.3,
+          45.56,
+          "?"
+        ],
+        [
+          "J1",
+          61.33,
+          65.83,
+          "?"
+        ],
+        [
+          "J2",
+          63.28,
+          90.69,
+          "?"
+        ],
+        [
+          "Z",
+          71.41,
+          57.92
+        ],
+        [
+          "L",
+          66.8,
+          64.03,
+          "?"
+        ],
+        [
+          "X",
+          2.73,
+          42.22
+        ]
+      ],
+      "arrows": [
+        [
+          3.67,
+          39.58,
+          11.72,
+          25.83,
+          "e"
+        ]
+      ],
+      "caption": "The second Great Unclean One arrives near the Swarmlord as Schramm clears a Spore Mine."
+    },
+    {
+      "time": 25100,
+      "phase": "Round 5",
+      "title": "The players identify the missed block",
+      "read": "Rotigus dies at 6:48:30. A lone Drone remains at the top near the Biovore and one possible Nurgling base still sits by the lower wall. At 7:00:50 the players confirm 54–100. At 7:01:00–30 Parra says he would have sacrificed the Nurglings to cut off the opening rush.",
+      "plan": "Use the three bases to take away the most valuable Scout endpoint. Only trade them if that protects something worth more. Your opponent gets 3 VP on his Purge turn for destroying even one unit.",
+      "status": "Both Great Unclean Ones, Rotigus, the Cannons and the infantry blocks have disappeared. Small survivors are hard to identify. The broadcast score is still catching up. The postgame suggestion is a possible alternative, with no guarantee it wins.",
+      "labels": [
+        [
+          "D",
+          64.77,
+          4.31
+        ],
+        [
+          "N",
+          53.12,
+          77.22,
+          "?"
+        ],
+        [
+          "A",
+          69.14,
+          16.11
+        ],
+        [
+          "Z",
+          73.52,
+          38.89
+        ],
+        [
+          "S",
+          15.39,
+          38.89
+        ],
+        [
+          "T",
+          17.66,
+          85.42
+        ],
+        [
+          "X",
+          46.56,
+          27.36,
+          "?"
+        ],
+        [
+          "N1",
+          28.91,
+          37.5,
+          "?"
+        ],
+        [
+          "L",
+          57.73,
+          72.5,
+          "?"
+        ]
+      ],
+      "arrows": [],
+      "caption": "Rotigus has fallen. The postgame discussion returns to where the Nurglings could have blocked."
+    }
+  ],
+  "outcome": "Loss"
+}

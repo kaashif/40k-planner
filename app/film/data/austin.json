@@ -1,0 +1,921 @@
+{
+  "title": "Austin Stevenson vs Tim Deetlefs",
+  "opponent": "Adepta Sororitas",
+  "event": "Ottawa Gaming Convention",
+  "date": "2026-08-28",
+  "video": "YzpSoOeJ2q8",
+  "mission": "Take and Hold vs Priority Assets",
+  "result": "36–100 indexed",
+  "intro": "Five monsters face a mechanised Sisters list. Follow the second-wave vehicles into the centre while the daemon threats split across the top and bottom edges.",
+  "lesson": "Watch who can replace the first screen. The first move puts the GUO in the centre, but several hulls are close enough to deliver a second line. The overlay changes sides around turn one. The Daemons start on the right throughout.",
+  "units": {
+    "B": [
+      "Be’lakor · black wings",
+      "d"
+    ],
+    "L": [
+      "Lord of Change · blue wings",
+      "d"
+    ],
+    "G": [
+      "Great Unclean One",
+      "d"
+    ],
+    "K": [
+      "Skarbrand · damaged wings",
+      "d"
+    ],
+    "D": [
+      "Bloodthirster · red wings",
+      "d"
+    ],
+    "P": [
+      "Plaguebearers · near home",
+      "d"
+    ],
+    "Q": [
+      "Plaguebearers · other group",
+      "d"
+    ],
+    "H": [
+      "Flesh Hounds",
+      "d"
+    ],
+    "A": [
+      "Purple gun tank · upper",
+      "e"
+    ],
+    "F": [
+      "Purple gun tank · lower",
+      "e"
+    ],
+    "J": [
+      "Purple gun tank · rear",
+      "e"
+    ],
+    "V": [
+      "Grey hull · upper",
+      "e"
+    ],
+    "W": [
+      "Grey hull · middle",
+      "e"
+    ],
+    "X": [
+      "Grey hull · lower",
+      "e"
+    ],
+    "U": [
+      "Sisters · upper screen",
+      "e"
+    ],
+    "M": [
+      "Sisters · middle",
+      "e"
+    ],
+    "S": [
+      "Sisters · south screen",
+      "e"
+    ],
+    "R": [
+      "Larger bases · lower push",
+      "e"
+    ],
+    "Z": [
+      "Central infantry group",
+      "e"
+    ]
+  },
+  "board": [
+    18.7,
+    0,
+    75,
+    98
+  ],
+  "terrain": [
+    [
+      29,
+      44,
+      13,
+      4,
+      46
+    ],
+    [
+      36,
+      20,
+      13,
+      20,
+      52
+    ],
+    [
+      53,
+      17,
+      9,
+      7,
+      0
+    ],
+    [
+      69,
+      23,
+      10,
+      4,
+      47
+    ],
+    [
+      82,
+      23,
+      10,
+      23,
+      0
+    ],
+    [
+      46,
+      48,
+      10,
+      18,
+      0
+    ],
+    [
+      63,
+      44,
+      9,
+      20,
+      0
+    ],
+    [
+      80,
+      46,
+      13,
+      4,
+      50
+    ],
+    [
+      29,
+      74,
+      10,
+      24,
+      0
+    ],
+    [
+      43,
+      75,
+      12,
+      4,
+      51
+    ],
+    [
+      57,
+      78,
+      11,
+      7,
+      0
+    ],
+    [
+      76,
+      79,
+      15,
+      19,
+      49
+    ]
+  ],
+  "objectives": [
+    [
+      29,
+      45,
+      "Home"
+    ],
+    [
+      35,
+      20,
+      "Far"
+    ],
+    [
+      47,
+      45,
+      "Centre"
+    ],
+    [
+      64,
+      47,
+      "Centre"
+    ],
+    [
+      77,
+      76,
+      "Near"
+    ],
+    [
+      84,
+      49,
+      "Home"
+    ]
+  ],
+  "sources": [
+    [
+      "Ottawa Gaming Convention",
+      "https://www.youtube.com/watch?v=YzpSoOeJ2q8"
+    ],
+    [
+      "Mission cards",
+      "https://wahapedia.ru/wh40k11ed/the-rules/warhammer-event-companion/"
+    ]
+  ],
+  "frames": [
+    {
+      "time": 2640,
+      "phase": "Round 1",
+      "title": "A wedge of infantry between the monsters",
+      "read": "Compare 41:40 with 44:00. The pale GUO has shifted toward the right central footprint, the black wings are behind it and the blue Lord stays by home. Small green bases extend from the home wall toward the lower expansion. The red Hounds are along the top-right edge.",
+      "plan": "Keep the GUO and the OC bodies on different jobs. Check whether advancing the infantry leaves their back models in coherency and enough room to move Be’lakor next turn.",
+      "status": "The roster at 1:44:10 confirms two Plaguebearer units. The camera does not separate the two squads reliably. The second red monster is not yet visible. Vehicle codes track visible hulls, not verified weapon loadouts.",
+      "labels": [
+        [
+          "G",
+          68.0,
+          42.0
+        ],
+        [
+          "B",
+          75.0,
+          32.0
+        ],
+        [
+          "L",
+          87.0,
+          46.0
+        ],
+        [
+          "H",
+          86.0,
+          18.0
+        ],
+        [
+          "P",
+          77.0,
+          46.0
+        ],
+        [
+          "Q",
+          75.0,
+          60.0,
+          "?"
+        ],
+        [
+          "K",
+          71.0,
+          15.0,
+          "?"
+        ],
+        [
+          "A",
+          24.0,
+          26.0
+        ],
+        [
+          "V",
+          26.0,
+          33.0
+        ],
+        [
+          "W",
+          41.0,
+          54.0
+        ],
+        [
+          "F",
+          39.0,
+          72.0
+        ],
+        [
+          "J",
+          37.0,
+          84.0
+        ],
+        [
+          "X",
+          56.0,
+          85.0
+        ],
+        [
+          "U",
+          33.0,
+          28.0
+        ],
+        [
+          "M",
+          28.0,
+          47.0
+        ],
+        [
+          "S",
+          24.0,
+          74.0
+        ],
+        [
+          "R",
+          47.0,
+          84.0
+        ],
+        [
+          "Z",
+          42.0,
+          45.0
+        ]
+      ],
+      "arrows": [
+        [
+          74,
+          35,
+          68,
+          42,
+          "d"
+        ]
+      ],
+      "caption": "The GUO moves towards centre while green infantry extend away from home."
+    },
+    {
+      "time": 3300,
+      "phase": "Round 1",
+      "title": "The lower corridor fills first",
+      "read": "The left-hand screen seen at 44:00 now extends diagonally from the middle toward the bottom-right footprint. The lower purple hull has moved to the near side of the small white ruin. The Daemon wings are still stacked on the right. A turn indicator alone cannot distinguish an Advance from a Normal move.",
+      "plan": "Look at the next staging position after a Scout block. Even when the first move is denied, the next unit can extend a line and close a 130 mm landing zone.",
+      "status": "These infantry may include a disembarking squad. Similar models and the cut between shots make the path uncertain.",
+      "labels": [
+        [
+          "G",
+          68.0,
+          42.0
+        ],
+        [
+          "B",
+          75.0,
+          32.0
+        ],
+        [
+          "L",
+          87.0,
+          46.0
+        ],
+        [
+          "H",
+          86.0,
+          18.0
+        ],
+        [
+          "P",
+          77.0,
+          46.0
+        ],
+        [
+          "Q",
+          75.0,
+          60.0,
+          "?"
+        ],
+        [
+          "K",
+          71.0,
+          16.0,
+          "?"
+        ],
+        [
+          "A",
+          24.0,
+          26.0
+        ],
+        [
+          "V",
+          32.0,
+          29.0
+        ],
+        [
+          "W",
+          44.0,
+          60.0
+        ],
+        [
+          "J",
+          37.0,
+          82.0,
+          "?"
+        ],
+        [
+          "F",
+          50.0,
+          78.0,
+          "?"
+        ],
+        [
+          "X",
+          56.0,
+          85.0
+        ],
+        [
+          "U",
+          31.0,
+          21.0,
+          "?"
+        ],
+        [
+          "M",
+          27.0,
+          44.0
+        ],
+        [
+          "S",
+          24.0,
+          74.0,
+          "?"
+        ],
+        [
+          "R",
+          68.0,
+          71.0,
+          "?"
+        ],
+        [
+          "Z",
+          46.0,
+          44.0,
+          "?"
+        ]
+      ],
+      "arrows": [
+        [
+          47,
+          84,
+          68,
+          71,
+          "e"
+        ],
+        [
+          39,
+          72,
+          50,
+          78,
+          "e"
+        ]
+      ],
+      "caption": "A line of Sisters now stretches towards the lower expansion ahead of the purple tanks."
+    },
+    {
+      "time": 4100,
+      "phase": "Round 2",
+      "title": "Check the silhouettes from the side",
+      "read": "The horned pale model is the GUO. The blue feathers mark the Lord, the broad black wings mark Be’lakor and the damaged red wings on the left are consistent with Skarbrand. The smaller red quadrupeds sit behind the wall on the right.",
+      "plan": "Use this angle to identify the pieces in the overhead shots. The infantry line at the wall blocks space even though there are gaps between models.",
+      "status": "This angle is rotated. Several vehicles and the lower-left models are outside the shot or behind the dice inset.",
+      "labels": [
+        [
+          "K",
+          17.0,
+          34.0,
+          "?"
+        ],
+        [
+          "L",
+          40.0,
+          26.0
+        ],
+        [
+          "B",
+          24.0,
+          58.0
+        ],
+        [
+          "G",
+          37.0,
+          65.0
+        ],
+        [
+          "H",
+          64.0,
+          30.0
+        ],
+        [
+          "S",
+          71.0,
+          54.0,
+          "?"
+        ],
+        [
+          "X",
+          83.0,
+          80.0,
+          "?"
+        ],
+        [
+          "F",
+          77.0,
+          96.0,
+          "?"
+        ]
+      ],
+      "arrows": [],
+      "board": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "terrain": [],
+      "objectives": [],
+      "caption": "The side view separates the two winged monsters from the pale GUO and red Hounds."
+    },
+    {
+      "time": 5030,
+      "phase": "Round 2",
+      "title": "Vehicles and infantry occupy the middle together",
+      "read": "At 1:15:00 several purple hulls were still left of the central terrain. By 1:23:50 three dark vehicles and a compact infantry group are in the central lane. The GUO is just across the gap. The blue Lord is visible on the right. The Daemon total now reads 32.",
+      "plan": "Before committing Skarbrand, ask which follow-up unit will take the space if his first target dies. A kill alone does not transfer control of an objective.",
+      "status": "A hand obscures one vehicle. Hull codes follow the most plausible movement from the previous view. The visible infantry cluster may have disembarked or come from behind the ruin.",
+      "labels": [
+        [
+          "K",
+          75.0,
+          17.0,
+          "?"
+        ],
+        [
+          "B",
+          63.0,
+          23.0
+        ],
+        [
+          "G",
+          63.0,
+          40.0
+        ],
+        [
+          "L",
+          83.0,
+          45.0
+        ],
+        [
+          "H",
+          84.0,
+          72.0
+        ],
+        [
+          "A",
+          36.0,
+          35.0
+        ],
+        [
+          "V",
+          47.0,
+          35.0,
+          "?"
+        ],
+        [
+          "W",
+          55.0,
+          47.0,
+          "?"
+        ],
+        [
+          "Z",
+          54.0,
+          38.0
+        ],
+        [
+          "F",
+          54.0,
+          63.0,
+          "?"
+        ],
+        [
+          "X",
+          73.0,
+          93.0,
+          "?"
+        ],
+        [
+          "S",
+          72.0,
+          73.0,
+          "?"
+        ],
+        [
+          "R",
+          63.0,
+          70.0
+        ],
+        [
+          "U",
+          28.0,
+          25.0,
+          "?"
+        ],
+        [
+          "M",
+          44.0,
+          55.0,
+          "?"
+        ]
+      ],
+      "arrows": [
+        [
+          44,
+          60,
+          55,
+          47,
+          "e"
+        ],
+        [
+          56,
+          85,
+          73,
+          93,
+          "e"
+        ]
+      ],
+      "caption": "Several hulls and a compact infantry group have reached the central lane."
+    },
+    {
+      "time": 5620,
+      "phase": "Round 2",
+      "title": "Two monsters trade places in the threat picture",
+      "read": "The large red-winged Bloodthirster is now visible beside the Hounds at bottom right. The blue Lord is no longer visible at home. This could be a reserve arrival or reposition for the Bloodthirster. The frame change alone does not establish what removed the Lord.",
+      "plan": "Plan for a second wave on the contested side. Ask what currently holds the far side before taking a monster off the table.",
+      "status": "The 1:44:10 roster confirms both red monsters. There is no usable transcript to resolve individual dice rolls or the precise Sisters squads.",
+      "labels": [
+        [
+          "B",
+          64.0,
+          22.0
+        ],
+        [
+          "K",
+          75.0,
+          17.0,
+          "?"
+        ],
+        [
+          "G",
+          62.0,
+          40.0
+        ],
+        [
+          "D",
+          90.0,
+          61.0
+        ],
+        [
+          "H",
+          84.0,
+          72.0
+        ],
+        [
+          "A",
+          36.0,
+          35.0
+        ],
+        [
+          "V",
+          47.0,
+          35.0,
+          "?"
+        ],
+        [
+          "W",
+          55.0,
+          47.0,
+          "?"
+        ],
+        [
+          "Z",
+          54.0,
+          38.0
+        ],
+        [
+          "F",
+          54.0,
+          63.0,
+          "?"
+        ],
+        [
+          "X",
+          73.0,
+          93.0,
+          "?"
+        ],
+        [
+          "S",
+          74.0,
+          75.0,
+          "?"
+        ],
+        [
+          "R",
+          65.0,
+          69.0
+        ],
+        [
+          "U",
+          28.0,
+          25.0,
+          "?"
+        ],
+        [
+          "M",
+          44.0,
+          55.0,
+          "?"
+        ]
+      ],
+      "arrows": [],
+      "caption": "The Bloodthirster appears on the lower flank. The blue Lord is no longer visible at home."
+    },
+    {
+      "time": 6390,
+      "phase": "Round 3",
+      "title": "The first central anchor is missing",
+      "read": "At 1:33:40 the GUO was on the right central ruin. At 1:46:30 it is absent and Be’lakor has moved into that area. The Hounds curve around the lower expansion. The overlay has changed from 32–24 to 32–40. One likely explanation is a lost GUO followed by a replacement move. A pickup would also explain absence.",
+      "plan": "If the GUO falls, decide whether your Plaguebearers can take over before exposing Be’lakor. Check enemy OC and your coming scoring window.",
+      "status": "Neither a death roll nor a specific killing unit is visible in the paired frames. The second Plaguebearer squad remains unresolved.",
+      "labels": [
+        [
+          "B",
+          64.0,
+          43.0
+        ],
+        [
+          "K",
+          61.0,
+          21.0,
+          "?"
+        ],
+        [
+          "D",
+          86.0,
+          87.0
+        ],
+        [
+          "H",
+          77.0,
+          65.0
+        ],
+        [
+          "A",
+          36.0,
+          35.0
+        ],
+        [
+          "V",
+          47.0,
+          35.0,
+          "?"
+        ],
+        [
+          "W",
+          55.0,
+          47.0,
+          "?"
+        ],
+        [
+          "Z",
+          53.0,
+          36.0
+        ],
+        [
+          "F",
+          54.0,
+          63.0,
+          "?"
+        ],
+        [
+          "X",
+          73.0,
+          94.0,
+          "?"
+        ],
+        [
+          "S",
+          77.0,
+          74.0,
+          "?"
+        ],
+        [
+          "R",
+          73.0,
+          87.0
+        ],
+        [
+          "U",
+          28.0,
+          25.0,
+          "?"
+        ],
+        [
+          "M",
+          44.0,
+          55.0,
+          "?"
+        ]
+      ],
+      "arrows": [
+        [
+          64,
+          22,
+          64,
+          43,
+          "d"
+        ],
+        [
+          84,
+          72,
+          77,
+          65,
+          "d"
+        ]
+      ],
+      "caption": "Be’lakor replaces the GUO in the centre. The camera does not show how the GUO left."
+    },
+    {
+      "time": 8050,
+      "phase": "Round 3",
+      "title": "The wings cross but the score has opened up",
+      "read": "The black wings have crossed to the left central ruin. A red monster is beside a purple gun tank on the opposite side. At 2:14:10 the graphic reads 32–60. The later stream graphic at 2:19:30 reads 36–99 while the event index records 36–100. The extra point cannot be reconciled from these frames.",
+      "plan": "For Inescapable Dominion, controlling three objectives at turn end matters. For your Purge pairing the target is different. Retain a centre and your nearest expansion rather than chasing the last vehicle.",
+      "status": "The surviving red model looks like Skarbrand. Contact alone cannot prove who declared a charge. Several infantry groups now overlap.",
+      "labels": [
+        [
+          "B",
+          53.0,
+          46.0
+        ],
+        [
+          "K",
+          66.0,
+          48.0,
+          "?"
+        ],
+        [
+          "A",
+          36.0,
+          35.0
+        ],
+        [
+          "V",
+          49.0,
+          33.0,
+          "?"
+        ],
+        [
+          "F",
+          69.0,
+          58.0,
+          "?"
+        ],
+        [
+          "X",
+          73.0,
+          94.0,
+          "?"
+        ],
+        [
+          "S",
+          77.0,
+          78.0,
+          "?"
+        ],
+        [
+          "U",
+          30.0,
+          24.0,
+          "?"
+        ],
+        [
+          "M",
+          46.0,
+          44.0,
+          "?"
+        ],
+        [
+          "Z",
+          56.0,
+          26.0,
+          "?"
+        ],
+        [
+          "R",
+          67.0,
+          92.0,
+          "?"
+        ]
+      ],
+      "arrows": [
+        [
+          64,
+          43,
+          53,
+          46,
+          "d"
+        ]
+      ],
+      "caption": "Be’lakor crosses the central gap as the Sisters widen their lead to 60–32."
+    }
+  ],
+  "outcome": "Loss"
+}

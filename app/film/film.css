@@ -1,0 +1,494 @@
+.fr {
+  max-width: 1440px;
+  width: 94%;
+  margin: auto;
+  font:
+    16px/1.52 system-ui,
+    sans-serif;
+  color: #edf5f5;
+  --mint: #7de6ca;
+  --gold: #ffbc7d;
+  --edge: #354452;
+  --dim: #b8c7d3;
+  --card: #15202b;
+  padding-bottom: 3rem;
+}
+.fr * {
+  box-sizing: border-box;
+}
+.fr a,
+.fr small,
+.fr-cardtext strong {
+  color: var(--mint);
+  text-decoration: none;
+}
+.fr a:hover {
+  text-decoration: underline;
+}
+.fr p {
+  color: var(--dim);
+  margin: 10px 0 16px;
+}
+.fr header,
+.fr nav,
+.fr-strip,
+.fr-focus div,
+.fr-roster {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.fr header {
+  justify-content: space-between;
+  border-bottom: 1px solid var(--edge);
+  padding: 18px 0;
+  font-weight: 700;
+  font-size: 14px;
+}
+.fr small {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+}
+.fr-head {
+  margin: 28px 0;
+}
+.fr-head p {
+  max-width: 93ch;
+  font-size: 17px;
+}
+.fr h1,
+.fr h2 {
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+  font-weight: 750;
+}
+.fr h1 {
+  font-size: clamp(33px, 4.5vw, 66px);
+  margin: 8px 0 14px;
+}
+.fr h2 {
+  font-size: 27px;
+  margin: 16px 0;
+}
+.fr nav {
+  margin-bottom: 12px;
+}
+.fr nav > a:first-of-type,
+.fr nav small {
+  margin-left: auto;
+}
+.fr nav > a {
+  padding: 6px;
+  font-size: 14px;
+  font-weight: bold;
+}
+.fr button {
+  color: #dde9ef;
+  background: #101a25;
+  border: 1px solid var(--edge);
+  padding: 8px 12px;
+  border-radius: 7px;
+  font-size: 14px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.fr button:hover {
+  border-color: var(--mint);
+}
+.fr button[aria-pressed="true"] {
+  background: var(--mint);
+  color: #0f1a22;
+  border-color: transparent;
+}
+.fr button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.fr-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(355px, 100%), 1fr));
+  gap: 18px;
+  margin-bottom: 25px;
+}
+.fr-cards > a,
+.fr-read,
+.fr-still {
+  background: var(--card);
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  overflow: hidden;
+  min-width: 0;
+}
+.fr-cards > a {
+  display: flex;
+  flex-direction: column;
+  color: inherit;
+}
+.fr-cards > a:hover {
+  border-color: var(--mint);
+  text-decoration: none;
+}
+.fr-cover,
+.fr-frame {
+  aspect-ratio: 16/9;
+  position: relative;
+  overflow: hidden;
+}
+.fr-cover > div {
+  background-size: cover;
+  height: 100%;
+}
+.fr-teaser {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-size: clamp(19px, 2.2vw, 32px);
+  font-weight: 800;
+  line-height: 1.15;
+  background: linear-gradient(120deg, #263854, #134e4c);
+}
+.fr-cover b {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: #0e171eee;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+.fr-cardtext,
+.fr-read {
+  padding: 21px;
+}
+.fr-cardtext {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.fr-cardtext h2 {
+  margin: 7px 0;
+}
+.fr-cardtext > b {
+  font-size: 13px;
+  color: var(--gold);
+}
+.fr-cardtext strong {
+  margin-top: auto;
+}
+.fr-layout {
+  display: grid;
+  grid-template-columns: 2.2fr 1fr;
+  gap: 16px;
+  align-items: start;
+  scroll-margin-top: 8px;
+}
+.fr-still nav {
+  padding: 12px 12px 0;
+}
+.fr-pan {
+  overflow: auto;
+}
+.fr-frame {
+  container-type: inline-size;
+  background-size: 100% 100%;
+  background-color: #09121b;
+}
+.fr-pitch {
+  position: absolute;
+  background: #1a2935;
+  border: 2px solid #587184;
+}
+.fr-frame svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+.fr .d {
+  --tone: var(--mint);
+}
+.fr .e {
+  --tone: var(--gold);
+}
+.fr-caption,
+.fr-focus,
+.fr-strip,
+.fr-roster {
+  padding: 10px 14px;
+}
+.fr-caption {
+  color: var(--dim);
+  font-size: 13px;
+}
+.fr-strip {
+  border-block: 1px solid var(--edge);
+}
+.fr-focus {
+  font-size: 14px;
+}
+.fr-focus div {
+  margin-top: 8px;
+}
+.fr-roster small {
+  color: var(--tone);
+  width: 100%;
+}
+.fr-roster button,
+.fr-strip button,
+.fr-focus button {
+  padding: 5px 8px;
+  font-size: 13px;
+}
+.fr-roster b {
+  color: var(--tone);
+}
+.fr button[aria-pressed="true"] b {
+  color: inherit;
+}
+.fr-roster button.absent {
+  color: #95a7b8;
+  background: transparent;
+  border-color: transparent;
+}
+.fr-read nav {
+  justify-content: space-between;
+}
+.fr-read nav small {
+  margin: 0;
+}
+.fr-tip {
+  padding: 15px;
+  background: #103734;
+  border-radius: 8px;
+}
+.fr-tip p {
+  color: #d4f4ea;
+  margin-bottom: 0;
+}
+.fr-log button {
+  display: flex;
+  gap: 16px;
+  text-align: left;
+  padding: 15px;
+  width: 100%;
+  margin: 5px 0;
+}
+.fr-log button b {
+  font-family: monospace;
+}
+.fr-log strong {
+  display: block;
+  margin-bottom: 5px;
+}
+.fr footer {
+  font-size: 14px;
+  color: var(--dim);
+  padding-top: 24px;
+  margin-top: 36px;
+  border-top: 1px solid var(--edge);
+}
+@media (max-width: 960px) {
+  .fr-layout {
+    grid-template-columns: 1fr;
+  }
+  .fr-read {
+    grid-row: 2;
+  }
+  .fr-still {
+    display: contents;
+  }
+  .fr-still nav {
+    padding: 0;
+    margin: 0;
+  }
+  .fr-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: stretch;
+  }
+  .fr-focus,
+  .fr-roster,
+  .fr-still p {
+    order: 2;
+  }
+  .fr-read {
+    order: 1;
+  }
+  .fr-read,
+  .fr-cardtext {
+    padding: 15px;
+  }
+  .fr-caption,
+  .fr-strip,
+  .fr-roster,
+  .fr-focus {
+    padding: 8px 0;
+  }
+  .fr button {
+    padding: 7px;
+  }
+
+  .fr-strip {
+    flex-wrap: nowrap;
+    overflow: auto;
+  }
+  .fr-strip button {
+    white-space: nowrap;
+  }
+  .fr nav > a {
+    font-size: 13px;
+  }
+  .fr-log button {
+    display: block;
+  }
+}
+.fr input {
+  background: #14232d;
+  color: white;
+  border: 1px solid var(--edge);
+  padding: 10px;
+  border-radius: 6px;
+  min-width: min(260px, 100%);
+}
+.fr-rule {
+  border-top: 1px solid var(--edge);
+  padding-top: 12px;
+}
+.fr-rule summary {
+  color: var(--mint);
+  cursor: pointer;
+  font-weight: 600;
+}
+.fr-rule p {
+  font-size: 15px;
+}
+.fr .fr-prev {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 16px;
+}
+.fr-prev span:first-child {
+  display: block;
+  flex: 0 0 34%;
+  aspect-ratio: 16/9;
+  background-size: cover;
+  border-radius: 4px;
+}
+.fr-still video {
+  display: block;
+  max-width: 100%;
+}
+.fr .fr-roster button.absent[aria-pressed="true"] {
+  background: var(--mint);
+  color: #122;
+}
+.fr small {
+  overflow-wrap: anywhere;
+}
+
+.fr .fr-focus {
+  background: #203042;
+  padding: 12px;
+}
+.fr .fr-read p {
+  line-height: 1.55;
+}
+
+.unit-callout:hover rect,
+.unit-callout:focus rect {
+  stroke: white;
+  stroke-width: 5px;
+}
+.fr-pan {
+  max-width: 100%;
+}
+.fr-win,
+.fr-loss {
+  font-weight: 800;
+  display: inline-block;
+  padding: 4px 8px;
+  margin-right: 6px;
+  border-radius: 5px;
+  color: #061d19;
+  background: var(--mint);
+  letter-spacing: 0.03em;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+.fr-loss {
+  background: #ffb391;
+  color: #331406;
+}
+.fr-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.fr-gallery article {
+  background: var(--card);
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.fr-gallery article:hover {
+  border-color: var(--mint);
+}
+.fr-shot {
+  position: relative;
+}
+.fr-shot button {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  border: 0;
+  width: 100%;
+  height: 100%;
+}
+.fr-gallery article > div + div {
+  padding: 9px 14px;
+  font-size: 14px;
+}
+.fr-gallery strong {
+  margin-left: 14px;
+  color: var(--gold);
+}
+.fr-gallery a {
+  font: 700 14px monospace;
+}
+.fr-gallery p {
+  margin: 3px 0;
+  color: #f1f4f8;
+}
+.fr-switch {
+  scroll-margin-top: 12px;
+}
+.fr-gallery article {
+  scroll-margin-block: 24px;
+}
+.fr:has(.fr-gallery) .fr-head {
+  margin: 15px 0;
+}
+.fr:has(.fr-gallery) h1 {
+  font-size: clamp(28px, 3.2vw, 44px);
+}
+.fr:has(.fr-gallery) .fr-rule {
+  margin: 8px 0;
+  border-top: 0;
+  padding: 0;
+  font-size: 14px;
+}
+@media (max-width: 1060px) {
+  .fr-gallery {
+    grid-template-columns: 1fr;
+  }
+}

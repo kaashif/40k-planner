@@ -1,0 +1,1222 @@
+{
+  "title": "Brendan Healy vs Mark Vaiasinni",
+  "opponent": "Black Templars",
+  "event": "Battle in the Bush 12 · Round 2",
+  "date": "2026-09-11",
+  "video": "2H1br6PBSIk",
+  "mission": "Take and Hold vs Take and Hold",
+  "result": "61–49",
+  "intro": "Healy put Skarbrand and his Bloodcrushers down in the lower left, then charged from the opposite flank on his first turn. The Templars went first. Follow the pale wings to see how the Executioner became exposed. Both players had Battlefield Dominance on Layout A.",
+  "lesson": "A turn-one attack like this starts at deployment. You need the two units on the board, a chance to lift them and enough landing space for seven cavalry bases. If you start them in reserve for your Purge game, plan the attack for round two. Protect the near expansion while they wait.",
+  "sources": [
+    [
+      "ATWN · Lists",
+      "https://www.youtube.com/watch?v=2H1br6PBSIk&t=16530s"
+    ],
+    [
+      "Players agree result",
+      "https://www.youtube.com/watch?v=2H1br6PBSIk&t=26290s"
+    ],
+    [
+      "40K VOD Index",
+      "https://40kvodindex.com/games/mark-vaiasinni-black-templars-vs-brendan-healy-chaos-daemons-15300"
+    ],
+    [
+      "Event roster",
+      "https://www.bestcoastpairings.com/event/YoUORPcWjJHI?active_tab=roster"
+    ],
+    [
+      "Daemonic Incursion",
+      "https://wahapedia.ru/wh40k11ed/factions/chaos-daemons/"
+    ],
+    [
+      "Bloodcrushers",
+      "https://wahapedia.ru/wh40k11ed/factions/chaos-daemons/Bloodcrushers"
+    ],
+    [
+      "Skullmaster",
+      "https://wahapedia.ru/wh40k11ed/factions/chaos-daemons/Skullmaster"
+    ],
+    [
+      "Nurglings",
+      "https://wahapedia.ru/wh40k11ed/factions/chaos-daemons/Nurglings"
+    ],
+    [
+      "Plaguebearers",
+      "https://wahapedia.ru/wh40k11ed/factions/chaos-daemons/Plaguebearers"
+    ],
+    [
+      "Mission scoring",
+      "https://wahapedia.ru/wh40k11ed/the-rules/warhammer-event-companion/"
+    ]
+  ],
+  "units": {
+    "N": [
+      "Nurglings",
+      "d"
+    ],
+    "G": [
+      "Great Unclean One",
+      "d"
+    ],
+    "S": [
+      "Skarbrand",
+      "d"
+    ],
+    "B": [
+      "Bloodthirster",
+      "d"
+    ],
+    "C": [
+      "6 Bloodcrushers + Skullmaster",
+      "d"
+    ],
+    "P": [
+      "10 Plaguebearers on foot",
+      "d"
+    ],
+    "F": [
+      "10 Plaguebearers + Sloppity Bilepiper",
+      "d"
+    ],
+    "H": [
+      "5 Flesh Hounds · home pack",
+      "d"
+    ],
+    "D": [
+      "5 Flesh Hounds · lower pack",
+      "d"
+    ],
+    "M": [
+      "Horticulous Slimux + 2 Beasts of Nurgle",
+      "d"
+    ],
+    "X": [
+      "Repulsor Executioner",
+      "e"
+    ],
+    "R1": [
+      "Land Raider Redeemer · upper",
+      "e"
+    ],
+    "R2": [
+      "Land Raider Redeemer · lower",
+      "e"
+    ],
+    "C1": [
+      "10 Crusaders + Execrator + Crusade Ancient",
+      "e"
+    ],
+    "C2": [
+      "10 Crusaders + Grimaldus + Crusade Ancient",
+      "e"
+    ],
+    "B1": [
+      "6 Bladeguard + Judiciar + Ancient · upper",
+      "e"
+    ],
+    "B2": [
+      "6 Bladeguard + Judiciar + Ancient · lower",
+      "e"
+    ],
+    "I": [
+      "5 Intercessors",
+      "e"
+    ],
+    "L": [
+      "Lieutenant with Combi-weapon",
+      "e"
+    ]
+  },
+  "board": [
+    1.45,
+    0,
+    78.3,
+    100
+  ],
+  "terrain": [
+    [
+      25.94,
+      16.94,
+      15.0,
+      16.11,
+      0
+    ],
+    [
+      41.13,
+      14.03,
+      2.58,
+      13.06,
+      0
+    ],
+    [
+      46.13,
+      19.44,
+      7.73,
+      9.17,
+      0
+    ],
+    [
+      60.31,
+      15.76,
+      3.44,
+      22.64,
+      0
+    ],
+    [
+      15.78,
+      31.88,
+      5.31,
+      13.47,
+      0
+    ],
+    [
+      25.98,
+      45.0,
+      2.73,
+      13.61,
+      0
+    ],
+    [
+      41.64,
+      49.38,
+      12.97,
+      26.53,
+      0
+    ],
+    [
+      63.98,
+      40.07,
+      14.69,
+      16.25,
+      0
+    ],
+    [
+      55.31,
+      55.35,
+      2.81,
+      13.75,
+      0
+    ],
+    [
+      16.88,
+      60.07,
+      15.47,
+      16.53,
+      0
+    ],
+    [
+      65.39,
+      67.99,
+      5.16,
+      13.75,
+      0
+    ],
+    [
+      33.16,
+      75.14,
+      7.73,
+      9.17,
+      0
+    ],
+    [
+      38.4,
+      84.79,
+      2.58,
+      13.75,
+      0
+    ],
+    [
+      21.25,
+      85.0,
+      3.44,
+      23.33,
+      0
+    ],
+    [
+      55.55,
+      82.92,
+      15.0,
+      16.11,
+      0
+    ]
+  ],
+  "objectives": [
+    [
+      16.8,
+      60.0,
+      "Daemons home"
+    ],
+    [
+      25.94,
+      16.94,
+      "Expansion"
+    ],
+    [
+      41.64,
+      49.31,
+      "Centre"
+    ],
+    [
+      55.55,
+      82.92,
+      "Expansion"
+    ],
+    [
+      63.91,
+      40.14,
+      "Templars home"
+    ]
+  ],
+  "frames": [
+    {
+      "time": 17079,
+      "phase": "Deployment",
+      "title": "Why the big bases start together",
+      "read": "At 4:38:50 the commentator identifies Nurglings in the centre and the Lieutenant on the lower expansion. Healy packs three large Daemons, the Crushers and a Hound unit behind them on the lower flank. Slimux and his Beasts face the other expansion alone.",
+      "plan": "Before deciding on the centre for your Nurglings, check the Witchseekers. If blocking their Scout move matters more, infiltrate across their lane. Nurglings bring no OC to the centre.",
+      "status": "Healy is still placing the Crushers. Three Nurgling bases are clear despite the earlier call of six. Each Redeemer carries a Crusader squad, likely the Execrator above and Grimaldus below. The Bladeguard start outside. Sloppity’s squad starts in Deep Strike (4:38:20).",
+      "labels": [
+        [
+          "M",
+          13.98,
+          16.53
+        ],
+        [
+          "N",
+          37.5,
+          50.0
+        ],
+        [
+          "P",
+          21.33,
+          56.11
+        ],
+        [
+          "H",
+          15.7,
+          58.33
+        ],
+        [
+          "D",
+          26.17,
+          89.17
+        ],
+        [
+          "G",
+          24.77,
+          74.72
+        ],
+        [
+          "S",
+          17.81,
+          74.58
+        ],
+        [
+          "B",
+          14.14,
+          83.33
+        ],
+        [
+          "C",
+          18.05,
+          94.31
+        ],
+        [
+          "I",
+          54.92,
+          38.47
+        ],
+        [
+          "L",
+          51.64,
+          80.28
+        ],
+        [
+          "X",
+          61.17,
+          4.44
+        ],
+        [
+          "R1",
+          62.73,
+          29.03
+        ],
+        [
+          "R2",
+          69.06,
+          71.39
+        ],
+        [
+          "B1",
+          61.25,
+          38.47
+        ],
+        [
+          "B2",
+          67.58,
+          54.58
+        ]
+      ],
+      "arrows": [],
+      "caption": "Nurglings occupy the middle while Skarbrand and the Crushers start on the table."
+    },
+    {
+      "time": 17558,
+      "phase": "Templars 1",
+      "title": "A narrow screen with a gap at the top",
+      "read": "The Intercessors form a file across the middle. At 4:51:40–4:52:30 the commentator points out the two Bladeguard units and one disembarked Crusader squad. The lower Redeemer has moved towards the Lieutenant. The top edge is still open beside the Executioner.",
+      "plan": "Check the entire table edge behind the first screen. A single Allarus or a spread-out Prosecutor squad can close a gap big enough for Skarbrand. Keep the landing area for his support in mind too.",
+      "status": "The upper Crusaders and Bladeguard overlap. Their exact boundary is uncertain. Grimaldus’ unit appears to be in the lower transport. Sloppity and his Plaguebearers remain off the board.",
+      "labels": [
+        [
+          "M",
+          13.98,
+          16.53
+        ],
+        [
+          "N",
+          37.5,
+          50.0
+        ],
+        [
+          "P",
+          21.33,
+          56.11
+        ],
+        [
+          "H",
+          15.7,
+          58.33
+        ],
+        [
+          "D",
+          26.17,
+          89.17
+        ],
+        [
+          "G",
+          24.77,
+          74.72
+        ],
+        [
+          "S",
+          17.81,
+          74.58
+        ],
+        [
+          "B",
+          14.14,
+          83.33
+        ],
+        [
+          "C",
+          18.05,
+          94.31
+        ],
+        [
+          "I",
+          43.91,
+          44.44
+        ],
+        [
+          "L",
+          51.64,
+          80.28
+        ],
+        [
+          "X",
+          61.17,
+          4.44
+        ],
+        [
+          "R1",
+          62.27,
+          29.17
+        ],
+        [
+          "R2",
+          58.28,
+          71.11
+        ],
+        [
+          "B1",
+          50.94,
+          42.5,
+          "?"
+        ],
+        [
+          "B2",
+          67.58,
+          54.58
+        ],
+        [
+          "C1",
+          51.02,
+          30.97,
+          "?"
+        ]
+      ],
+      "arrows": [
+        [
+          54.77,
+          38.06,
+          44.22,
+          43.61,
+          "e"
+        ],
+        [
+          68.83,
+          70.97,
+          58.75,
+          70.97,
+          "e"
+        ],
+        [
+          60.78,
+          40.0,
+          51.48,
+          43.06,
+          "e"
+        ]
+      ],
+      "caption": "The Intercessor screen leaves a gap above it near the Executioner."
+    },
+    {
+      "time": 17932,
+      "phase": "End of Templars 1",
+      "title": "The empty corner is the giveaway",
+      "read": "Vaiasinni declines charges at 4:57:50. Healy spends 1 CP and lifts the Crushers and Skarbrand at 4:58:30–40. The pink-winged Bloodthirster stays. At 5:01:00 they agree to remove a Hound pack too, using the Hounds’ own ability.",
+      "plan": "The Realm of Chaos can lift two unengaged units in Shadow at the end of his turn. They must return in your next Movement phase, even on turn one. You can use this opening going second if you deployed them both.",
+      "status": "The two lifted units and Sloppity’s squad are off the board. Both Hound packs are still visible here. The Nurglings are hidden inside the centre ruin and fail Battle-shock at 5:01:10. Grimaldus’ squad is aboard the lower Redeemer.",
+      "labels": [
+        [
+          "M",
+          13.98,
+          16.53
+        ],
+        [
+          "P",
+          21.33,
+          56.11
+        ],
+        [
+          "H",
+          15.7,
+          58.33
+        ],
+        [
+          "D",
+          26.17,
+          89.17
+        ],
+        [
+          "G",
+          24.77,
+          74.72
+        ],
+        [
+          "B",
+          14.14,
+          83.33
+        ],
+        [
+          "I",
+          43.91,
+          44.44
+        ],
+        [
+          "L",
+          51.25,
+          80.42
+        ],
+        [
+          "X",
+          61.17,
+          4.44
+        ],
+        [
+          "R1",
+          62.27,
+          29.17
+        ],
+        [
+          "R2",
+          58.28,
+          71.11
+        ],
+        [
+          "B1",
+          50.94,
+          42.5,
+          "?"
+        ],
+        [
+          "B2",
+          64.92,
+          54.86
+        ],
+        [
+          "C1",
+          51.02,
+          30.97,
+          "?"
+        ]
+      ],
+      "arrows": [],
+      "caption": "Going second, Healy lifts Skarbrand and the Crushers together for 1 CP."
+    },
+    {
+      "time": 18470,
+      "phase": "Daemons 1 · Movement",
+      "title": "Skarbrand lands first",
+      "read": "The unled Plaguebearers leave home after securing it (5:03:20). Healy spends 1 CP on Denizens of the Warp for Skarbrand at 5:04:30. The Crushers follow on his left. The commentary at 5:07:20 identifies the Executioner as a shooting threat to the Great Unclean One.",
+      "plan": "Denizens lets Skarbrand arrive more than 6″ away. For Warp Rifts, check that the entire Crusher unit fits wholly within his 6″ zone or qualifying Shadow before using the shorter drop. The arrows show the intended charges.",
+      "status": "The overhead cannot certify those distances. The lower Hounds and Sloppity’s unit are in reserve. Nurglings are under the central roof. Grimaldus’ squad remains embarked.",
+      "labels": [
+        [
+          "M",
+          24.69,
+          17.5
+        ],
+        [
+          "G",
+          32.19,
+          57.92
+        ],
+        [
+          "P",
+          27.5,
+          52.92
+        ],
+        [
+          "H",
+          28.59,
+          43.19
+        ],
+        [
+          "B",
+          33.98,
+          84.72
+        ],
+        [
+          "S",
+          44.77,
+          3.89
+        ],
+        [
+          "C",
+          37.42,
+          10.14
+        ],
+        [
+          "I",
+          43.91,
+          44.44
+        ],
+        [
+          "L",
+          51.25,
+          80.42
+        ],
+        [
+          "X",
+          61.17,
+          4.44
+        ],
+        [
+          "R1",
+          62.27,
+          29.17
+        ],
+        [
+          "R2",
+          58.28,
+          71.11
+        ],
+        [
+          "B1",
+          50.94,
+          42.5,
+          "?"
+        ],
+        [
+          "B2",
+          64.92,
+          54.86
+        ],
+        [
+          "C1",
+          51.02,
+          30.97,
+          "?"
+        ]
+      ],
+      "arrows": [
+        [
+          46.41,
+          4.86,
+          55.78,
+          4.86,
+          "d"
+        ],
+        [
+          39.77,
+          11.94,
+          48.98,
+          26.11,
+          "d"
+        ]
+      ],
+      "caption": "Skarbrand lands first with Denizens of the Warp. The Crushers follow on his left."
+    },
+    {
+      "time": 19730,
+      "phase": "Daemons 1 · Fight",
+      "title": "One tank gone, one cavalry base left",
+      "read": "Overwatch takes two Crusher bases at 5:09:00. Skarbrand charges the Executioner and the Crushers reach Crusaders at 5:11:20–40. Bladeguard intervene at 5:13:30. The Executioner is removed at 5:22:50. At 5:27:40 the Skullmaster is reported alive on two wounds.",
+      "plan": "Resolve Brass Stampede and the Skullmaster’s Battle-shock trigger when the charge move ends. A later intervention cannot add a target retroactively. The commentator flags that sequencing issue at 5:14:00.",
+      "status": "Only one oval is visible near the upper melee. The infantry boundaries are uncertain. Nurglings remain obscured. The Hound pack and Sloppity are off board. The lower Crusaders are still in the lower Redeemer.",
+      "labels": [
+        [
+          "M",
+          24.69,
+          17.5
+        ],
+        [
+          "G",
+          32.19,
+          57.92
+        ],
+        [
+          "P",
+          27.5,
+          52.92
+        ],
+        [
+          "H",
+          28.59,
+          43.19
+        ],
+        [
+          "B",
+          33.98,
+          84.72
+        ],
+        [
+          "S",
+          55.94,
+          7.08
+        ],
+        [
+          "C",
+          41.8,
+          28.33,
+          "?"
+        ],
+        [
+          "I",
+          43.83,
+          51.39,
+          "?"
+        ],
+        [
+          "L",
+          51.25,
+          80.42
+        ],
+        [
+          "R1",
+          62.27,
+          29.17
+        ],
+        [
+          "R2",
+          58.28,
+          71.11
+        ],
+        [
+          "B1",
+          47.89,
+          32.08,
+          "?"
+        ],
+        [
+          "B2",
+          64.92,
+          54.86
+        ],
+        [
+          "C1",
+          54.84,
+          29.44,
+          "?"
+        ]
+      ],
+      "arrows": [],
+      "names": {
+        "C": "Skullmaster · survivor?"
+      },
+      "caption": "Overwatch costs two Crushers, but Skarbrand destroys the Executioner."
+    },
+    {
+      "time": 20640,
+      "phase": "Templars 2",
+      "title": "The missed Nurgling charge",
+      "read": "The upper Redeemer puts four wounds on Skarbrand at 5:39:50. Across the table the other Redeemer finishes the Nurglings at 5:44:00. Healy immediately says he forgot to charge them for their melee hit penalty. The Crusader squads then charge the two winged Daemons at opposite edges.",
+      "plan": "At the start of your Charge phase, check the Nurglings first. Can they reach an enemy about to fight your big model? If still engaged when that enemy is picked to fight, they give its melee attacks −1 to hit. A risky charge can also hand Purge a kill.",
+      "status": "The last Nurgling base is obscured in the centre. The Executioner is gone. The Skullmaster appears to be the remaining cavalry base. Sloppity’s unit and the lower Hounds are still in reserve. Arrows mark the next two charges.",
+      "labels": [
+        [
+          "M",
+          24.69,
+          17.5
+        ],
+        [
+          "G",
+          32.19,
+          57.92
+        ],
+        [
+          "P",
+          27.5,
+          52.92
+        ],
+        [
+          "H",
+          28.59,
+          43.19
+        ],
+        [
+          "B",
+          33.98,
+          84.72
+        ],
+        [
+          "S",
+          55.94,
+          7.08
+        ],
+        [
+          "C",
+          41.8,
+          28.33,
+          "?"
+        ],
+        [
+          "R1",
+          65.86,
+          29.44
+        ],
+        [
+          "R2",
+          58.59,
+          71.39
+        ],
+        [
+          "L",
+          51.48,
+          80.97
+        ],
+        [
+          "C1",
+          54.69,
+          20.56
+        ],
+        [
+          "C2",
+          45.23,
+          72.64
+        ],
+        [
+          "B1",
+          47.97,
+          29.86,
+          "?"
+        ],
+        [
+          "B2",
+          51.95,
+          52.78
+        ],
+        [
+          "I",
+          43.98,
+          58.47,
+          "?"
+        ]
+      ],
+      "arrows": [
+        [
+          54.61,
+          18.75,
+          56.09,
+          9.72,
+          "e"
+        ],
+        [
+          45.08,
+          74.86,
+          35.94,
+          83.75,
+          "e"
+        ]
+      ],
+      "names": {
+        "C": "Skullmaster · survivor?"
+      },
+      "caption": "The Redeemer finishes the Nurglings. Healy says he missed a chance to charge them in."
+    },
+    {
+      "time": 22222,
+      "phase": "Daemons 2 · Movement",
+      "title": "One Hound pack for each job",
+      "read": "Healy counts 13 primary at 6:04:50. The home pack and unled Plaguebearers have moved into the middle. The other Hounds appear at the very bottom right for Engage on All Fronts (6:08:20). Sloppity’s Plaguebearers arrive below home to reinforce the Bloodthirster.",
+      "plan": "You have one pack and one Plaguebearer unit. If the Hounds must screen home, use Screamers for the far quarter. Check whether you can score by simply landing before risking a charge.",
+      "status": "Both Crusader units have taken casualties. Their remaining models overlap the winged Daemons. The Executioner, Nurglings and last Crusher base are gone. All remaining Daemon units are on the table.",
+      "labels": [
+        [
+          "M",
+          34.84,
+          16.25
+        ],
+        [
+          "S",
+          56.56,
+          6.11
+        ],
+        [
+          "G",
+          31.48,
+          58.75
+        ],
+        [
+          "P",
+          37.03,
+          48.75
+        ],
+        [
+          "H",
+          37.66,
+          39.72
+        ],
+        [
+          "D",
+          68.12,
+          95.69
+        ],
+        [
+          "B",
+          33.67,
+          85.28
+        ],
+        [
+          "F",
+          22.58,
+          74.58
+        ],
+        [
+          "R1",
+          65.86,
+          29.44
+        ],
+        [
+          "R2",
+          58.59,
+          71.39
+        ],
+        [
+          "L",
+          51.48,
+          80.97
+        ],
+        [
+          "C1",
+          55.08,
+          14.72,
+          "?"
+        ],
+        [
+          "C2",
+          38.59,
+          78.61,
+          "?"
+        ],
+        [
+          "B1",
+          45.7,
+          30.42,
+          "?"
+        ],
+        [
+          "B2",
+          51.95,
+          52.78
+        ],
+        [
+          "I",
+          42.11,
+          57.5,
+          "?"
+        ]
+      ],
+      "arrows": [
+        [
+          23.28,
+          74.44,
+          31.33,
+          77.08,
+          "d"
+        ],
+        [
+          51.95,
+          53.75,
+          46.02,
+          52.64,
+          "e"
+        ]
+      ],
+      "caption": "The Hounds and Plaguebearers spread out as Healy counts 13 primary."
+    },
+    {
+      "time": 23650,
+      "phase": "Daemons 2 · Fight",
+      "title": "Sloppity changes the lower fight",
+      "read": "The led Plaguebearers roll a 10 into Grimaldus’ unit (6:14:00). The players remember Sloppity’s test at 6:17:50. Bladeguard kill the central Hounds at 6:21:50. Skarbrand clears the upper Crusaders by 6:32:10. Healy claims 15 primary and 5 for Engage at 6:34:10–20.",
+      "plan": "Before either player fights, measure 6″ from Sloppity himself and test each eligible enemy unit. A cluster of split Allarus can mean several tests. His ability cannot force a test on the Telemon.",
+      "status": "Grimaldus is still fighting without his squad (6:33:10). The marker follows the remaining leaders. The Intercessors are no longer distinguishable. The lower-edge Hounds remain visible. The scoreboard lags the scoring conversation.",
+      "labels": [
+        [
+          "M",
+          34.84,
+          16.25
+        ],
+        [
+          "S",
+          56.56,
+          6.11
+        ],
+        [
+          "G",
+          31.48,
+          58.75
+        ],
+        [
+          "P",
+          37.03,
+          48.75
+        ],
+        [
+          "D",
+          68.12,
+          95.69
+        ],
+        [
+          "B",
+          33.67,
+          85.28
+        ],
+        [
+          "F",
+          35.55,
+          72.36
+        ],
+        [
+          "R1",
+          65.86,
+          29.44
+        ],
+        [
+          "R2",
+          58.59,
+          71.39
+        ],
+        [
+          "L",
+          51.48,
+          80.97
+        ],
+        [
+          "B1",
+          45.39,
+          31.25,
+          "?"
+        ],
+        [
+          "B2",
+          45.7,
+          51.67
+        ],
+        [
+          "C2",
+          38.83,
+          79.17,
+          "?"
+        ]
+      ],
+      "arrows": [],
+      "names": {
+        "C2": "Grimaldus · survivors"
+      },
+      "caption": "Sloppity’s Plaguebearers roll a ten into Grimaldus’ squad and force a morale check."
+    },
+    {
+      "time": 25332,
+      "phase": "Daemons 3",
+      "title": "A surviving Plaguebearer protects the score",
+      "read": "Skarbrand dies at 6:52:30. At 6:57:20 the commentators highlight the point swing from one surviving Plaguebearer. Healy spends 1 CP to pass Battle-shock and brings back two models (6:58:00–20). The players count sticky home and two other objectives for 13 primary at 6:59:20.",
+      "plan": "Only the mirror mission rewards his home that way. Against Purge, secure your nearer expansion with the led unit. If it dwindles to a single model, check Shadow, Battle-shock and objective control before spending the CP.",
+      "status": "The Great Unclean One has moved into the central ruin. The second Hound pack is still on the lower edge. The lower fight includes several characters whose bases are hard to separate. The two Bladeguard labels follow the probable Bladeguard paths.",
+      "labels": [
+        [
+          "G",
+          38.44,
+          49.31
+        ],
+        [
+          "P",
+          39.06,
+          38.61
+        ],
+        [
+          "M",
+          25.16,
+          15.97
+        ],
+        [
+          "B",
+          34.38,
+          85.69
+        ],
+        [
+          "F",
+          36.41,
+          72.5
+        ],
+        [
+          "D",
+          68.05,
+          95.69
+        ],
+        [
+          "R1",
+          51.33,
+          40.14
+        ],
+        [
+          "R2",
+          57.97,
+          70.42
+        ],
+        [
+          "B1",
+          53.98,
+          10.0,
+          "?"
+        ],
+        [
+          "B2",
+          40.47,
+          86.67,
+          "?"
+        ],
+        [
+          "C2",
+          35.62,
+          78.89,
+          "?"
+        ],
+        [
+          "L",
+          51.41,
+          81.39
+        ]
+      ],
+      "arrows": [
+        [
+          31.48,
+          58.75,
+          38.28,
+          49.17,
+          "d"
+        ],
+        [
+          65.39,
+          29.86,
+          51.41,
+          39.72,
+          "e"
+        ]
+      ],
+      "names": {
+        "C2": "Grimaldus · survivors"
+      },
+      "caption": "Skarbrand falls, but a surviving Plaguebearer preserves a scoring swing."
+    },
+    {
+      "time": 26230,
+      "phase": "Time called",
+      "title": "Read the conversation after the clock stops",
+      "read": "The Bloodthirster dies at 7:06:40. The last Hounds are removed at 7:13:20. With seconds left the players discuss the last charges and the remaining Plaguebearers. The graphic reads 55–49 here. They agree to 61–49 at 7:18:10, matching the tournament record. They do not play round five.",
+      "plan": "Allow time for your last objective count. The Custodes in your game can gain 5 VP at battle end for controlling a centre. Keep an OC unit ready even if Skarbrand dies.",
+      "status": "This is a time-expired position. The Plaguebearer marker shows visible models discussed as casualties. Yellow models at the bottom edge appear set aside. The lower Crusader and Bladeguard remnants are inferred. The last turn’s hypothetical movements are excluded.",
+      "labels": [
+        [
+          "M",
+          25.23,
+          16.11
+        ],
+        [
+          "G",
+          38.83,
+          48.47
+        ],
+        [
+          "P",
+          38.67,
+          38.89,
+          "?"
+        ],
+        [
+          "R1",
+          50.08,
+          67.08
+        ],
+        [
+          "R2",
+          60.16,
+          71.81
+        ],
+        [
+          "L",
+          51.25,
+          81.94
+        ],
+        [
+          "B1",
+          44.61,
+          39.17,
+          "?"
+        ],
+        [
+          "B2",
+          42.89,
+          70.0,
+          "?"
+        ],
+        [
+          "C2",
+          38.05,
+          84.17,
+          "?"
+        ]
+      ],
+      "arrows": [],
+      "names": {
+        "C2": "Grimaldus · survivors"
+      },
+      "caption": "The Bloodthirster and last Hounds die before time expires. The players settle on 61–49."
+    }
+  ],
+  "outcome": "Win"
+}

@@ -1,0 +1,1262 @@
+{
+  "title": "Michael Mann vs Brian Jones",
+  "opponent": "Imperial Knights",
+  "event": "Art of War · War Room",
+  "date": "2026-12-02",
+  "video": "GCvjuyOvmQs",
+  "mission": "Take and Hold vs Priority Assets",
+  "result": "70–85 on overlay",
+  "intro": "Mann starts four of your monsters on the table. The Plaguebearers leave home in turn one, then the GUO and Lord of Change switch lanes. Members-only footage.",
+  "lesson": "Follow the gap between Be’lakor and the turquoise Lord. Mann explicitly changes the Lord’s position rather than leaving him outside protection. Later he pays for a close Skarbrand drop but leaves no CP for the charge reroll.",
+  "units": {
+    "B": [
+      "Be’lakor",
+      "d"
+    ],
+    "L": [
+      "Lord of Change · Everstave",
+      "d"
+    ],
+    "K": [
+      "Skarbrand",
+      "d"
+    ],
+    "G": [
+      "Great Unclean One · Endless Gift",
+      "d"
+    ],
+    "R": [
+      "Rotigus",
+      "d"
+    ],
+    "P": [
+      "Plaguebearers",
+      "d"
+    ],
+    "H": [
+      "Flesh Hounds",
+      "d"
+    ],
+    "V": [
+      "Beast of Nurgle · violet",
+      "d"
+    ],
+    "N": [
+      "Beast of Nurgle · lime",
+      "d"
+    ],
+    "C": [
+      "Knight Castellan",
+      "e"
+    ],
+    "A": [
+      "Cerastus Knight Atrapos",
+      "e"
+    ],
+    "X": [
+      "Canis Rex",
+      "e"
+    ],
+    "J": [
+      "Knight Crusader",
+      "e"
+    ],
+    "I": [
+      "Immolator",
+      "e"
+    ],
+    "S": [
+      "Sisters · forward group",
+      "e"
+    ],
+    "T": [
+      "Sisters · home group",
+      "e"
+    ],
+    "U": [
+      "Navigator",
+      "e"
+    ]
+  },
+  "board": [
+    23.5,
+    0,
+    76.5,
+    99
+  ],
+  "terrain": [
+    [
+      34,
+      75,
+      9,
+      26,
+      0
+    ],
+    [
+      43,
+      21,
+      10,
+      26,
+      -39
+    ],
+    [
+      38,
+      45,
+      3,
+      23,
+      -42
+    ],
+    [
+      53,
+      49,
+      9,
+      23,
+      0
+    ],
+    [
+      70,
+      45,
+      8,
+      24,
+      0
+    ],
+    [
+      61,
+      20,
+      8,
+      9,
+      0
+    ],
+    [
+      49,
+      76,
+      4,
+      29,
+      -40
+    ],
+    [
+      63,
+      77,
+      8,
+      9,
+      0
+    ],
+    [
+      82,
+      75,
+      9,
+      27,
+      -35
+    ],
+    [
+      73,
+      22,
+      4,
+      26,
+      -35
+    ],
+    [
+      86,
+      54,
+      4,
+      17,
+      -36
+    ],
+    [
+      89,
+      23,
+      10,
+      24,
+      0
+    ]
+  ],
+  "objectives": [
+    [
+      34,
+      72,
+      "Home"
+    ],
+    [
+      45,
+      20,
+      "Near"
+    ],
+    [
+      51,
+      48,
+      "Centre"
+    ],
+    [
+      68,
+      44,
+      "Centre"
+    ],
+    [
+      82,
+      80,
+      "Far"
+    ],
+    [
+      88,
+      32,
+      "Home"
+    ]
+  ],
+  "sources": [
+    [
+      "Art of War · War Room",
+      "https://www.youtube.com/watch?v=GCvjuyOvmQs"
+    ],
+    [
+      "Mission cards",
+      "https://wahapedia.ru/wh40k11ed/the-rules/warhammer-event-companion/"
+    ]
+  ],
+  "frames": [
+    {
+      "time": 286,
+      "phase": "Deployment",
+      "title": "Keep the damage dealers together",
+      "read": "The violet and lime Beasts are already forward. At 4:50 Mann explains his 18″ protection choice. The red wings above the infantry are Skarbrand. The wide dark wings are Be’lakor, with the turquoise Lord on the rear edge. At 5:20 he assigns the Hounds to scoring after home goes sticky.",
+      "plan": "Check which bases are within 6″ of Be’lakor and measure the enemy’s 18″ firing limit separately from each protected target. Leave room for a 100 mm base to exit.",
+      "status": "Rotigus is absent from the opening cluster. A later arrival supports a reserve start. The Navigator and embarked Sisters cannot be resolved. The two right-edge red Knights are distinguished provisionally by the weapon silhouettes.",
+      "labels": [
+        [
+          "B",
+          42.0,
+          77.0
+        ],
+        [
+          "K",
+          38.0,
+          58.0
+        ],
+        [
+          "P",
+          39.0,
+          70.0
+        ],
+        [
+          "H",
+          32.0,
+          76.0
+        ],
+        [
+          "L",
+          39.0,
+          91.0
+        ],
+        [
+          "G",
+          46.0,
+          87.0
+        ],
+        [
+          "C",
+          79.0,
+          17.0
+        ],
+        [
+          "X",
+          81.0,
+          28.0
+        ],
+        [
+          "A",
+          94.0,
+          51.0,
+          "?"
+        ],
+        [
+          "J",
+          92.0,
+          70.0,
+          "?"
+        ],
+        [
+          "I",
+          86.0,
+          43.0
+        ],
+        [
+          "T",
+          91.0,
+          32.0,
+          "?"
+        ],
+        [
+          "V",
+          34.0,
+          33.0
+        ],
+        [
+          "N",
+          44.0,
+          55.0
+        ]
+      ],
+      "arrows": [],
+      "caption": "Mann groups four monsters behind the walls and chooses Be’lakor’s shooting protection."
+    },
+    {
+      "time": 965,
+      "phase": "Round 1",
+      "title": "A screen that does not offer a target",
+      "read": "Jones moves Sisters onto an expansion at 10:00 and measures Navigator denial at 12:00. Mann declines a paid pickup at 12:40. At 15:20 he describes using both Beasts for Cleanse. The first Plaguebearer is moving toward the near central ruin.",
+      "plan": "Your Nurglings can obstruct Scouts, but OC 0 normally stops them performing actions. Assign the action to an eligible group and reserve a screened landing spot for your next move.",
+      "status": "The Beasts are behind terrain and their exact centres are uncertain. Jones explains the Navigator bubble, but the model itself is hard to separate from Sisters.",
+      "labels": [
+        [
+          "B",
+          42.0,
+          77.0
+        ],
+        [
+          "K",
+          38.0,
+          58.0
+        ],
+        [
+          "P",
+          39.0,
+          70.0
+        ],
+        [
+          "H",
+          32.0,
+          76.0
+        ],
+        [
+          "L",
+          39.0,
+          91.0
+        ],
+        [
+          "G",
+          46.0,
+          87.0
+        ],
+        [
+          "C",
+          77.0,
+          16.0
+        ],
+        [
+          "X",
+          81.0,
+          30.0
+        ],
+        [
+          "A",
+          90.0,
+          49.0,
+          "?"
+        ],
+        [
+          "J",
+          90.0,
+          72.0,
+          "?"
+        ],
+        [
+          "I",
+          76.0,
+          47.0
+        ],
+        [
+          "S",
+          81.0,
+          65.0
+        ],
+        [
+          "T",
+          89.0,
+          31.0,
+          "?"
+        ],
+        [
+          "V",
+          44.0,
+          21.0,
+          "?"
+        ],
+        [
+          "N",
+          54.0,
+          47.0,
+          "?"
+        ]
+      ],
+      "arrows": [
+        [
+          39,
+          68,
+          48,
+          47,
+          "d"
+        ],
+        [
+          85,
+          43,
+          76,
+          48,
+          "e"
+        ]
+      ],
+      "caption": "The Beasts work on Cleanse while the Plaguebearers begin leaving home."
+    },
+    {
+      "time": 1160,
+      "phase": "Round 1",
+      "title": "The Lord backs away from the firing lane",
+      "read": "At 18:10 Mann finds that the Lord misses Be’lakor’s aura. He revises the move at 19:10. Here the Lord sits on the bottom edge, the GUO is beside the diagonal wall, and the Plaguebearers form a chain. At 19:50 he reports five for Cleanse and four primary.",
+      "plan": "Follow his measurement routine. Check the final base, sight lines and enemy movement before committing. Your primary against Purge scores differently from Inescapable Dominion.",
+      "status": "The Lord’s final position uses distance and terrain. The video does not establish that he regained the aura. Hounds still occupy home.",
+      "labels": [
+        [
+          "B",
+          35.0,
+          55.0
+        ],
+        [
+          "K",
+          33.0,
+          46.0
+        ],
+        [
+          "L",
+          44.0,
+          91.0
+        ],
+        [
+          "G",
+          42.0,
+          71.0
+        ],
+        [
+          "H",
+          32.0,
+          76.0
+        ],
+        [
+          "P",
+          49.0,
+          57.0
+        ],
+        [
+          "C",
+          77.0,
+          16.0
+        ],
+        [
+          "X",
+          81.0,
+          30.0
+        ],
+        [
+          "A",
+          90.0,
+          49.0,
+          "?"
+        ],
+        [
+          "J",
+          90.0,
+          72.0,
+          "?"
+        ],
+        [
+          "I",
+          76.0,
+          47.0
+        ],
+        [
+          "S",
+          81.0,
+          65.0
+        ],
+        [
+          "T",
+          89.0,
+          31.0,
+          "?"
+        ],
+        [
+          "V",
+          44.0,
+          21.0,
+          "?"
+        ],
+        [
+          "N",
+          54.0,
+          47.0,
+          "?"
+        ]
+      ],
+      "arrows": [
+        [
+          42,
+          76,
+          35,
+          55,
+          "d"
+        ],
+        [
+          46,
+          87,
+          42,
+          71,
+          "d"
+        ]
+      ],
+      "caption": "The Lord moves back after Mann checks the aura. The GUO settles beside the wall."
+    },
+    {
+      "time": 1960,
+      "phase": "Round 2",
+      "title": "Separate a pickup from its eventual landing",
+      "read": "At 27:50 Mann spends 1 CP and names the GUO and Lord for the pickup. At 28:20 he scores five primary and confirms sticky control. His Plaguebearers advance at 31:00 and now wrap the left edge of the right central ruin. The turquoise model is visible again near the lower wall.",
+      "plan": "Resolve the two-unit Shadow condition before lifting either model. A picked-up model set on the table during planning does not by itself establish a legal landing.",
+      "status": "The GUO is absent here. The exact moment when the Lord’s placement becomes final is unclear. The red models along the top edge appear to be Hounds.",
+      "labels": [
+        [
+          "K",
+          33.0,
+          46.0
+        ],
+        [
+          "B",
+          35.0,
+          55.0
+        ],
+        [
+          "P",
+          59.0,
+          53.0
+        ],
+        [
+          "L",
+          45.0,
+          82.0,
+          "?"
+        ],
+        [
+          "H",
+          55.0,
+          7.0,
+          "?"
+        ],
+        [
+          "C",
+          79.0,
+          27.0
+        ],
+        [
+          "X",
+          93.0,
+          16.0
+        ],
+        [
+          "I",
+          72.0,
+          38.0
+        ],
+        [
+          "A",
+          90.0,
+          49.0,
+          "?"
+        ],
+        [
+          "J",
+          90.0,
+          72.0,
+          "?"
+        ],
+        [
+          "S",
+          72.0,
+          54.0,
+          "?"
+        ],
+        [
+          "T",
+          89.0,
+          31.0,
+          "?"
+        ],
+        [
+          "V",
+          44.0,
+          21.0,
+          "?"
+        ],
+        [
+          "N",
+          54.0,
+          47.0,
+          "?"
+        ]
+      ],
+      "arrows": [
+        [
+          49,
+          57,
+          59,
+          53,
+          "d"
+        ]
+      ],
+      "caption": "Mann lifts the GUO and Lord together. Plaguebearers advance into the right central ruin."
+    },
+    {
+      "time": 2530,
+      "phase": "Round 2",
+      "title": "Trading infantry changes where the Knight stands",
+      "read": "Mann stages his winged monsters at 35:00. At 37:10 he uses a Beast to deny landing space. Rotigus shoots, then at 38:40 Mann spends CP to charge with the advancing Plaguebearers. Jones selects the Castellan for intervention at 41:10. Its red hull is now alongside the infantry. At 48:40 he confirms it is still engaged.",
+      "plan": "Before charging Sisters, check which dread or Terminator can intervene. Keep your supporting character safe while placing the Plaguebearer bases that draw contact.",
+      "status": "The two pale monsters appear together below the diagonal. Their individual identity is inferred from the bloodstain and later shooting. The Hounds are near the upper edge.",
+      "labels": [
+        [
+          "B",
+          49.0,
+          56.0
+        ],
+        [
+          "K",
+          37.0,
+          29.0
+        ],
+        [
+          "L",
+          45.0,
+          76.0
+        ],
+        [
+          "G",
+          60.0,
+          88.0,
+          "?"
+        ],
+        [
+          "R",
+          70.0,
+          93.0,
+          "?"
+        ],
+        [
+          "P",
+          69.0,
+          54.0
+        ],
+        [
+          "H",
+          55.0,
+          5.0,
+          "?"
+        ],
+        [
+          "V",
+          44.0,
+          21.0,
+          "?"
+        ],
+        [
+          "N",
+          59,
+          36,
+          "?"
+        ],
+        [
+          "C",
+          77.0,
+          45.0
+        ],
+        [
+          "I",
+          72.0,
+          37.0
+        ],
+        [
+          "X",
+          93.0,
+          16.0
+        ],
+        [
+          "A",
+          90.0,
+          49.0,
+          "?"
+        ],
+        [
+          "J",
+          90.0,
+          72.0,
+          "?"
+        ],
+        [
+          "S",
+          73.0,
+          55.0,
+          "?"
+        ],
+        [
+          "T",
+          89.0,
+          31.0,
+          "?"
+        ]
+      ],
+      "arrows": [
+        [
+          59,
+          53,
+          69,
+          54,
+          "d"
+        ],
+        [
+          79,
+          27,
+          77,
+          45,
+          "e"
+        ]
+      ],
+      "caption": "The Plaguebearers charge the Sisters and draw the Castellan into combat."
+    },
+    {
+      "time": 3355,
+      "phase": "Round 3",
+      "title": "Count the targets before marking anything dead",
+      "read": "At 50:50 Jones declares into Rotigus and at 52:20 they count 15 damage against 22 wounds. Rotigus is still present at the lower edge here, next to the GUO. This is before the Crusader finishes shooting. Compare the two pale bases in this frame with the next overhead.",
+      "plan": "When modelling anti-monster fire, carry damage between activations. A second shooter can finish a screened target once it is exposed.",
+      "status": "The Hounds are partly masked by the narrow top ruin. The lime Beast has advanced into the middle. The violet Beast is almost hidden by the upper ruin.",
+      "labels": [
+        [
+          "B",
+          49.0,
+          56.0
+        ],
+        [
+          "K",
+          37.0,
+          29.0
+        ],
+        [
+          "L",
+          45.0,
+          76.0
+        ],
+        [
+          "G",
+          60.0,
+          88.0
+        ],
+        [
+          "V",
+          45.0,
+          23.0,
+          "?"
+        ],
+        [
+          "C",
+          77.0,
+          45.0
+        ],
+        [
+          "I",
+          61.0,
+          45.0
+        ],
+        [
+          "X",
+          79.0,
+          7.0
+        ],
+        [
+          "A",
+          91.0,
+          73.0,
+          "?"
+        ],
+        [
+          "J",
+          93.0,
+          86.0,
+          "?"
+        ],
+        [
+          "S",
+          73.0,
+          55.0,
+          "?"
+        ],
+        [
+          "P",
+          71.0,
+          53.0,
+          "?"
+        ],
+        [
+          "U",
+          88.0,
+          23.0,
+          "?"
+        ],
+        [
+          "R",
+          70.0,
+          93.0
+        ],
+        [
+          "H",
+          55.0,
+          6.0,
+          "?"
+        ],
+        [
+          "N",
+          59.0,
+          36.0
+        ]
+      ],
+      "arrows": [],
+      "caption": "Rotigus survives the first volley with seven wounds. The Crusader still has a shot."
+    },
+    {
+      "time": 3695,
+      "phase": "Round 3",
+      "title": "Three removals, then two voluntary pickups",
+      "read": "At 56:30–56:40 the players confirm Rotigus dies. The Hounds go at 58:30 and one Beast at 59:50. The lower edge now has only the GUO. At 1:02:50 Jones announces Assassinate, Bring It Down and No Prisoners for five each. At 1:03:30 Mann chooses to lift the GUO and Skarbrand. Those two are alive.",
+      "plan": "Do not substitute that 15 VP secondary turn for the Purge bonus. Purge awards a single 3 VP kill trigger even after several kills.",
+      "status": "The Beast that disappears is the lime model by the centre. The remaining Beast is referenced again at 1:06:30. Its position in the upper footprint is an inference.",
+      "labels": [
+        [
+          "B",
+          49.0,
+          56.0
+        ],
+        [
+          "K",
+          37.0,
+          29.0
+        ],
+        [
+          "L",
+          45.0,
+          76.0
+        ],
+        [
+          "G",
+          60.0,
+          88.0
+        ],
+        [
+          "V",
+          45.0,
+          23.0,
+          "?"
+        ],
+        [
+          "C",
+          77.0,
+          45.0
+        ],
+        [
+          "I",
+          61.0,
+          45.0
+        ],
+        [
+          "X",
+          79.0,
+          7.0
+        ],
+        [
+          "A",
+          91.0,
+          73.0,
+          "?"
+        ],
+        [
+          "J",
+          93.0,
+          86.0,
+          "?"
+        ],
+        [
+          "S",
+          73.0,
+          55.0,
+          "?"
+        ],
+        [
+          "P",
+          71.0,
+          53.0,
+          "?"
+        ],
+        [
+          "U",
+          88.0,
+          23.0,
+          "?"
+        ]
+      ],
+      "arrows": [],
+      "caption": "Rotigus, Hounds and a Beast die. Mann then lifts the living GUO and Skarbrand."
+    },
+    {
+      "time": 4270,
+      "phase": "Round 3",
+      "title": "A short drop can still strand Skarbrand",
+      "read": "Mann announces a second pair at 1:03:30, Skarbrand and the GUO. He spends down to zero at 1:07:20 and calls the Skarbrand charge a seven. The red daemon is now by the bottom-right wall. The GUO is beside the expansion and Be’lakor is aimed at the Castellan.",
+      "plan": "Beyond 6″ requires a 7+ without a bonus. That is 58.3% on 2D6 or 82.6% with a full reroll. The instrument in your Crushers does not help Skarbrand.",
+      "status": "The two right-hand Knights overlap. The absent Rotigus, Hounds and one Beast have been confirmed destroyed. The other Beast is still in play.",
+      "labels": [
+        [
+          "L",
+          56.0,
+          70.0
+        ],
+        [
+          "B",
+          69.0,
+          64.0
+        ],
+        [
+          "K",
+          78.0,
+          88.0
+        ],
+        [
+          "G",
+          73.0,
+          76.0
+        ],
+        [
+          "X",
+          79.0,
+          7.0
+        ],
+        [
+          "C",
+          77.0,
+          46.0
+        ],
+        [
+          "A",
+          91.0,
+          73.0,
+          "?"
+        ],
+        [
+          "J",
+          93.0,
+          86.0,
+          "?"
+        ],
+        [
+          "I",
+          61.0,
+          45.0
+        ],
+        [
+          "P",
+          71.0,
+          53.0,
+          "?"
+        ],
+        [
+          "S",
+          73.0,
+          56.0,
+          "?"
+        ],
+        [
+          "U",
+          88.0,
+          23.0,
+          "?"
+        ],
+        [
+          "V",
+          45,
+          23,
+          "?"
+        ]
+      ],
+      "arrows": [
+        [
+          37,
+          29,
+          78,
+          88,
+          "d"
+        ]
+      ],
+      "caption": "Skarbrand drops for a seven-inch charge with no CP left to reroll it."
+    },
+    {
+      "time": 4420,
+      "phase": "Round 3",
+      "title": "The backup charge matters",
+      "read": "The charge sequence begins at 1:12:50. Be’lakor reaches the Castellan while Skarbrand remains by the lower ruin. At 1:15:30 Be’lakor commits his attacks into the Castellan. Mann claims Bring It Down at 1:17:10 and specifically regrets the missed Skarbrand charge at 1:45:40.",
+      "plan": "Before spending the last CP, name the unit that still threatens the objective if the first charge fails. Here the second threat had a different route.",
+      "status": "The Lord reaches the transport. The GUO fails its charge at 1:13:20. Be’lakor kills the Castellan by 1:15:50 and it does not explode.",
+      "labels": [
+        [
+          "L",
+          57.0,
+          56.0
+        ],
+        [
+          "B",
+          75.0,
+          56.0
+        ],
+        [
+          "K",
+          78.0,
+          88.0
+        ],
+        [
+          "G",
+          73.0,
+          76.0
+        ],
+        [
+          "X",
+          79.0,
+          7.0
+        ],
+        [
+          "C",
+          77.0,
+          46.0
+        ],
+        [
+          "A",
+          91.0,
+          73.0,
+          "?"
+        ],
+        [
+          "J",
+          93.0,
+          86.0,
+          "?"
+        ],
+        [
+          "I",
+          61.0,
+          45.0
+        ],
+        [
+          "P",
+          71.0,
+          53.0,
+          "?"
+        ],
+        [
+          "S",
+          73.0,
+          56.0,
+          "?"
+        ],
+        [
+          "U",
+          88.0,
+          23.0,
+          "?"
+        ],
+        [
+          "V",
+          45,
+          23,
+          "?"
+        ]
+      ],
+      "arrows": [
+        [
+          69,
+          64,
+          75,
+          56,
+          "d"
+        ],
+        [
+          56,
+          70,
+          57,
+          56,
+          "d"
+        ]
+      ],
+      "caption": "Skarbrand and the GUO fail their charges, but Be’lakor reaches and kills the Castellan."
+    },
+    {
+      "time": 5380,
+      "phase": "Round 4",
+      "title": "A surviving monster is still a scoring piece",
+      "read": "Jones deals exactly 20 damage to Skarbrand at 1:22:40. Be’lakor survives into combat but is removed at 1:28:30. Here the GUO holds the lower approach while the Lord remains engaged with the Immolator. The graphic reads 55–57.",
+      "plan": "Measure the remaining OC and the scoring checkpoint before chasing a wounded vehicle. Against Purge, keep the final central footprint in mind.",
+      "status": "The Castellan is gone. Canis is the white Knight approaching the centre. The Beast is still on the table despite being very difficult to see from overhead.",
+      "labels": [
+        [
+          "G",
+          73.0,
+          76.0
+        ],
+        [
+          "L",
+          59.0,
+          56.0
+        ],
+        [
+          "I",
+          61.0,
+          44.0
+        ],
+        [
+          "X",
+          76.0,
+          42.0
+        ],
+        [
+          "A",
+          83.0,
+          63.0,
+          "?"
+        ],
+        [
+          "J",
+          92.0,
+          86.0,
+          "?"
+        ],
+        [
+          "V",
+          45,
+          23,
+          "?"
+        ]
+      ],
+      "arrows": [],
+      "caption": "Shooting drops Skarbrand and combat finishes Be’lakor. The Lord and GUO remain."
+    },
+    {
+      "time": 5950,
+      "phase": "Round 5",
+      "title": "Two big bases face three Knights",
+      "read": "At 1:36:20 Jones announces the fall back from the Lord. The Immolator now sits across the wall. The turquoise Lord and pale GUO are the last two big Daemons. The next attacks remove the Lord at 1:41:50. The GUO takes its last seven damage at 1:43:30 and explodes, damaging nearby Knights.",
+      "plan": "Distinguish the actual models left from the score displayed before the active player finishes. Mann leads 65–63 on this frame. Jones has yet to add the turn’s points.",
+      "status": "The remaining Beast is obscured. Canis is the white Knight. The other two Knight identities are inferred from the firing sequence.",
+      "labels": [
+        [
+          "V",
+          45.0,
+          23.0,
+          "?"
+        ],
+        [
+          "L",
+          58.0,
+          56.0
+        ],
+        [
+          "G",
+          75.0,
+          63.0
+        ],
+        [
+          "I",
+          52.0,
+          38.0
+        ],
+        [
+          "X",
+          68.0,
+          41.0
+        ],
+        [
+          "A",
+          83.0,
+          62.0,
+          "?"
+        ],
+        [
+          "J",
+          73.0,
+          80.0,
+          "?"
+        ],
+        [
+          "U",
+          87.0,
+          28.0,
+          "?"
+        ]
+      ],
+      "arrows": [
+        [
+          61,
+          44,
+          52,
+          38,
+          "e"
+        ]
+      ],
+      "caption": "The Immolator falls back, opening shots into the Lord before the GUO’s last fight."
+    },
+    {
+      "time": 6300,
+      "phase": "Round 5",
+      "title": "The Navigator closes the final route",
+      "read": "Jones calls maximum primary and three five-point secondaries at 1:44:00. Mann pays to lift his Beast at 1:44:20. At 1:44:40 he takes the five primary instead of relying on a charge. At 1:45:20 he explains how the Navigator prevented a play on the Knights’ home. The overlay has reached 70–85.",
+      "plan": "The last pickup is valuable only if there is a legal drop that improves the score. Check both the enemy exclusion zone and whether the home you want is worth extra on your actual card.",
+      "status": "A small purple model is visible at the upper-left ruin. Its identity as the last Beast follows the player explanation. The precise landing point is less certain than the announced score.",
+      "labels": [
+        [
+          "V",
+          38.0,
+          12.0,
+          "?"
+        ],
+        [
+          "I",
+          52.0,
+          38.0
+        ],
+        [
+          "X",
+          72.0,
+          52.0
+        ],
+        [
+          "A",
+          83.0,
+          62.0,
+          "?"
+        ],
+        [
+          "J",
+          73.0,
+          80.0,
+          "?"
+        ],
+        [
+          "U",
+          87.0,
+          28.0,
+          "?"
+        ]
+      ],
+      "arrows": [],
+      "caption": "The final Beast scores five primary. A Navigator denies the more ambitious home steal."
+    }
+  ],
+  "outcome": "Loss"
+}

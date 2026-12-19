@@ -1,0 +1,1331 @@
+{
+  "title": "Griffin Odom vs Nathan Swann",
+  "opponent": "Leagues of Votann",
+  "event": "TEO - Carolina Major",
+  "date": "2026-09-12",
+  "video": "t8dB1smblUg",
+  "mission": "Take and Hold vs Priority Assets",
+  "result": "84–91",
+  "intro": "Odom deploys on the left with Plague Legion and Warptide. Swann plays Priority Assets and goes first. The diagonal terrain matches Layout A for this pairing. Inescapable Dominion pays Odom 4 VP for holding three objectives at the end of his turn. In your Purge the Foe pairing, holding a central objective instead earns 3 VP for Immovable Object. Both can score in round one.",
+  "lesson": "Watch how the Nurglings occupy the bikes while a different model scores. The upper Plaguebearers roll two long advances and still spend two rounds behind a wall. Your single squad needs that protection even more. The camera crops the top edge, so the map shows approximate footprints and unit centres.",
+  "sources": [
+    [
+      "Safety’s Off · both rosters",
+      "https://www.youtube.com/watch?v=t8dB1smblUg&t=1810s"
+    ],
+    [
+      "Reserves",
+      "https://www.youtube.com/watch?v=t8dB1smblUg&t=2490s"
+    ],
+    [
+      "Sloppity deployed",
+      "https://www.youtube.com/watch?v=t8dB1smblUg&t=2900s"
+    ],
+    [
+      "Scout moves",
+      "https://www.youtube.com/watch?v=t8dB1smblUg&t=3230s"
+    ],
+    [
+      "First Nurgling charge",
+      "https://www.youtube.com/watch?v=t8dB1smblUg&t=4430s"
+    ],
+    [
+      "Sticky control check",
+      "https://www.youtube.com/watch?v=t8dB1smblUg&t=10220s"
+    ],
+    [
+      "Primary and secondary breakdown",
+      "https://www.youtube.com/watch?v=t8dB1smblUg&t=12520s"
+    ],
+    [
+      "Final score spoken",
+      "https://www.youtube.com/watch?v=t8dB1smblUg&t=12500s"
+    ],
+    [
+      "40K VOD Index",
+      "https://40kvodindex.com/games/nathan-swann-leagues-of-votann-vs-griffin-odom-chaos-daemons-1800"
+    ],
+    [
+      "Primary missions",
+      "https://wahapedia.ru/wh40k11ed/the-rules/warhammer-event-companion/"
+    ],
+    [
+      "Nurglings and Warptide",
+      "https://wahapedia.ru/wh40k11ed/factions/chaos-daemons/Nurglings"
+    ],
+    [
+      "Jolly Gutpipes",
+      "https://wahapedia.ru/wh40k11ed/factions/chaos-daemons/Sloppity-Bilepiper"
+    ],
+    [
+      "Infected Outbreak",
+      "https://wahapedia.ru/wh40k11ed/factions/chaos-daemons/Plaguebearers"
+    ]
+  ],
+  "units": {
+    "P": [
+      "Plaguebearers · home",
+      "d"
+    ],
+    "Q": [
+      "Plaguebearers · lower flank",
+      "d"
+    ],
+    "S": [
+      "Plaguebearers + Sloppity Bilepiper",
+      "d"
+    ],
+    "E": [
+      "Plaguebearers + Epidemius",
+      "d"
+    ],
+    "N": [
+      "Nurglings",
+      "d"
+    ],
+    "D": [
+      "Plague Drones",
+      "d"
+    ],
+    "B": [
+      "Beast of Nurgle · upper",
+      "d"
+    ],
+    "F": [
+      "Beast of Nurgle · lower",
+      "d"
+    ],
+    "C": [
+      "The Changeling",
+      "d"
+    ],
+    "H": [
+      "Horticulous Slimux",
+      "d"
+    ],
+    "G": [
+      "Great Unclean One · Font of Spores",
+      "d"
+    ],
+    "U": [
+      "Great Unclean One · Droning Shroud",
+      "d"
+    ],
+    "R": [
+      "Rotigus",
+      "d"
+    ],
+    "A": [
+      "Hekaton Land Fortress · upper",
+      "e"
+    ],
+    "J": [
+      "Hekaton Land Fortress · lower",
+      "e"
+    ],
+    "T": [
+      "Kapricus Carrier",
+      "e"
+    ],
+    "K": [
+      "Kapricus Defenders",
+      "e"
+    ],
+    "V": [
+      "Hernkyn Pioneers · upper",
+      "e"
+    ],
+    "W": [
+      "Hernkyn Pioneers · lower",
+      "e"
+    ],
+    "Y": [
+      "Hernkyn Yaegirs · deployed half",
+      "e"
+    ],
+    "Z": [
+      "Hernkyn Yaegirs · transported half",
+      "e"
+    ],
+    "L": [
+      "Einhyr Hearthguard + Kâhl",
+      "e"
+    ],
+    "1": [
+      "Brôkhyr Thunderkyn · conversion",
+      "e"
+    ],
+    "2": [
+      "Brôkhyr Thunderkyn · grav",
+      "e"
+    ],
+    "3": [
+      "Buri Aegnirssen",
+      "e"
+    ],
+    "4": [
+      "Memnyr Strategist",
+      "e"
+    ],
+    "5": [
+      "Berehk Stornbröw",
+      "e"
+    ],
+    "6": [
+      "Arkanyst Evaluator",
+      "e"
+    ],
+    "7": [
+      "Ûthar the Destined",
+      "e"
+    ]
+  },
+  "board": [
+    0.0,
+    0.56,
+    82.97,
+    99.17
+  ],
+  "terrain": [
+    [
+      17.81,
+      11.94,
+      14.45,
+      26.67,
+      -34
+    ],
+    [
+      33.98,
+      7.08,
+      3.12,
+      15.28,
+      0
+    ],
+    [
+      39.77,
+      14.72,
+      8.05,
+      7.78,
+      0
+    ],
+    [
+      53.12,
+      12.5,
+      14.3,
+      10.83,
+      54
+    ],
+    [
+      71.33,
+      16.53,
+      10.39,
+      28.33,
+      0
+    ],
+    [
+      11.72,
+      41.81,
+      14.92,
+      6.81,
+      57
+    ],
+    [
+      30.7,
+      48.89,
+      17.11,
+      15.69,
+      63
+    ],
+    [
+      50.31,
+      41.25,
+      17.11,
+      15.69,
+      63
+    ],
+    [
+      67.34,
+      47.36,
+      14.38,
+      7.22,
+      58
+    ],
+    [
+      9.84,
+      73.61,
+      10.31,
+      28.33,
+      0
+    ],
+    [
+      28.28,
+      77.5,
+      14.38,
+      10.83,
+      56
+    ],
+    [
+      41.8,
+      74.03,
+      7.81,
+      7.92,
+      0
+    ],
+    [
+      47.58,
+      83.61,
+      2.89,
+      13.61,
+      0
+    ],
+    [
+      62.73,
+      77.22,
+      15.23,
+      25.28,
+      -34
+    ]
+  ],
+  "objectives": [
+    [
+      10.08,
+      73.75,
+      "Home"
+    ],
+    [
+      18.98,
+      15.14,
+      "Near"
+    ],
+    [
+      31.17,
+      48.47,
+      "Centre"
+    ],
+    [
+      50.62,
+      41.39,
+      "Centre"
+    ],
+    [
+      62.34,
+      77.5,
+      "Far"
+    ],
+    [
+      71.41,
+      15.69,
+      "Votann"
+    ]
+  ],
+  "frames": [
+    {
+      "time": 3200,
+      "phase": "Deployment · before Scouts",
+      "title": "The top lane is already occupied",
+      "read": "The reserve declarations at 0:41:30 leave just the Plague Drones off the Daemon side. Odom puts Epidemius down at 0:46:20, then Sloppity at 0:48:20. At 0:52:50 the players confirm Swann starts. Watch the upper bikes and the lower Beast between this frame and the next. Scouts begin at 0:53:50.",
+      "plan": "Before the Witchseekers Scout, measure where their bases can finish. Put the Nurglings where they deny the useful end positions while leaving Sloppity a clear path to your nearer expansion.",
+      "status": "The top bikes and green bases behind the upper wall are partly cropped. The two GUO enhancements are inferred from later movement. At 0:46:00 Swann puts grav Thunderkyn and two characters in Hekatons and half the Yaegirs in the Carrier. The other solo models are hard to separate. Conversion Thunderkyn and the Hearthguard block start off the board.",
+      "labels": [
+        [
+          "P",
+          9.69,
+          73.75
+        ],
+        [
+          "Q",
+          30.0,
+          83.06
+        ],
+        [
+          "E",
+          20.16,
+          62.08
+        ],
+        [
+          "H",
+          19.22,
+          50.83
+        ],
+        [
+          "G",
+          11.72,
+          52.64,
+          "?"
+        ],
+        [
+          "U",
+          5.94,
+          40.0,
+          "?"
+        ],
+        [
+          "R",
+          20.55,
+          74.72,
+          "?"
+        ],
+        [
+          "S",
+          8.98,
+          27.78
+        ],
+        [
+          "B",
+          5.78,
+          16.53
+        ],
+        [
+          "F",
+          33.98,
+          90.42
+        ],
+        [
+          "C",
+          23.12,
+          60.0
+        ],
+        [
+          "N",
+          20.7,
+          20.0,
+          "?"
+        ],
+        [
+          "A",
+          59.84,
+          19.44
+        ],
+        [
+          "J",
+          75.86,
+          69.86
+        ],
+        [
+          "T",
+          52.81,
+          9.31,
+          "?"
+        ],
+        [
+          "K",
+          61.64,
+          33.06,
+          "?"
+        ],
+        [
+          "V",
+          47.5,
+          1.53,
+          "?"
+        ],
+        [
+          "W",
+          69.22,
+          56.25
+        ],
+        [
+          "Y",
+          69.3,
+          79.17,
+          "?"
+        ],
+        [
+          "3",
+          60.94,
+          40.14,
+          "?"
+        ],
+        [
+          "4",
+          76.64,
+          2.5,
+          "?"
+        ]
+      ],
+      "arrows": [
+        [
+          47.42,
+          1.67,
+          37.73,
+          6.94,
+          "e"
+        ],
+        [
+          33.98,
+          90.42,
+          41.72,
+          83.47,
+          "d"
+        ]
+      ],
+      "caption": "Odom holds back the Plague Drones and starts the rest of his army on the board."
+    },
+    {
+      "time": 4150,
+      "phase": "Round 1 · Daemons move",
+      "title": "Use two units for two different jobs",
+      "read": "At 1:03:10 Swann nominates Buri to secure an asset. Odom then rolls a 9″ advance for the Changeling at 1:07:00 and puts it just inside the left central footprint. At 1:07:30 he calls a 10″ Nurgling advance. The green bases appear beside the upper wall, just left of the bikes. At 1:08:40 he measures a separate 9″ move for Sloppity.",
+      "plan": "Count the objective control you actually have. Nurglings have OC 0. If their move blocks the Sisters, put your scoring models on the other side of the ruin and keep the Screamers available to contest later.",
+      "status": "The arrows trace the Changeling and the estimated Nurgling path. Sloppity’s squad is mid-move. The small white vehicles look similar from above. The three reserve units and Hekaton passengers remain off camera.",
+      "labels": [
+        [
+          "P",
+          9.69,
+          73.75
+        ],
+        [
+          "Q",
+          30.0,
+          83.06
+        ],
+        [
+          "E",
+          20.16,
+          62.08
+        ],
+        [
+          "H",
+          19.22,
+          50.83
+        ],
+        [
+          "G",
+          11.72,
+          52.64,
+          "?"
+        ],
+        [
+          "U",
+          5.94,
+          40.0,
+          "?"
+        ],
+        [
+          "R",
+          20.55,
+          74.72,
+          "?"
+        ],
+        [
+          "S",
+          12.42,
+          17.36
+        ],
+        [
+          "B",
+          8.98,
+          9.44
+        ],
+        [
+          "F",
+          41.48,
+          84.03
+        ],
+        [
+          "C",
+          27.03,
+          47.78
+        ],
+        [
+          "N",
+          30.16,
+          4.17
+        ],
+        [
+          "A",
+          60.0,
+          19.86
+        ],
+        [
+          "J",
+          66.33,
+          65.69
+        ],
+        [
+          "T",
+          56.48,
+          3.89,
+          "?"
+        ],
+        [
+          "K",
+          59.14,
+          37.78,
+          "?"
+        ],
+        [
+          "V",
+          37.66,
+          7.36
+        ],
+        [
+          "W",
+          75.7,
+          49.03
+        ],
+        [
+          "Y",
+          63.12,
+          81.39,
+          "?"
+        ],
+        [
+          "3",
+          53.98,
+          43.47,
+          "?"
+        ],
+        [
+          "4",
+          76.95,
+          2.5,
+          "?"
+        ]
+      ],
+      "arrows": [
+        [
+          23.12,
+          60.0,
+          27.03,
+          47.78,
+          "d"
+        ],
+        [
+          20.7,
+          20.0,
+          30.16,
+          4.17,
+          "d"
+        ]
+      ],
+      "caption": "Buri works on the asset while the Changeling rolls a nine-inch advance."
+    },
+    {
+      "time": 4495,
+      "phase": "Round 1 · Daemons fight",
+      "title": "A five reaches the bikes",
+      "read": "Epidemius deliberately stops short of the ruin at 1:10:30. At 1:13:50 Odom says only the Nurgling charge matters. He rolls a five, makes contact and rolls twelve attacks. At 1:15:00 he confirms that only the Changeling touches the central objective. Home, the upper expansion and that single base earn 4 primary VP plus 5 for Secure No Man’s Land.",
+      "plan": "Warptide lets these Battleline units charge after advancing. Your Daemonic Incursion Nurglings lack that permission. If you need the charge, make a normal move. If blocking a lane is enough, advance and accept the trade.",
+      "status": "The engaged Nurgling bases barely enter the top of the picture. The upper bikes stand directly below them. Drones, Hearthguard and conversion Thunderkyn are still in reserve. Carrier and Hekaton passengers cannot be separated.",
+      "labels": [
+        [
+          "P",
+          9.69,
+          73.75
+        ],
+        [
+          "Q",
+          30.08,
+          82.36
+        ],
+        [
+          "S",
+          16.02,
+          20.0
+        ],
+        [
+          "E",
+          23.36,
+          51.94
+        ],
+        [
+          "N",
+          35.86,
+          1.67,
+          "?"
+        ],
+        [
+          "H",
+          28.91,
+          55.83
+        ],
+        [
+          "G",
+          18.36,
+          60.69,
+          "?"
+        ],
+        [
+          "U",
+          5.47,
+          39.31,
+          "?"
+        ],
+        [
+          "R",
+          21.56,
+          74.31,
+          "?"
+        ],
+        [
+          "B",
+          9.22,
+          9.72
+        ],
+        [
+          "F",
+          41.48,
+          83.89
+        ],
+        [
+          "C",
+          27.11,
+          47.78
+        ],
+        [
+          "A",
+          60.0,
+          19.86
+        ],
+        [
+          "J",
+          66.33,
+          65.69
+        ],
+        [
+          "T",
+          56.48,
+          3.89,
+          "?"
+        ],
+        [
+          "K",
+          59.14,
+          37.78,
+          "?"
+        ],
+        [
+          "V",
+          37.66,
+          7.36
+        ],
+        [
+          "W",
+          75.7,
+          49.03
+        ],
+        [
+          "Y",
+          63.12,
+          81.39,
+          "?"
+        ],
+        [
+          "3",
+          53.98,
+          43.47,
+          "?"
+        ],
+        [
+          "4",
+          76.95,
+          2.5,
+          "?"
+        ]
+      ],
+      "arrows": [
+        [
+          30.16,
+          4.17,
+          35.86,
+          1.67,
+          "d"
+        ],
+        [
+          20.16,
+          62.08,
+          23.52,
+          51.39,
+          "d"
+        ]
+      ],
+      "caption": "Nurglings commit to the bikes while the Changeling handles the scoring job."
+    },
+    {
+      "time": 6950,
+      "phase": "Round 2 · Daemons move",
+      "title": "Even a twelve can end behind the wall",
+      "read": "Odom spends CP to restore Nurglings at 1:42:10. Sloppity’s squad rolls a 12″ advance at 1:47:50. He considers taking the bike, checks the Hekaton’s angle and stays behind the upper ruin. From 1:48:40 he describes blocking the Hearthguard landing. At 1:49:00 the extra AP GUO advances 9″. Three Drones now fill the lane on the left.",
+      "plan": "Try the same check with the Caladius. Look back from the tank before moving the last Plaguebearer. Measure Allarus landing space behind the Great Unclean One, then decide whether the Screamers can leave. Odom’s recovery play also depends on his detachment.",
+      "status": "The upper bike and Nurglings are mostly cropped out. Odom declares a double charge along that edge at 2:02:50 and attacks the Carrier at 2:07:20. The red line in the middle could be the second Yaegir team. The Hearthguard have yet to appear here. Buri may have re-embarked. The occupants of the two Hekatons cannot be seen individually.",
+      "labels": [
+        [
+          "P",
+          9.53,
+          73.06
+        ],
+        [
+          "Q",
+          40.62,
+          88.19
+        ],
+        [
+          "S",
+          17.5,
+          17.08
+        ],
+        [
+          "E",
+          40.39,
+          30.69
+        ],
+        [
+          "H",
+          28.83,
+          55.42
+        ],
+        [
+          "G",
+          23.52,
+          46.67,
+          "?"
+        ],
+        [
+          "U",
+          10.23,
+          19.58,
+          "?"
+        ],
+        [
+          "R",
+          20.94,
+          78.06,
+          "?"
+        ],
+        [
+          "B",
+          9.45,
+          9.58
+        ],
+        [
+          "F",
+          35.08,
+          84.44
+        ],
+        [
+          "C",
+          35.78,
+          50.28
+        ],
+        [
+          "D",
+          8.28,
+          42.92
+        ],
+        [
+          "A",
+          52.5,
+          29.72
+        ],
+        [
+          "J",
+          57.89,
+          60.0
+        ],
+        [
+          "T",
+          42.11,
+          6.11,
+          "?"
+        ],
+        [
+          "K",
+          53.67,
+          44.17,
+          "?"
+        ],
+        [
+          "V",
+          54.22,
+          1.53,
+          "?"
+        ],
+        [
+          "W",
+          75.08,
+          68.75
+        ],
+        [
+          "Z",
+          42.97,
+          44.72,
+          "?"
+        ],
+        [
+          "Y",
+          61.72,
+          82.64,
+          "?"
+        ],
+        [
+          "4",
+          76.95,
+          2.5,
+          "?"
+        ],
+        [
+          "5",
+          45.08,
+          81.25,
+          "?"
+        ]
+      ],
+      "arrows": [
+        [
+          5.55,
+          39.17,
+          10.39,
+          20.42,
+          "d"
+        ],
+        [
+          23.52,
+          52.22,
+          40.16,
+          29.58,
+          "d"
+        ],
+        [
+          17.34,
+          20.42,
+          17.97,
+          9.72,
+          "d"
+        ]
+      ],
+      "caption": "Odom restores Nurglings and stages Sloppity’s squad after a long advance."
+    },
+    {
+      "time": 8500,
+      "phase": "Round 3 · Votann shooting",
+      "title": "The Hearthguard land on Swann’s side",
+      "read": "At 2:04:00 Swann confirms the Hearthguard are within 6″ of the centre. That limits Centre Ground. Odom still scores full Outflank and holds three at 2:08:20, reaching 39. Swann starts shooting at 2:18:40 and confirms the death of Epidemius at 2:28:40.",
+      "plan": "Leave a second unit within reach of the objective behind your first line. Forcing Allarus to land farther away helps, but they can still take the middle next turn. Check what can countercharge before sending Sloppity forward.",
+      "status": "The red and white cluster below the right central ruin is the Hearthguard block. Nearby solo bases could include Yaegirs. The Pioneers target the lower Plaguebearers at 2:24:00. The upper bikes and Nurglings disappear past the frame edge. The Thunderkyn are still out of sight. The two small vehicles may be reversed.",
+      "labels": [
+        [
+          "P",
+          9.38,
+          73.89
+        ],
+        [
+          "Q",
+          40.39,
+          88.89
+        ],
+        [
+          "S",
+          17.89,
+          16.67
+        ],
+        [
+          "H",
+          28.91,
+          55.97
+        ],
+        [
+          "G",
+          23.36,
+          46.81,
+          "?"
+        ],
+        [
+          "U",
+          10.16,
+          19.72,
+          "?"
+        ],
+        [
+          "R",
+          20.94,
+          78.33,
+          "?"
+        ],
+        [
+          "B",
+          9.3,
+          9.86
+        ],
+        [
+          "F",
+          35.08,
+          84.86
+        ],
+        [
+          "C",
+          35.7,
+          50.56
+        ],
+        [
+          "D",
+          8.28,
+          43.06
+        ],
+        [
+          "L",
+          44.45,
+          53.33
+        ],
+        [
+          "Z",
+          51.41,
+          49.44,
+          "?"
+        ],
+        [
+          "A",
+          52.03,
+          30.42
+        ],
+        [
+          "J",
+          49.61,
+          67.36
+        ],
+        [
+          "T",
+          37.66,
+          5.69,
+          "?"
+        ],
+        [
+          "K",
+          40.16,
+          28.89,
+          "?"
+        ],
+        [
+          "W",
+          65.39,
+          91.67
+        ],
+        [
+          "Y",
+          67.66,
+          76.67,
+          "?"
+        ],
+        [
+          "3",
+          48.36,
+          73.89,
+          "?"
+        ],
+        [
+          "4",
+          77.19,
+          25.42,
+          "?"
+        ],
+        [
+          "5",
+          45.08,
+          81.25,
+          "?"
+        ],
+        [
+          "7",
+          66.02,
+          36.94,
+          "?"
+        ]
+      ],
+      "arrows": [
+        [
+          44.53,
+          52.92,
+          31.56,
+          55.83,
+          "e"
+        ],
+        [
+          57.97,
+          59.58,
+          49.53,
+          67.5,
+          "e"
+        ]
+      ],
+      "caption": "Hearthguard near the middle restrict Centre Ground and leave little room for the Drones."
+    },
+    {
+      "time": 10091,
+      "phase": "Round 3 · Daemons fight",
+      "title": "The Drones roll enough but cannot fit",
+      "read": "Swann takes Assassination for Epidemius at 2:34:30. Sloppity’s unit advances 9″ at 2:37:30. Odom adds a Hekaton to the charge at 2:46:20, then rolls a nine for Rotigus. At 2:47:30 the Drones roll eight. They cannot find space and stay back. The small central vehicle dies at 2:48:30. Rotigus uses strike and removes three Hearthguard at 2:49:20.",
+      "plan": "Dry-fit the Bloodcrushers and Skarbrand before moving either. Check each base can finish legally, especially behind the first monster. At 2:50:20 the players also check sticky control. Your Plaguebearers must actually be in range of a controlled marker at the end of your Command phase.",
+      "status": "Arrows show the successful charges. The five surviving models at the top appear to be Sloppity’s group. Berehk appears to finish the last lower Plaguebearer at 2:32:50. The red bases cropped at the top are probably conversion Thunderkyn. Remaining Votann characters and Yaegirs are difficult to distinguish.",
+      "labels": [
+        [
+          "P",
+          9.3,
+          73.75
+        ],
+        [
+          "S",
+          43.12,
+          24.58,
+          "?"
+        ],
+        [
+          "H",
+          28.2,
+          42.08
+        ],
+        [
+          "G",
+          33.67,
+          28.89,
+          "?"
+        ],
+        [
+          "U",
+          17.5,
+          32.22,
+          "?"
+        ],
+        [
+          "R",
+          26.09,
+          53.47
+        ],
+        [
+          "B",
+          9.22,
+          9.44
+        ],
+        [
+          "F",
+          37.58,
+          69.72
+        ],
+        [
+          "C",
+          36.88,
+          42.36
+        ],
+        [
+          "D",
+          19.3,
+          45.14
+        ],
+        [
+          "L",
+          33.2,
+          55.56
+        ],
+        [
+          "1",
+          55.0,
+          2.36,
+          "?"
+        ],
+        [
+          "A",
+          52.03,
+          30.42
+        ],
+        [
+          "J",
+          49.61,
+          67.36
+        ],
+        [
+          "T",
+          37.66,
+          5.69,
+          "?"
+        ],
+        [
+          "K",
+          40.16,
+          28.89,
+          "?"
+        ],
+        [
+          "W",
+          65.39,
+          91.67
+        ],
+        [
+          "Y",
+          67.66,
+          76.67,
+          "?"
+        ],
+        [
+          "3",
+          48.36,
+          73.89,
+          "?"
+        ],
+        [
+          "4",
+          77.19,
+          25.42,
+          "?"
+        ],
+        [
+          "5",
+          38.05,
+          87.36,
+          "?"
+        ],
+        [
+          "7",
+          66.02,
+          36.94,
+          "?"
+        ]
+      ],
+      "arrows": [
+        [
+          19.3,
+          59.86,
+          26.09,
+          53.33,
+          "d"
+        ],
+        [
+          27.97,
+          30.0,
+          33.59,
+          28.89,
+          "d"
+        ],
+        [
+          32.89,
+          16.39,
+          43.36,
+          23.89,
+          "d"
+        ]
+      ],
+      "caption": "Epidemius is gone and Sloppity’s unit advances another nine inches."
+    },
+    {
+      "time": 12000,
+      "phase": "Round 5 · Votann shooting",
+      "title": "The bikes return behind the line",
+      "read": "At 3:09:00 Odom spends CP for extra movement and advances the home Plaguebearers 13″. He immediately asks whether the bikes can return. At 3:16:00 Swann puts the Pioneers along the bottom edge and confirms the objective is screened. At 3:21:50 two railgun hits kill two Drones. The last falls by 3:22:40.",
+      "plan": "Keep enough Hounds in the backfield to close a useful Allarus landing. Check the shooting angle from the closest legal landing point too. In the final turn, compare the score from guarding home with the score from pushing into the opposing expansion.",
+      "status": "The upper red units look like the two Thunderkyn squads. Buri, Ûthar and the Evaluator are tentative, based on the moves at 2:55:50–2:56:20. At 3:27:20 Odom swaps Bring It Down for Assassination and gets the kill. The overlay stops at 84–86 while Burden of Trust is pending. The players confirm 84–91 at 3:28:20–30.",
+      "labels": [
+        [
+          "P",
+          18.2,
+          70.97
+        ],
+        [
+          "U",
+          27.34,
+          29.86,
+          "?"
+        ],
+        [
+          "R",
+          27.73,
+          53.06
+        ],
+        [
+          "D",
+          28.05,
+          38.61
+        ],
+        [
+          "B",
+          9.3,
+          9.17
+        ],
+        [
+          "A",
+          53.52,
+          34.58
+        ],
+        [
+          "J",
+          56.02,
+          59.72
+        ],
+        [
+          "T",
+          43.12,
+          5.14,
+          "?"
+        ],
+        [
+          "W",
+          34.06,
+          95.14
+        ],
+        [
+          "Y",
+          68.12,
+          77.5,
+          "?"
+        ],
+        [
+          "6",
+          57.42,
+          73.89,
+          "?"
+        ],
+        [
+          "1",
+          53.36,
+          15.42,
+          "?"
+        ],
+        [
+          "2",
+          47.11,
+          35.42,
+          "?"
+        ],
+        [
+          "3",
+          36.56,
+          65.0,
+          "?"
+        ],
+        [
+          "4",
+          77.5,
+          12.08,
+          "?"
+        ],
+        [
+          "5",
+          28.52,
+          77.22,
+          "?"
+        ],
+        [
+          "7",
+          65.86,
+          31.94,
+          "?"
+        ]
+      ],
+      "arrows": [
+        [
+          9.3,
+          73.75,
+          18.52,
+          70.69,
+          "d"
+        ],
+        [
+          34.06,
+          94.58,
+          20.7,
+          74.44,
+          "e"
+        ]
+      ],
+      "caption": "Home Plaguebearers surge forward while the Pioneers threaten a late redeploy."
+    }
+  ],
+  "outcome": "Loss"
+}
