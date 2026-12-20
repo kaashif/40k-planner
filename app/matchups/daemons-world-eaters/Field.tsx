@@ -58,8 +58,9 @@ export default function Field() {
         <b>OPPONENT　 1,995 · Purge the Foe</b>
       </div>
       <div className="weTools weStudy">
-          <a href={study + "incursion.html#belakor"}>Be’lakor · back edge to centre ↗</a>
-          <a href={study + "incursion.html#skarbrand"}>Skarbrand · Advance and charge map ↗</a>
+        <a href={study + "sawyer.html"}>Skarbrand vs Blood Angels · six maps and VOD screenshots ↗</a>
+        <a href={study + "incursion.html#belakor"}>Be’lakor · back edge to centre ↗</a>
+        <a href={study + "incursion.html#skarbrand"}>Skarbrand · Advance and charge map ↗</a>
         <a href={study + "incursion.html#combat"}>Three monsters · staging and combat combos ↗</a>
         <a href={study + "incursion.html#landings"}>Great Unclean One · drops and countercharges ↗</a>
         <a href={study + "incursion.html#charge"}>Home charges · 50% and 80% lines ↗</a>
