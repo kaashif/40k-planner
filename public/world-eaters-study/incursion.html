@@ -8,24 +8,45 @@
 <style>#belakor{scroll-margin-top:1rem}#belakor summary{cursor:pointer;color:#6ce1c7;font-weight:650}#belakor details{padding:12px 0;border-bottom:1px solid #355065}</style>
 <h2>Be’lakor · back edge to near centre</h2>
 <p><b>18½″ from your left, 2.1″ up from your long edge.</b> Measure to the centre of the 100 mm base. Use this start when reaching the middle matters. The earlier staging map below keeps him farther left.</p>
-<p><a href="belakor-centre.pdf" target="_blank">Print all three maps</a> · <a href="#combat">Combat combinations</a></p>
+<p><a href="#bel-route">Jump to the countercharge</a> · <a href="#combat">Combat combinations</a></p>
 <a href="belakor-1.png" target="_blank"><img src="belakor-1.png" alt="Be’lakor at the back edge with Nurglings screening the forward routes"></a>
 <p>Place Nurglings first if legal, 15½″, 18½″ and 21½″ from the left and all 24¼″ up. Check more than 21″ from each Goremonger, 22″ from Eightbound after Scouts, 26″ from Angron and 28″ from the Rhino. More than 29″ clears even its longest direct charge. Check the exposed left flank separately.</p>
 <details><summary>Why this start?</summary>
 <p>His forward corner is 28.21″ from Be’lakor’s base. From a Rhino there the Berzerkers need a 6″ Advance and 11+ on the dice with +1 to charge. With one charge reroll that is 2.7% for that attack. This assumes an open path, no Advance reroll and no additional movement through other fights. The modelled Goremonger margin is under a third of an inch. Measure his closest base.</p></details>
-<h3>When he takes the near centre</h3>
+<h3 id="bel-route">When he takes the near centre</h3>
+<p><b>Hold if you go first.</b> If he goes first and commits to the near centre, check the landing and his next charge before sending Be’lakor. A cheap screen alone is rarely worth exposing your Warlord.</p>
+<fieldset style="border:1px solid #547084;border-radius:10px;padding:16px;margin:18px 0"><legend>Choose your route</legend>
+<label style="display:block;padding:6px 0"><input id="belReroll" type="checkbox" checked> Reroll an Advance of 1 or 2 for 1 CP</label>
+<label style="display:block;padding:6px 0"><input id="belFlight" type="checkbox"> The 100 mm base cannot pass on foot. Fly the charge too.</label>
+<p id="belOdds" aria-live="polite" style="color:#6ce1c7;font-weight:700;margin:12px 0 0"></p><small>Chance before rolling against the pictured Eightbound, holding on a final Advance of 1 or 2. Reserve 1 CP for Warp Surge. No charge reroll.</small>
+</fieldset>
+<script>
+(()=>{
+ const flight=document.getElementById("belFlight"), reroll=document.getElementById("belReroll");
+ function calculate(){
+  let success=0,total=0;
+  for(let a=1;a<=6;a++) for(let b=1;b<=6;b++) for(let i=1;i<=6;i++) for(let j=1;j<=6;j++){
+   const advance=reroll.checked&&a<3?b:a;
+   total++;
+   if(advance>=3&&i+j>=(advance===3?4:3)+(flight.checked?2:0)) success++;
+  }
+  document.getElementById("belOdds").textContent=(100*success/total).toFixed(1)+"% chance to complete the charge · "+(reroll.checked?"up to 2 CP":"1 CP");
+ }
+ flight.addEventListener("change",calculate);reroll.addEventListener("change",calculate);calculate();
+})();
+</script>
 <p>Check the 100 mm gap on the table and who could countercharge. Declare Take to the Skies before rolling your Advance. These routes assume the Eightbound stay in the positions shown. Goremongers could react and change the gap.</p>
 <details open><summary>Advance 4+ · charge on 3+</summary>
-<p>Fly 13.78″ to 26¼″ across and 13½″ up. Spend 1 CP on Warp Surge. The charge is 3+ on foot (91.7%) or 5+ if flying the charge (72.2%).</p>
+<p>Fly 13.78″ to 26¼″ across and 13½″ up. Spend 1 CP on Warp Surge. The charge is 3+ on foot (97.2%) or 5+ if flying the charge (83.3%).</p>
 <a href="belakor-2.png" target="_blank"><img src="belakor-2.png" alt="Be’lakor flies across the wall and charges on foot onto the near centre"></a></details>
 <details><summary>Advance 3 · charge on 4+</summary>
-<p>Fly 12.95″ to 25″ across and 13.3″ up. Spend 1 CP on Warp Surge. The illustrated route needs 4+ on foot (83.3%) or 6+ in flight (58.3%).</p>
+<p>Fly 12.95″ to 25″ across and 13.3″ up. Spend 1 CP on Warp Surge. The illustrated route needs 4+ on foot (91.7%) or 6+ in flight (72.2%).</p>
 <a href="belakor-3.png" target="_blank"><img loading="lazy" src="belakor-3.png" alt="Shorter Advance and long flying charge options"></a></details>
 <details><summary>Advance 1–2 · reroll or hold</summary>
 <p>Reroll the Advance if the fight matters and you have 2 CP. Otherwise stay back. The gold route needs a 9+ flying charge (27.8%) and leaves Be’lakor exposed on a miss.</p>
 <a href="belakor-3.png" target="_blank"><img loading="lazy" src="belakor-3.png" alt="Gold route showing the long charge"></a></details>
 <details><summary>If the centre is empty</summary><p>A 6 on the Advance lets you fly about 15.65″ to 29″ across and 13.7″ up, touching the near centre. Do this only if you can survive his reply. You cannot charge an empty objective.</p></details>
-<p>Using the ground route and holding on Advance rolls of 1–2, you have a 59.7% chance before rolling, or 79.6% if you reroll that low Advance and keep 1 CP for Warp Surge. You cannot also Command Re-roll the charge on Be’lakor after using Warp Surge in that phase.</p>
+<p>Using the ground route and holding on Advance rolls of 1–2, you have a 63.9% chance before rolling, or 85.2% if you reroll that low Advance and keep 1 CP for Warp Surge. You cannot also Command Re-roll the charge on Be’lakor after using Warp Surge in that phase. Aim to finish 28.9″ from the left and 13.7″ up. Check the 100 mm base at the narrowest point before rolling.</p>
 <p><a href="https://wahapedia.ru/wh40k11ed/factions/chaos-daemons/Be-lakor">Be’lakor</a> · <a href="https://wahapedia.ru/wh40k11ed/factions/chaos-daemons/">Warp Surge</a> · <a href="https://wahapedia.ru/wh40k11ed/the-rules/core-rules/">Core rules</a> · <a href="https://wahapedia.ru/wh40k11ed/factions/world-eaters/">World Eaters</a></p>
 </section>
 <section id="combat"><h2>If he stages • deploy three monsters</h2>
