@@ -5,7 +5,7 @@ import Film from "./Film";
 import { Pressure, Envelope, tips } from "./Pressure";
 import Link from "next/link";
 import { useState } from "react";
-import { units, steps, at, closest } from "./board";
+import { units, steps, at, closest, openingNotes } from "./board";
 const unitName = (id:string) => units.find(u=>u.id===id)!.name;
 const path =
   (process.env.NEXT_PUBLIC_BASE_PATH ?? "") +
@@ -22,9 +22,9 @@ const objectives: [[number, number, string], ...[number, number, string][]] = [
   [33.2, 26.5, "C"],
 ];
 export default function Field() {
-  const [step, go] = useState(5),
+  const [step, go] = useState(6),
     [reach, change] = useState(29),
-    [id, pick] = useState("A"),
+    [id, pick] = useState("N"),
     [range, ring] = useState(0),
     [points, set] = useState<number[][]>([]),
     [ruler, measure] = useState(false),
@@ -58,9 +58,14 @@ export default function Field() {
         <b>OPPONENT　 1,995 · Purge the Foe</b>
       </div>
       <div className="weTools weStudy">
+        <a href={study + "incursion.html#opening"}><strong>Deployment and turn one · both turn orders ↗</strong></a>
         <a href={study + "sawyer.html"}>Skarbrand vs Blood Angels · six maps and VOD screenshots ↗</a>
         <a href={study + "incursion.html#belakor"}>Be’lakor · back edge to centre ↗</a>
         <a href={study + "incursion.html#skarbrand"}>Skarbrand · Advance and charge map ↗</a>
+      </div>
+      <details>
+        <summary style={{cursor:"pointer"}}>More matchup notes, older maps and film study</summary>
+        <div className="weTools weStudy">
         <a href={study + "incursion.html#combat"}>Three monsters · staging and combat combos ↗</a>
         <a href={study + "incursion.html#landings"}>Great Unclean One · drops and countercharges ↗</a>
         <a href={study + "incursion.html#charge"}>Home charges · 50% and 80% lines ↗</a>
@@ -77,8 +82,18 @@ export default function Field() {
         <a href={study + "#deployment"}>Deployment &amp; odds</a>
         <a href={study + "#index"}>45-game index</a>
         <a href={study + "Monster-Mash-Bloodthirster.pdf"}>Bloodthirster PDF ↓</a>
-      </div>
-      <nav>
+        </div>
+      </details>
+      <nav style={{gridTemplateColumns:"repeat(3,minmax(0,1fr))"}} aria-label="Opening plan">
+        {[6,7,8].map((i,j) => (
+          <button key={i} aria-pressed={step===i} onClick={()=>{go(i);select(steps[i].focus);}}>
+            <small>0{j+1}</small> {steps[i].title}
+          </button>
+        ))}
+      </nav>
+      <details open={step<6}>
+        <summary style={{cursor:"pointer", marginBottom:12}}>Other deployments and threat ranges</summary>
+        <nav>
         {[5, 4, 0, 1, 2, 3].map((i, j) => (
           <button
             key={steps[i].title}
@@ -91,7 +106,8 @@ export default function Field() {
             <small>0{j + 1}</small> {steps[i].title}
           </button>
         ))}
-      </nav>
+        </nav>
+      </details>
       <div className="weLayout">
         <section>
           <div className="weTools">
@@ -218,7 +234,7 @@ export default function Field() {
               )}
               {units.map((u) => {
                 const b = at(u, step),
-                  a = at(u, step === 3 ? 2 : step >= 4 ? step : 0);
+                  a = at(u, step === 7 ? 6 : step === 3 ? 2 : step >= 4 ? step : 0);
                 if (!b.length) return null;
                 const [x, y] = b[0],
                   us = !u.enemy,
@@ -373,6 +389,9 @@ export default function Field() {
                   ["T", "E2"],
                 ],
                 [], [["E2","N"],["E2","P"],["A","T"],["R","H"]],
+                [["E1","N"],["M","B"],["E2","P"],["B","T"]],
+                [["M","S"],["E2","P"],["M","B"],["B","G"]],
+                [["E2","P"],["D","G"],["F2","G"],["M","B"]],
               ][step].map(([a, b]) => (
                 <button key={a + b} onClick={() => select(a)}>
                   {unitName(a)} → {unitName(b)}　<strong>{closest(a, b, step).toFixed(2)}″</strong>
@@ -386,6 +405,9 @@ export default function Field() {
                     "Angron is barely outside 12″ of the Plaguebearers here. The Eightbound on the right need 11+ before modifiers. Remeasure on the table. Round gaps up to a whole inch for the roll before modifiers. Check the actual charge path through the ruins.",
                     "The Bloodthirster flies 9.31″ over the barrier. Recheck the roll and room for the oval at the far end. A straight gap alone cannot guarantee a legal charge.",
                     "", "Measure again after Scouts. If the Rhino shifts left, check its actual hull against your Flesh Hounds. Goremongers can start closer than any other threat.",
+                    "Measure base centres from the bottom left. Place the Nurglings first if legal. Check Goremongers on the left before placing the monsters. The displayed gap to the actual Rhino can exceed the worst case from his forward corner.",
+                    "The enemy markers here are before Scouts. Adjust for actual Scouts. Do not take the right objective if he can wipe the unit freely. Keep the Screamers back if the centre is contested or you need the screen.",
+                    "The Great Unclean One has returned by Deep Strike, not walked across the table. Check all enemy units, including Forgefiends. The gap is measured to the models, not the objective icon.",
                   ][step]
                 }
               </p>
@@ -400,7 +422,7 @@ export default function Field() {
             <h2>
               {active.name}
             </h2>
-            <p>{step >= 4 ? (tips[id] ?? active.note) : active.note}</p>
+            <p>{step === 8 && id === "N" ? "This example assumes the Nurglings were removed during his rush. Use your actual surviving bases." : step >= 6 ? (openingNotes[id] ?? active.note) : step >= 4 ? (tips[id] ?? active.note) : active.note}</p>
             {bases.length > 0 && (
               <>
                 <div className="weTools">
@@ -416,11 +438,10 @@ export default function Field() {
                   ))}
                 </div>
                 <details>
-                  <summary>Base centres · inches</summary>From the left and top
-                  edges, respectively.
+                  <summary>Base centres · inches</summary>From the left edge, then up from your bottom edge.
                   {bases.map(([x, y, w, h], i) => (
                     <div key={i}>
-                      {i + 1}.　{x.toFixed(2)}, {y.toFixed(2)}　·　{w} × {h} mm
+                      {i + 1}.　{x.toFixed(2)}, {(44-y).toFixed(2)}　·　{w} × {h} mm
                     </div>
                   ))}
                 </details>
@@ -441,7 +462,7 @@ export default function Field() {
                     >
 
                       {u.name}
-                      {!u.b.length ? " · Deep Strike" : ""}
+                      {!at(u,step).length ? (u.id === "N" ? " · removed" : " · Deep Strike") : ""}
                     </button>
                   ))}
               </div>

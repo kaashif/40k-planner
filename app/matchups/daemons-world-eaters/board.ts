@@ -245,6 +245,27 @@ export const steps = [
       B: [8.35, 41.7], G: [3.1, 41.25], T: [13.8, 41.9], S: [55.2,43.15],
     },
   },
+  {
+    title: "My deployment",
+    focus: "N",
+    headline: "Deny the middle, keep three monsters back",
+    body: "Deploy Nurglings first if legal. The gold bases show your starting positions. Skarbrand and the Skullmaster leading six Bloodcrushers start in Deep Strike. The blue formation is a forecast with Angron and the unled Exalted Eightbound in reserve. Ask which units he actually reserved.",
+    moves: {},
+  },
+  {
+    title: "I go first",
+    focus: "P",
+    headline: "Take only the objectives he leaves open",
+    body: "These are two optional scoring moves. Advance the Plaguebearers 7″ onto the back of your natural if they can hold it. If the centre is empty and losing your rear screen is acceptable, fly the Screamers onto the near edge for 3 VP. Keep the monsters back. Check the actual Scout moves first.",
+    moves: {},
+  },
+  {
+    title: "He goes first",
+    focus: "G",
+    headline: "When he fills both lanes, check his home",
+    body: "Example after his rush. The Nurglings have gone, the right Eightbound cover your natural, and Goremongers screen the Exalted Eightbound. If his home is empty, use The Realm of Chaos at the end of his turn to return the Great Unclean One there in your Movement phase. Skip the move if he can trap it. Keep Be’lakor and the Bloodthirster together.",
+    moves: {},
+  },
 ] as {
   title: string;
   focus: string;
@@ -252,7 +273,52 @@ export const steps = [
   body: string;
   moves: Record<string, number[]>;
 }[];
+// The opening views share one legal starting formation. Coordinates here run
+// down from the top edge. The player-facing measurements run up from the bottom.
+function openingBases(u: Unit, phase: number): Base[] {
+  const rush = phase === 8;
+  const first = phase === 7;
+  switch (u.id) {
+    case "K": case "J": case "A": case "X2": return [];
+    case "N": return rush ? [] : group(15.5, 19.75, 40, 3, 3, 3);
+    case "H": return Array.from({length:5}, (_,i) => base(5.75 + i*1.55, 37.7, 35.5, 60));
+    case "G": return rush ? [base(44, 3.25, 130)] : [base(13.65, 41.32, 130)];
+    case "T": return [base(8.55, 42, 120, 92)];
+    case "B": return [base(18.5, 41.9, 100)];
+    case "S": return first ? [base(29.5,28.9,32),base(31.5,31,32),base(33.5,33.25,32)] : group(31,40.65,32,3,3,3);
+    case "P": return [...group(48,first ? 33.75 : 40.75,32,5,5,1.5), ...group(47.25,first ? 35.35 : 42.35,32,6,6,1.5)];
+    case "E1": return rush ? group(18.5,19,40,3,3,1.75) : group(19.6,6.9,40,3,3,1.75);
+    case "E2": return rush ? group(47.75,28.75,40,3,3,1.75) : group(45,13,40,3,3,1.8);
+    case "X1": return rush
+      ? [base(27.65,17.5,50),base(25.8,17.4,40),base(26.25,19.2,40),base(27.95,19.5,40)]
+      : [base(31.25,12.8,50),...group(33.25,12.8,40,3,3,1.8)];
+    case "L1": return [rush ? base(14.4,14.6,50) : base(14.6,5.7,50)];
+    case "L2": return [rush ? base(56.65,22.4,50) : base(56.6,12.5,50)];
+    case "R": return [rush ? base(36,17.6,80,120) : base(32.5,4.1,80,120)];
+    case "F1": return [base(9,rush ? 5.7 : 3.4,120,92)];
+    case "F2": return [rush ? base(57.3,14.4,120,92) : base(55.6,3,120,92)];
+    case "M": return rush ? group(30.5,24.9,32,8,4,1.46) : u.b;
+    case "D": return rush ? [...group(46.75,16.23,28.5,9,5,1.37),base(52.23,17.6,40)] : u.b;
+    default: return u.b;
+  }
+}
+
+export const openingNotes: Record<string,string> = {
+  N: "Place the three bases 15½″, 18½″ and 21½″ across, 24¼″ up, if legal. They limit Scouts and Infiltrators. If he places Goremongers first, keep more than 8″ away and screen his shortest approach instead.",
+  H: "Keep home and protect the left approach. A charge into the dogs can give him a pile-in or consolidation towards your monsters. Check both ends of the line.",
+  G: "Start on the back line. If the Plaguebearers cannot hold your natural, test 53″ across and 8½″ up. If that drop is screened, check his vacated home. Use Nurgle’s Rot within 12″ at the end of your Movement phase.",
+  T: "Start with the long side parallel to your edge. Keep him back against a screen. Punish the first valuable unit that reaches your half if his Exalted Eightbound cannot reply for free.",
+  B: "Keep the 100 mm base at 18½″ across and 2.1″ up. Wreathed in Shadows can protect all three monsters from distant shooting. Move only for a valuable fight with a safe finish.",
+  S: "Screen the rear against Deep Strike. If you spend the unit for the centre, check the 8″ Goremonger reaction, enemy control and which landing space opens behind you.",
+  P: "Sloppity Bilepiper gives Move 6″ and an Advance reroll. A 7″ Advance move reaches your natural. Use Infected Outbreak at the end of your Command phase if you still control it.",
+  K: "Start in Deep Strike. From round two, use Rapid Ingress at the end of his Movement phase for a move next turn. If you arrive in your own turn, charge from the landing spot.",
+  J: "Reserve the Skullmaster with six Bloodcrushers. Test all seven bases before placing Skarbrand. Leave a separate lane for the Bloodthirster.",
+  A: "Shown in reserve as a possibility. If Angron starts on the board, check his direct reach and landing space before exposing anything.",
+  X2: "This example assumes the unled unit starts in Deep Strike. Keep a rear screen if he confirms it.",
+  D: "Expect the Jakhals to secure his home and move forward. Check every base and the Forgefiend before planning the Great Unclean One drop.",
+};
 export function at(u: Unit, i: number): Base[] {
+  if (i >= 6) return openingBases(u, i);
   if (i === 4 || i === 5) {
     if (u.id === "N") return group(46, 25, 40, 3, 3, 3.4);
     if (u.id === "P") return group(46, 41.8, 32, 11, 6, 1.38);
