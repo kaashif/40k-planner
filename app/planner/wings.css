@@ -57,3 +57,27 @@
   .planner-shell .roster-reserve input{width:19px;height:19px}
   .planner-shell .deploy-buttons button{min-height:34px}
 }
+
+.planner-shell .rotation-arrows{display:inline-flex;align-items:stretch;gap:0;flex:none;border:1px solid #536478;border-radius:4px;background:#111922;overflow:hidden}
+.planner-shell .rotation-arrows button{display:inline-grid;place-items:center;min-height:27px;min-width:31px;padding:3px 6px;border:0;border-radius:0;color:#d7eaff;background:#233344}
+.planner-shell .rotation-arrows button:disabled{opacity:.42}
+.planner-shell .rotation-arrows button:enabled:hover{background:#365571;color:white}
+.planner-shell .rotation-arrows :focus-visible{outline:2px solid #ffcc70;outline-offset:-2px}
+.planner-shell .rotation-arrows svg{pointer-events:none}
+@media(max-width:740px),(pointer:coarse){
+ .planner-shell .rotation-arrows button{min-width:38px;min-height:36px}
+}
+
+.planner-shell .rotation-arrows select{background:#121c27;border:0;border-left:1px solid #536478;border-right:1px solid #536478;color:#ffde8e;cursor:pointer;font-size:12px;width:53px;padding:2px 3px;text-align:center}
+.planner-shell .base-marker .facing-tick{position:absolute;inset:0;pointer-events:none}
+.planner-shell .base-marker .facing-tick::after{content:'';position:absolute;left:50%;top:0;transform:translate(-50%,-40%);width:clamp(5px,40%,10px);aspect-ratio:1;background:#ffe084;clip-path:polygon(50% 0,100% 100%,50% 78%,0 100%);pointer-events:none}
+.wing-controls .kit-actions{display:flex;flex-wrap:wrap;gap:4px;width:100%}
+.planner-shell .wing-controls .kit-actions button{font-size:10px;padding:4px;min-height:26px;flex:auto}
+.planner-shell .wing-controls .kit-actions button[aria-pressed=true]{color:#ffe7a9;border-color:#ffc569;background:#51401f}
+.wing-controls .edge-warning{color:#ffcca2}
+
+.planner-shell .screen-key{display:flex;align-items:center;gap:8px;font-size:11px;padding:5px;background:#0d141e}
+.screen-key .blue,.screen-key .red{white-space:nowrap;padding:3px 6px;font-weight:bold}
+.screen-key .blue{background:#1b5376}.screen-key .red{background:#8c2635}
+.screen-key strong{display:flex;align-items:center;gap:5px;color:#ffe799}
+.screen-key strong::before{content:'';display:inline-block;width:21px;border-top:4px solid #ffda54;border-radius:4px}

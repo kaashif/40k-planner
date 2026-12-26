@@ -11,6 +11,9 @@ import necrons from '../../armies/necrons-2000.json';
 import thousandSons from '../../armies/thousand-sons-2000.json';
 import { rosterUnitId, setArmyReserve, type Army } from './army-utils';
 import deploymentPlans from '../../public/reference/11th-edition/plans/index.json';
+import {refitWings,updateWingEstimate} from './wing-defaults';
+import DeepStrikeOverlay from './DeepStrikeOverlay';
+import RotationArrows from './RotationArrows';
 import TerrainVisibility, { WingControls, WingOutlines } from './TerrainVisibility';
 import MapAuditOverlay from './MapAuditOverlay';
 import InfiltrateOverlay from './InfiltrateOverlay';
@@ -26,7 +29,7 @@ import ThreatPercentile from './ThreatPercentile';
 import MeasuredArrow from './MeasuredArrow';
 import {defaultThreat,type ThreatSettings} from './threat-utils';
 import {validatePlan,correctThousandSonsRoster,type PlanFile} from './plan-files';
-import { coherencyIssues, coherencyMeasurements, constrainMove, MM_PER_INCH, moveSelectedUnitsToDeepStrike, placeUnitLabels, TABLE_HEIGHT, TABLE_WIDTH, type PlannerMarker } from './planner-utils';
+import { projectedSize, rotateSelection, coherencyIssues, coherencyMeasurements, constrainMove, MM_PER_INCH, moveSelectedUnitsToDeepStrike, placeUnitLabels, TABLE_HEIGHT, TABLE_WIDTH, type PlannerMarker } from './planner-utils';
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 const referenceRoot = `${basePath}/reference/11th-edition`;
@@ -134,7 +137,7 @@ export default function DeploymentPlanner() {
     x: number;
     y: number;
     grab: {x:number;y:number};
-    markers: Array<{ id: number; x: number; y: number; widthMm: number; heightMm: number; moveInches?: number }>;
+    markers: PlannerMarker[];
   } | null>(null);
   const measureDrag = useRef(false);
   const [pivotEnabled,setPivotEnabled]=useState(false);
@@ -147,6 +150,7 @@ export default function DeploymentPlanner() {
   const boxDrag = useRef<null | { start: { x: number; y: number }; additive: boolean }>(null);
   const lastRestoredBackup=useRef('');
   const legendRef=useRef<HTMLOutputElement>(null);
+  const [rotationStep,setRotationStep]=useState(15);
   const [showLabels,setShowLabels]=useState(true);
   const [opponentId,setOpponentId]=useState('joe');
   const [showEnemy,setShowEnemy] = useState(false);
@@ -254,7 +258,8 @@ export default function DeploymentPlanner() {
           const scale=(m:PlannerMarker)=>({...m,x:m.x*TABLE_WIDTH,y:m.y*TABLE_HEIGHT});
           validatePlan({...candidate,schemaVersion:1,layoutId:layout.id,name:candidate.planName??'',
             markers:candidate.markers.map(scale),deepStrikeMarkers:candidate.deepStrikeMarkers?.map(scale)});
-          data=candidate;
+          const upgrade=(m:PlannerMarker)=>updateWingEstimate(m,layout.id);
+          data=armyId==='daemons'?{...candidate,markers:candidate.markers.map(upgrade),deepStrikeMarkers:candidate.deepStrikeMarkers?.map(upgrade)}:candidate;
           restoredBackup = isBackup;
           break;
         } catch {
@@ -357,8 +362,9 @@ export default function DeploymentPlanner() {
     let dx = destination.x - origin.x;
     let dy = destination.y - origin.y;
     for (const member of origin.markers) {
-      const radiusX = member.widthMm / MM_PER_INCH / TABLE_WIDTH / 2;
-      const radiusY = member.heightMm / MM_PER_INCH / TABLE_HEIGHT / 2;
+      const size=projectedSize(member);
+      const radiusX = size.widthMm / MM_PER_INCH / TABLE_WIDTH / 2;
+      const radiusY = size.heightMm / MM_PER_INCH / TABLE_HEIGHT / 2;
       dx = clamp(dx, radiusX - member.x, 1 - radiusX - member.x);
       dy = clamp(dy, radiusY - member.y, 1 - radiusY - member.y);
     }
@@ -518,7 +524,7 @@ export default function DeploymentPlanner() {
     const staged = deployment(armyData,layout.id,turnOne);
     const place = (m:PlannerMarker) => {
       const previous=[...markers,...deepStrikeMarkers].find(old=>old.rosterUnitId===m.rosterUnitId);
-      return {...m,id:nextId.current++,wings:previous?.wings??m.wings};
+      return {...m,id:nextId.current++,wings:refitWings(m,previous)};
     };
     setMarkers([...markers.filter(m=>!rosterUnitId(m,armyData)),...staged.markers.map(place)]);
     setDeepStrikeMarkers([...deepStrikeMarkers.filter(m=>!rosterUnitId(m,armyData)),...staged.deepStrikeMarkers.map(place)]);
@@ -552,17 +558,14 @@ export default function DeploymentPlanner() {
     }catch(error){setImportError(error instanceof Error?error.message:'Could not stage opponent.');}
   }
 
-  function rotateSelected() {
-    const selectedSet = new Set(selectedIds);
-    if (!selected || selectedIds.length === 0) return;
-    setMarkers((current) => current.map((marker) => selectedSet.has(marker.id) && (marker.wings || marker.widthMm !== marker.heightMm) ? {
-      ...marker,
-      x: clamp(marker.x,marker.heightMm/50.8/44,1-marker.heightMm/50.8/44),
-      y: clamp(marker.y,marker.widthMm/50.8/60,1-marker.widthMm/50.8/60),
-      widthMm: marker.heightMm,
-      heightMm: marker.widthMm,
-      wings: marker.wings && {...marker.wings,angle:(marker.wings.angle+270)%360-180},
-    } : marker));
+  function rotateSelected(degrees:number) {
+    const next=rotateSelection(markers,selectedIdSet,degrees);
+    if(!next){
+      setImportError('This selection is too wide for that rotation. Try a smaller step or fewer models.');
+      return;
+    }
+    setImportError('');
+    setMarkers(next);
   }
 
   const loadPlan = useCallback((data: PlannerImport & Partial<PlanFile>) => {
@@ -681,7 +684,11 @@ export default function DeploymentPlanner() {
               {selectedIds.length > 1 ? `${selectedIds.length} selected` : selected ? selected.label : 'No selection'}
             </span>
             <button disabled={selectedIds.length<2||new Set(markers.filter(m=>selectedIdSet.has(m.id)).map(m=>m.side)).size!==1} onClick={()=>{const group=markers.filter(m=>selectedIdSet.has(m.id));const tags=[...new Set(group.flatMap(m=>m.ruleTags??[]))];const scout=Math.min(...group.map(m=>m.scoutInches??0));setMarkers(ms=>ms.map(m=>selectedIdSet.has(m.id)?{...m,unitId:`group-${selectedIds[0]}`,ruleTags:tags,scoutInches:scout}:m));}} title="Select all models in the bodyguard and leader first. Groups share coherency and reserve selection.">Group selected</button>
-            <button disabled={!markers.some((marker) => selectedIdSet.has(marker.id) && (marker.wings || marker.widthMm !== marker.heightMm))} onClick={rotateSelected} title="Rotate selected ovals and wing outlines 90°">Rotate</button>
+            <RotationArrows target="selection" disabled={!selected} step={rotationStep} onRotate={rotateSelected}>
+              <select aria-label="Rotation step" title="Degrees per click" value={rotationStep} onChange={event=>setRotationStep(Number(event.target.value))}>
+                {[1,5,15,30,45,90].map(step=><option key={step} value={step}>{step}°</option>)}
+              </select>
+            </RotationArrows>
             <button className="danger-button" disabled={selectedIds.length === 0} onClick={removeSelected} title="Remove selected models">Remove</button>
             <button className="deep-strike-toggle" disabled={selectedIds.length === 0} onClick={markSelectedDeepStrike} title="Move every model in the selected unit or units into deep strike">Deep strike</button>
             <button disabled={markers.length === 0} onClick={() => { setMarkers([]); setSelectedIds([]); setSightLines([]); setPlanName(''); setPlanIntent(''); }} title="Remove models on the board and keep your reserves">Clear board</button>
@@ -724,6 +731,12 @@ export default function DeploymentPlanner() {
 
         <div className="planner-main-row">
           <aside className="army-sidebar">
+            {screenEnabled && suggestionVisible && <div className="screen-key">
+              <span className={screenSide}>{screenSide==='blue'?'Blue':'Red'} · {screenRange}″</span>
+              {markers.some(m=>m.side===screenSide&&selectedIdSet.has(m.id))
+                ? <strong>Selected unit coverage</strong>
+                : <span>Select a {screenSide} model to outline its unit</span>}
+            </div>}
             {selected && visibilityEnabled && suggestionVisible && <output className="wing-legend" aria-live="polite" ref={legendRef}/>}
             {selected?.wings&&<WingControls marker={selected} onChange={wings=>setMarkers(ms=>ms.map(m=>m.id===selected.id?{...m,wings}:m))}/>}
             {threatEnabled&&selected&&<ThreatPercentile value={threatSettings} onChange={setThreatSettings} ruleTags={selected.ruleTags}/>}
@@ -775,10 +788,11 @@ export default function DeploymentPlanner() {
                 <ellipse
                   cx={selected.x * TABLE_WIDTH}
                   cy={selected.y * TABLE_HEIGHT}
+                  transform={`rotate(${selected.angle??0} ${selected.x*TABLE_WIDTH} ${selected.y*TABLE_HEIGHT})`}
                   rx={selected.moveInches + selected.widthMm / MM_PER_INCH / 2}
                   ry={selected.moveInches + selected.heightMm / MM_PER_INCH / 2}
                 />
-                <text x={selected.x * TABLE_WIDTH} y={selected.y * TABLE_HEIGHT - selected.moveInches - selected.heightMm / MM_PER_INCH / 2 - .5}>
+                <text x={selected.x * TABLE_WIDTH} y={selected.y * TABLE_HEIGHT - selected.moveInches - projectedSize(selected).heightMm / MM_PER_INCH / 2 - .5}>
                   M {selected.moveInches}″
                 </text>
               </svg>
@@ -795,26 +809,8 @@ export default function DeploymentPlanner() {
                 ))}
               </svg>
             )}
-            {suggestionVisible && screenEnabled && (
-              <svg className={`deep-strike-overlay ${screenSide}`} viewBox={`0 0 ${TABLE_WIDTH} ${TABLE_HEIGHT}`} aria-hidden="true">
-                <defs>
-                  <mask id="deep-strike-screen-mask" maskUnits="userSpaceOnUse" x="0" y="0" width={TABLE_WIDTH} height={TABLE_HEIGHT}>
-                    <rect width={TABLE_WIDTH} height={TABLE_HEIGHT} fill="black" />
-                    {markers.filter((marker) => marker.side === screenSide).map((marker) => (
-                      <ellipse
-                        key={marker.id}
-                        cx={marker.x * TABLE_WIDTH}
-                        cy={marker.y * TABLE_HEIGHT}
-                        rx={screenRange + marker.widthMm / MM_PER_INCH / 2}
-                        ry={screenRange + marker.heightMm / MM_PER_INCH / 2}
-                        fill="white"
-                      />
-                    ))}
-                  </mask>
-                </defs>
-                <rect width={TABLE_WIDTH} height={TABLE_HEIGHT} mask="url(#deep-strike-screen-mask)" />
-              </svg>
-            )}
+            {suggestionVisible && screenEnabled &&
+              <DeepStrikeOverlay markers={markers} side={screenSide} range={screenRange} selectedIds={selectedIdSet}/>}
             {suggestionVisible && <WingOutlines markers={markers}/>}
             {selected && visibilityEnabled && suggestionVisible &&
               <TerrainVisibility note={legendRef} maskUrl={maskUrl} selected={selected} markers={markers}/>}
@@ -860,6 +856,7 @@ export default function DeploymentPlanner() {
                 key={marker.id}
                 className={`base-marker ${marker.side}${selectedIdSet.has(marker.id) ? ' selected' : ''}${markerCoherencyIssues.has(marker.id) ? ' incoherent' : ''}`}
                 style={{
+                  transform: `translate(-50%, -50%) rotate(${marker.angle??0}deg)`,
                   borderRadius: marker.shape==='hull'?'3px':undefined,
                   left: `${marker.x * 100}%`,
                   top: `${marker.y * 100}%`,
@@ -893,7 +890,7 @@ export default function DeploymentPlanner() {
                     grab: pointFromEvent(event),
                     x: marker.x,
                     y: marker.y,
-                    markers: group.map(({ id, x, y, widthMm, heightMm, moveInches }) => ({ id, x, y, widthMm, heightMm, moveInches })),
+                    markers: group,
                   };
                   setLiveMove(null);
                 }}
@@ -902,7 +899,10 @@ export default function DeploymentPlanner() {
                   if (dragId.current === marker.id) moveMarker(marker.id, pointFromEvent(event));
                 }}
                 onPointerUp={() => { dragId.current = null; dragOrigin.current = null; setLiveMove(null); }}
-              />
+              >
+                {selectedIdSet.has(marker.id)&&<span className="facing-tick" aria-hidden="true"
+                  style={{transform:`rotate(${marker.wings?marker.wings.angle-(marker.angle??0):0}deg)`}}/>}
+              </button>
             ))}
             {showLabels && unitLabels.map((label) => (
               <button

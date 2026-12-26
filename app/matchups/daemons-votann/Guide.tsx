@@ -64,7 +64,8 @@ export default function Guide(){
         {Object.entries(units).map(([k,models])=>{
           const idx=Math.floor(models.length/2), [x,y]=models[idx];
           const [sx,sy]=b.start[k as keyof typeof b.start][idx];
-          const wings=army.units.find(u=>u.label===k)?.wings;
+          const preset=army.units.find(u=>u.label===k)?.wings;
+          const wings=preset?.profile==='bloodthirster'&&models[idx][2]<models[idx][3]?{...preset,angle:0}:preset;
           return <g key={k}><title>{names[k]}</title>
            {step===1&&Math.hypot(x-sx,y-sy)>1&&<line x1={sx} y1={sy} x2={x} y2={y} strokeWidth=".26" stroke="#8af1c6" markerEnd="url(#tip1)"/>}
            {wings&&span&&wingsOf({x:x/44,y:y/60,wings}).map((p,i)=><polygon key={i} points={p.join(' ')} stroke="#ffcc7c" fill="#e899366c" strokeWidth=".095"/>)}

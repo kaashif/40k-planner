@@ -31,8 +31,9 @@
       ],
       "wings": {
         "span": 140,
-        "depth": 42,
-        "angle": 0
+        "depth": 65,
+        "angle": 0,
+        "profile": "skarbrand"
       },
       "source": "https://wahapedia.ru/wh40k11ed/factions/chaos-daemons/Skarbrand"
     },
@@ -46,8 +47,9 @@
       "movementInches": 12,
       "wings": {
         "span": 216,
-        "depth": 54,
-        "angle": 0
+        "depth": 55,
+        "angle": 0,
+        "profile": "belakor"
       },
       "source": "https://wahapedia.ru/wh40k11ed/factions/chaos-daemons/Be-lakor"
     },
@@ -62,8 +64,9 @@
       "heightMm": 92,
       "wings": {
         "span": 229,
-        "depth": 60,
-        "angle": 0
+        "depth": 80,
+        "angle": -90,
+        "profile": "bloodthirster"
       },
       "source": "https://wahapedia.ru/wh40k11ed/factions/chaos-daemons/Bloodthirster"
     },

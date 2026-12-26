@@ -1,6 +1,7 @@
 'use client';
 import {useEffect,useRef,type RefObject} from 'react';
-import type {PlannerMarker,Wings} from './planner-utils';
+import {turn,type PlannerMarker,type Wings} from './planner-utils';
+import {kitWings} from './wing-defaults';
 import {footprints,fan,samples,occupied,onBoard,sightLine,wingsOf,type BoardMask} from './sight';
 
 const cache=new Map<string,Promise<BoardMask>>();
@@ -36,15 +37,29 @@ export function WingOutlines({markers}:{markers:PlannerMarker[]}){
 export function WingControls({marker,onChange}:{marker:PlannerMarker;onChange:(w:Wings)=>void}){
   const w=marker.wings;
   if(!w)return null;
+  const kit=kitWings(marker);
+  const hangsOver=wingsOf(marker).flat().some(p=>!onBoard(p));
+  const acrossShort=kit?.profile==='bloodthirster'?kit.angle:undefined;
+  const aligned=(angle:number)=>turn(w.angle,-angle)%180===0;
   return <div className="wing-controls">
     <strong>Estimated wings</strong>
+    {kit&&<div className="kit-actions">
+      {acrossShort!==undefined&&<>
+        <button type="button" aria-pressed={aligned(acrossShort)}
+          title="Face a narrow end of the oval" onClick={()=>onChange({...w,angle:acrossShort})}>Across 92 mm</button>
+        <button type="button" aria-pressed={aligned(acrossShort+90)}
+          title="Mount the wings along the long axis" onClick={()=>onChange({...w,angle:turn(acrossShort,90)})}>Across 120 mm</button>
+      </>}
+      <button type="button" onClick={()=>onChange(kit)}>Reset wings</button>
+    </div>}
     {(['span','depth','angle'] as const).map(key=><label key={key}>
       {key==='angle'?'Angle':key==='span'?'Span':'Depth'}
       <input type="range" min={key==='angle'?-180:1} max={key==='angle'?180:key==='depth'?300:600}
         value={w[key]} aria-label={'Wing '+key} onChange={e=>onChange({...w,[key]:Number(e.target.value)})}/>
       <output>{w[key]}{key==='angle'?'°':' mm'}</output>
     </label>)}
-    <span>Top view only. Fit to your model. Check height at the table.</span>
+    <span>Use the rotation arrows to turn the whole model. These controls adjust only the wings. Check height at the table.</span>
+    {hangsOver&&<span className="edge-warning" role="status">A wing extends beyond the table. Check placement.</span>}
   </div>;
 }
 

@@ -1,3 +1,4 @@
+import {updateWingEstimate} from './wing-defaults.ts';
 import type {PlannerMarker} from './planner-utils';
 import type {PivotLine} from './pivot-utils';
 import type {ThreatSettings} from './threat-utils';
@@ -15,11 +16,12 @@ export function validatePlan(value:unknown):PlanFile{
   if(!m||!Number.isInteger(m.id)||ids.has(m.id)||typeof m.label!=='string'||!['blue','red'].includes(m.side)||!Number.isFinite(m.x)||!Number.isFinite(m.y)||m.x<0||m.x>44||m.y<0||m.y>60||!Number.isFinite(m.widthMm)||!Number.isFinite(m.heightMm)||m.widthMm<=0||m.heightMm<=0||m.widthMm>500||m.heightMm>500)throw new Error('Invalid model coordinates, base size, side or duplicate model ID.');
   if(m.moveInches!==undefined&&(!Number.isFinite(m.moveInches)||m.moveInches<0||m.moveInches>100))throw new Error('Invalid movement value.');
   if(m.scoutInches!==undefined&&(!Number.isFinite(m.scoutInches)||m.scoutInches<0||m.scoutInches>100))throw new Error('Invalid Scout value.');
+  if(m.angle!==undefined&&(!Number.isFinite(m.angle)||Math.abs(m.angle)>180))throw new Error('Invalid model rotation.');
   if(m.shape!==undefined&&m.shape!=='hull')throw new Error('Invalid model shape.');
   if(m.ruleTags!==undefined&&(!Array.isArray(m.ruleTags)||m.ruleTags.some(t=>typeof t!=='string')))throw new Error('Invalid rule tags.');
   if(m.wings!==undefined){
    const w=m.wings;
-   if(!w||![w.span,w.depth,w.angle].every(Number.isFinite)||w.span<1||w.span>600||w.depth<1||w.depth>300||Math.abs(w.angle)>180)throw new Error('Invalid wing dimensions or angle.');
+   if(!w||w.profile!==undefined&&!['belakor','skarbrand','bloodthirster'].includes(w.profile)||![w.span,w.depth,w.angle].every(Number.isFinite)||w.span<1||w.span>600||w.depth<1||w.depth>300||Math.abs(w.angle)>180)throw new Error('Invalid wing dimensions or angle.');
   }
   ids.add(m.id);
  }
@@ -32,6 +34,7 @@ export function validatePlan(value:unknown):PlanFile{
  if(p.threatSettings?.directionAngle!==undefined&&!Number.isFinite(p.threatSettings.directionAngle))throw new Error('Invalid threat direction.');
  if(p.threatSettings){const s=p.threatSettings;if(s.advanceBonus!==undefined&&!Number.isFinite(s.advanceBonus)||s.rerollCharge!==undefined&&typeof s.rerollCharge!=='boolean'||s.rerollAdvance!==undefined&&typeof s.rerollAdvance!=='boolean'||s.activeRules!==undefined&&(!Array.isArray(s.activeRules)||s.activeRules.some(r=>typeof r!=='string')))throw new Error('Invalid threat modifiers.');}
  if(p.threatEnabled!==undefined&&typeof p.threatEnabled!=='boolean'||p.threatModelId!==undefined&&!Number.isInteger(p.threatModelId))throw new Error('Invalid threat selection.');
+ if(p.armyId==='daemons')return {...p,markers:p.markers.map(m=>updateWingEstimate(m,p.layoutId)),...(p.deepStrikeMarkers&&{deepStrikeMarkers:p.deepStrikeMarkers.map(m=>updateWingEstimate(m,p.layoutId))})};
  return p.armyId==='thousand-sons'?correctThousandSonsRoster(p):p;
 }
 export function readNamedPlans(raw:string|null):NamedPlan[]{

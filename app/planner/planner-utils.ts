@@ -2,8 +2,10 @@ export const TABLE_WIDTH = 44;
 export const TABLE_HEIGHT = 60;
 export const MM_PER_INCH = 25.4;
 
-export type Wings = { span: number; depth: number; angle: number };
+export type Wings = { profile?:string; span: number; depth: number; angle: number };
 export type PlannerMarker = {
+  /** Clockwise from the deployed base, independent of custom wing trim. */
+  angle?: number;
   wings?: Wings;
   id: number;
   x: number;
@@ -20,8 +22,66 @@ export type PlannerMarker = {
   ruleTags?: string[];
 };
 
+// The board is rectangular. Rotate in physical units, never percentages.
+export function rotateVector(x:number, y:number, degrees:number) {
+  const rad=degrees*Math.PI/180;
+  const c=Math.cos(rad), s=Math.sin(rad);
+  return {x:x*c-y*s, y:x*s+y*c};
+}
+
+export function projectedSize(m:PlannerMarker) {
+  const {widthMm:w,heightMm:h}=m;
+  if (!m.angle || (w===h && m.shape!=='hull')) return {widthMm:w,heightMm:h};
+  const rad=m.angle*Math.PI/180, c=Math.abs(Math.cos(rad)), s=Math.abs(Math.sin(rad));
+  return m.shape==='hull'
+    ? {widthMm:w*c+h*s,heightMm:w*s+h*c}
+    : {widthMm:Math.hypot(w*c,h*s),heightMm:Math.hypot(w*s,h*c)};
+}
+
+export function turn(angle:number, delta:number){
+  return ((angle+delta+180)%360+360)%360-180;
+}
+
+export function rotateSelection(markers:PlannerMarker[], ids:ReadonlySet<number>, degrees:number) {
+  const group=markers.filter(m=>ids.has(m.id));
+  if(!group.length)return markers;
+  const cx=group.reduce((sum,m)=>sum+m.x,0)/group.length;
+  const cy=group.reduce((sum,m)=>sum+m.y,0)/group.length;
+  const rotated=new Map<number,PlannerMarker>();
+  let minX=-Infinity,minY=-Infinity,maxX=Infinity,maxY=Infinity;
+  for(const m of group){
+    const offset=rotateVector((m.x-cx)*TABLE_WIDTH,(m.y-cy)*TABLE_HEIGHT,degrees);
+    const next:PlannerMarker={
+      ...m, x:cx+offset.x/TABLE_WIDTH, y:cy+offset.y/TABLE_HEIGHT,
+      angle:turn(m.angle??0,degrees),
+      ...(m.wings && {wings:{...m.wings,angle:turn(m.wings.angle,degrees)}})
+    };
+    const size=projectedSize(next);
+    const rx=size.widthMm/(2*MM_PER_INCH*TABLE_WIDTH);
+    const ry=size.heightMm/(2*MM_PER_INCH*TABLE_HEIGHT);
+    minX=Math.max(minX,rx-next.x);
+    maxX=Math.min(maxX,1-rx-next.x);
+    minY=Math.max(minY,ry-next.y);
+    maxY=Math.min(maxY,1-ry-next.y);
+    rotated.set(m.id,next);
+  }
+  // Apply a single translation at an edge so the formation stays intact.
+  if(minX>maxX+1e-10 || minY>maxY+1e-10)return null;
+  const dx=Math.max(minX,Math.min(0,maxX)),dy=Math.max(minY,Math.min(0,maxY));
+  return markers.map(m=>{
+    const next=rotated.get(m.id);
+    return next?{...next,x:next.x+dx,y:next.y+dy}:m;
+  });
+}
+
 function unitGroupKey(marker: PlannerMarker) {
   return marker.unitId ?? `model-${marker.id}`;
+}
+
+export function screenedUnits(markers:PlannerMarker[],side:PlannerMarker['side'],selected:ReadonlySet<number>){
+  const army=markers.filter(m=>m.side===side);
+  const groups=new Set(army.filter(m=>selected.has(m.id)).map(unitGroupKey));
+  return {army,highlighted:army.filter(m=>groups.has(unitGroupKey(m)))};
 }
 
 export function moveSelectedUnitsToDeepStrike(markers: PlannerMarker[], deepStrikeMarkers: PlannerMarker[], selectedIds: number[]) {
@@ -37,8 +97,7 @@ export function moveSelectedUnitsToDeepStrike(markers: PlannerMarker[], deepStri
 function directionalRadius(marker: PlannerMarker, dx: number, dy: number) {
   const distance = Math.hypot(dx, dy);
   if (distance === 0) return 0;
-  const ux = dx / distance;
-  const uy = dy / distance;
+  const {x:ux,y:uy} = rotateVector(dx/distance,dy/distance,-(marker.angle??0));
   const radiusX = marker.widthMm / MM_PER_INCH / 2;
   const radiusY = marker.heightMm / MM_PER_INCH / 2;
   if(marker.shape==='hull')return Math.min(radiusX/Math.abs(ux),radiusY/Math.abs(uy));
@@ -156,8 +215,9 @@ export function placeUnitLabels(markers: PlannerMarker[]): UnitLabelPlacement[] 
   }
 
   const baseRects = markers.map((marker): Rect => {
-    const halfWidth = marker.widthMm / MM_PER_INCH / TABLE_WIDTH / 2;
-    const halfHeight = marker.heightMm / MM_PER_INCH / TABLE_HEIGHT / 2;
+    const size = projectedSize(marker);
+    const halfWidth = size.widthMm / MM_PER_INCH / TABLE_WIDTH / 2;
+    const halfHeight = size.heightMm / MM_PER_INCH / TABLE_HEIGHT / 2;
     return { left: marker.x - halfWidth, right: marker.x + halfWidth, top: marker.y - halfHeight, bottom: marker.y + halfHeight };
   });
   const placedRects: Rect[] = [];
@@ -166,8 +226,9 @@ export function placeUnitLabels(markers: PlannerMarker[]): UnitLabelPlacement[] 
 
   for (const [key, group] of orderedGroups) {
     const bounds = group.reduce((rect, marker) => {
-      const halfWidth = marker.widthMm / MM_PER_INCH / TABLE_WIDTH / 2;
-      const halfHeight = marker.heightMm / MM_PER_INCH / TABLE_HEIGHT / 2;
+      const size = projectedSize(marker);
+      const halfWidth = size.widthMm / MM_PER_INCH / TABLE_WIDTH / 2;
+      const halfHeight = size.heightMm / MM_PER_INCH / TABLE_HEIGHT / 2;
       return {
         left: Math.min(rect.left, marker.x - halfWidth), right: Math.max(rect.right, marker.x + halfWidth),
         top: Math.min(rect.top, marker.y - halfHeight), bottom: Math.max(rect.bottom, marker.y + halfHeight),

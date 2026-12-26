@@ -5,6 +5,12 @@ import {TABLE_WIDTH,TABLE_HEIGHT,type PlannerMarker} from './planner-utils';
 export default function ThreatOverlay({marker,settings,onAngleChange}:{marker:PlannerMarker;settings:ThreatSettings;onAngleChange:(angle:number)=>void}){
  const dragging=useRef(false),svg=useRef<SVGSVGElement>(null);
  const angle=settings.directionAngle??Math.atan2((.5-marker.y)*TABLE_HEIGHT,(.5-marker.x)*TABLE_WIDTH);
+ const baseAngle=(marker.angle??0)*Math.PI/180;
+ const endpoint=(range:number)=>{
+   const p=threatRayEndpoint(marker.widthMm,marker.heightMm,range,angle-baseAngle,marker.shape);
+   const length=Math.hypot(p.x,p.y);
+   return {x:length*Math.cos(angle),y:length*Math.sin(angle)};
+ };
  const bands=overallThreatBands(settings).sort((a,b)=>b.range-a.range);
  const rotate=(event:PointerEvent<SVGCircleElement>)=>{
   const matrix=svg.current?.getScreenCTM();if(!matrix)return;
@@ -17,10 +23,10 @@ export default function ThreatOverlay({marker,settings,onAngleChange}:{marker:Pl
  const handleRadius=Math.max(0,Math.min(Math.max(marker.widthMm,marker.heightMm)/50.8+3,edgeX,edgeY));
  return <svg ref={svg} className="threat-overlay" viewBox={`0 0 ${TABLE_WIDTH} ${TABLE_HEIGHT}`} aria-label={`${marker.label} threat ranges`}>
   <g transform={`translate(${marker.x*TABLE_WIDTH} ${marker.y*TABLE_HEIGHT})`}>
-   {bands.map(({name,range,color})=><path key={name} data-band={name} d={threatOutline(marker.widthMm,marker.heightMm,range,marker.shape)} fill={color} fillOpacity=".025" stroke={color} strokeWidth=".38" strokeDasharray={name.toLowerCase().includes('advance')?'.8 .4':undefined}><title>{`${name}: ${range} inches from base edge`}</title></path>)}
+   {bands.map(({name,range,color})=><path key={name} data-band={name} transform={`rotate(${marker.angle??0})`} d={threatOutline(marker.widthMm,marker.heightMm,range,marker.shape)} fill={color} fillOpacity=".025" stroke={color} strokeWidth=".38" strokeDasharray={name.toLowerCase().includes('advance')?'.8 .4':undefined}><title>{`${name}: ${range} inches from base edge`}</title></path>)}
    {threatSegments(settings,true).map(({range,bands:labels},i,segments)=>{
-    const end=threatRayEndpoint(marker.widthMm,marker.heightMm,range,angle,marker.shape);
-    const previous=i?threatRayEndpoint(marker.widthMm,marker.heightMm,segments[i-1].range,angle,marker.shape):{x:0,y:0};
+    const end=endpoint(range);
+    const previous=i?endpoint(segments[i-1].range):{x:0,y:0};
     const length=Math.hypot(end.x,end.y),start=Math.hypot(previous.x,previous.y);
     const head=Math.min(1,length-start),color=labels[0].color;
     const degrees=angle*180/Math.PI,flip=Math.cos(angle)<0;

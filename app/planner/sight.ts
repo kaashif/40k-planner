@@ -1,19 +1,44 @@
-import type { PlannerMarker } from './planner-utils';
+import {rotateVector,projectedSize,type PlannerMarker} from './planner-utils.ts';
 export type Point = [number, number];
 export type Sample = {p:Point; wing:boolean};
 type Mask = {w:number; h:number; ids:Int32Array};
 const mm = 25.4;
 
-// Top-down projections in inches. Keep all overhang out of the physical base.
+// Fractions of half-span (x) and full front-to-back depth (y). The model
+// faces up at 0 degrees. These are top-view estimates of the wing envelope,
+// including the rear sweep and unequal tips, not a reconstruction in 3D.
+const typical:Point[]=[[.06,0],[.45,-.48],[.8,-.38],[1,-.1],[.91,.52],[.6,.21],[.29,.29]];
+const profiles:Record<string,[Point[],Point[]]>={
+  belakor:[
+    [[.06,.02],[.28,-.3],[.64,-.42],[1,-.22],[.9,.27],[.64,.52],[.41,.4],[.18,.25]],
+    [[.06,.02],[.27,-.32],[.65,-.48],[1,-.17],[.94,.27],[.68,.46],[.36,.42],[.18,.25]]
+  ],
+  skarbrand:[
+    [[.05,0],[.29,-.06],[.72,.1],[.92,.34],[.8,.66],[.5,.57],[.21,.35]],
+    [[.04,0],[.25,-.08],[.66,.08],[1.08,.57],[.86,.92],[.54,.72],[.25,.4]]
+  ],
+  bloodthirster:[
+    [[.04,.02],[.28,-.16],[.52,-.22],[.84,.06],[.76,.66],[.5,.47],[.28,.31]],
+    [[.06,.02],[.42,-.34],[.94,-.32],[1.16,-.1],[.97,.45],[.72,.6],[.39,.36]]
+  ]
+};
+
 export function wingsOf(m:Pick<PlannerMarker,'x'|'y'|'wings'>):Point[][] {
   if (!m.wings) return [];
   const {angle,span,depth}=m.wings;
   const a=angle*Math.PI/180, c=Math.cos(a), s=Math.sin(a);
-  const outline=[[.06,0],[.45,-.48],[.8,-.38],[1,-.1],[.91,.52],[.6,.21],[.29,.29]];
-  return [-1,1].map(side=>outline.map(([u,v]):Point=>{
+  const profile=m.wings.profile;
+  const outlines=profile && Object.hasOwn(profiles,profile) ? profiles[profile] : [typical,typical];
+  return [-1,1].map((side,i)=>outlines[i].map(([u,v]):Point=>{
     const x=u*side*span/(2*mm), y=v*depth/mm;
     return [m.x*44+x*c-y*s,m.y*60+x*s+y*c];
   }));
+}
+
+function withinBase(m:PlannerMarker,dx:number,dy:number){
+  const p=rotateVector(dx,dy,-(m.angle??0));
+  const x=p.x*2*mm/m.widthMm, y=p.y*2*mm/m.heightMm;
+  return m.shape==='hull'?Math.max(Math.abs(x),Math.abs(y))<=1:x*x+y*y<=1;
 }
 
 export function samples(m:PlannerMarker):Sample[] {
@@ -22,7 +47,8 @@ export function samples(m:PlannerMarker):Sample[] {
   for(let i=0;i<16;i++){
     let x=Math.cos(i*Math.PI/8),y=Math.sin(i*Math.PI/8);
     if(m.shape==='hull'){const scale=Math.max(Math.abs(x),Math.abs(y));x/=scale;y/=scale;}
-    pts.push({p:[cx+x*m.widthMm/(2*mm),cy+y*m.heightMm/(2*mm)],wing:false});
+    const p=rotateVector(x*m.widthMm/(2*mm),y*m.heightMm/(2*mm),m.angle??0);
+    pts.push({p:[cx+p.x,cy+p.y],wing:false});
   }
   for(const polygon of wingsOf(m)){
     polygon.forEach(([x,y],i)=>{
@@ -30,7 +56,7 @@ export function samples(m:PlannerMarker):Sample[] {
       const n=Math.max(1,Math.ceil(Math.hypot(x-u,y-v)/.65));
       for(let j=0;j<n;j++){
         const a=x+(u-x)*j/n,b=y+(v-y)*j/n;
-        if(((a-cx)*2*mm/m.widthMm)**2+((b-cy)*2*mm/m.heightMm)**2>1)
+        if(!withinBase(m,a-cx,b-cy))
           pts.push({p:[a,b],wing:true});
       }
     });
@@ -60,11 +86,12 @@ export type BoardMask=ReturnType<typeof footprints>;
 export function onBoard([x,y]:Point){return x>=0&&y>=0&&x<=44&&y<=60;}
 export function occupied(mask:Mask,m:PlannerMarker){
   const {w,h,ids}=mask, ignore=new Set<number>();
-  const x=m.x*w,y=m.y*h,rx=m.widthMm*w/(44*2*mm),ry=m.heightMm*h/(60*2*mm);
+  const size=projectedSize(m);
+  const x=m.x*w,y=m.y*h,rx=size.widthMm*w/(44*2*mm),ry=size.heightMm*h/(60*2*mm);
   for(let j=Math.max(0,Math.floor(y-ry));j<=Math.min(h-1,y+ry);j++)
     for(let i=Math.max(0,Math.floor(x-rx));i<=Math.min(w-1,x+rx);i++){
       const id=ids[j*w+i];
-      if(id&&(m.shape==='hull'||((i+.5-x)/rx)**2+((j+.5-y)/ry)**2<=1))ignore.add(id);
+      if(id&&withinBase(m,(i+.5-x)*44/w,(j+.5-y)*60/h))ignore.add(id);
     }
   return ignore;
 }
