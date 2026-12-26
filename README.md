@@ -6,6 +6,18 @@ The homepage shows three Magnus / Grand Coven wins as a plain chronological scro
 
 The original mission matrix is now at `/missions/`; `/planner/`, `/plans/` and `/reviews/` remain available. Selecting a mission cell shows both players' primary cards and the three matching layouts.
 
+## Daemonic Incursion deployment preferences
+
+Use these starting priorities when adding a matchup for the [2,000-point army](armies/daemons-2000.json). Adapt them to terrain and the opponent’s actual threats. The [shared guide notes](app/matchups/DaemonPriorities.tsx) show the choices on the site.
+
+- Hide first. Test lines from plausible gun positions after movement, including Be’lakor’s, the Bloodthirster’s and Skarbrand’s wings.
+- Use Nurglings to block Scout moves unless the opponent is melee-heavy. Against melee, prioritise charge screens and deny landing space.
+- Leave Flesh Hounds 1 on home. Walk Plaguebearers onto the natural or centre, then charge nearby chaff or screen enemy charges. Usually bring Flamers to the natural.
+- Against melee armies such as Custodes or World Eaters, deploy the Great Unclean One where its base can reach multiple objectives. Against heavy shooting such as T’au, start it off the board.
+- Against shooting, prioritise a hidden Rapid Ingress for Skarbrand. Check the turn order, landing space, CP and the route out before committing.
+
+The [Votann openings](app/matchups/daemons-votann) and [Custodes openings](app/matchups/daemons-custodes) share their deployment and first-move coordinates with the editor. Votann’s heavy-fire variant uses a separate browser save.
+
 ## VOD analysis
 
 The [implementation plan](docs/vod-analysis-plan.md) records scope, evidence standards and progress. Checkpoint data and frame provenance live under `public/vod/`, with one directory per game. `game.json` records the published sequence, reviewed timestamps, roster sources and tracking limitations. Only selected commentary stills are committed; raw frames and captions stay in ignored `.cache/`. No complete videos, credentials or signed media URLs are published. Intervening-frame review recovered Fowler–Power turn-one coverage before the index timestamp; its changing camera angles are normalized to one map orientation. Terroxer’s final result comes from the match index, not the earlier live score on the last published frame.

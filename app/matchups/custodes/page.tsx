@@ -53,6 +53,7 @@ function Rules({ rules, href, name }: { rules: ReadonlyArray<readonly [string, s
 export default function CustodesMatchup() {
   return <main className="cc-page">
     <header className="cc-hero">
+      <Link href="/matchups/daemons-custodes/">Current 2,000-point plan vs Trajann and eight Allarus →</Link>
       <div className="cc-breadcrumb"><Link href="/">40k Planner</Link><span>11th edition · Take and Hold mirror</span></div>
       <h1>Daemonic Incursion<br/><em>vs Custodes</em></h1>
       <p>Clear a lane for the Bloodcrushers, then force the dreads to defend different objectives.</p>

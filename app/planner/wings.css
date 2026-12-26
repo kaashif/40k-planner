@@ -81,3 +81,7 @@
 .screen-key .blue{background:#1b5376}.screen-key .red{background:#8c2635}
 .screen-key strong{display:flex;align-items:center;gap:5px;color:#ffe799}
 .screen-key strong::before{content:'';display:inline-block;width:21px;border-top:4px solid #ffda54;border-radius:4px}
+
+.opening-choice {display:flex;align-items:center;justify-content:space-between;gap:4px 8px;flex-wrap:wrap;font-size:13px;margin:9px 0}
+.opening-choice a {color:#91dbff;text-decoration:underline}
+.opening-choice small {width:100%;color:#bec9d5;font-size:11px}

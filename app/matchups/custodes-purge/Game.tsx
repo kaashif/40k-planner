@@ -1047,6 +1047,7 @@ export default function Game() {
     <main className="hp">
       <header>
         <Link href="/">← 40K FIELD NOTES</Link>
+        <Link href="/matchups/daemons-custodes/">Current 2,000-point plan vs eight Allarus →</Link>
         <nav>
           {[
             "Tracks",

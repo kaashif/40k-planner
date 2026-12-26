@@ -6,6 +6,8 @@ import { useMemo, useState, useSyncExternalStore } from 'react';
 import layoutsData from '../../public/reference/11th-edition/data/event-layouts.json';
 import deploymentPlans from '../../public/reference/11th-edition/plans/index.json';
 
+import {mapPage, openingFor, openingKey, openingUrl, pair} from '../planner/openings';
+
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
 function subscribeToLocalSaves(callback: () => void) {
@@ -15,8 +17,12 @@ function subscribeToLocalSaves(callback: () => void) {
 
 function localSaveSnapshot() {
   return ['necrons','thousand-sons','daemons'].flatMap(army => layoutsData.layouts
-    .filter(layout => localStorage.getItem(army === 'necrons' ? `deployment-planner:v2:${layout.id}` : `deployment-planner:v3:${army}:${layout.id}`) !== null)
-    .map(({id}) => `${army}:${id}`)).join(',');
+    .flatMap(({id}) => {
+      const key = army==='necrons' ? 'deployment-planner:v2:'+id : 'deployment-planner:v3:'+army+':'+id;
+      const saved = localStorage.getItem(key)!==null ? [army+':'+id] : [];
+      if(army==='daemons' && openingFor(id)==='votann' && localStorage.getItem(openingKey(id,true))!==null) saved.push(army+':'+id+':guns');
+      return saved;
+    })).join(',');
 }
 
 export default function PlanLibrary() {
@@ -46,8 +52,8 @@ export default function PlanLibrary() {
       <NamedPlanLinks/>
       <label>Army <select aria-label="Army" value={army} onChange={e=>setArmy(e.target.value)}><option value="daemons">Daemonic Incursion · 2,000</option><option value="thousand-sons">Somehow...Magnus returned</option><option value="necrons">Brighton Necrons</option></select></label>
       <div className="plan-library-summary">
-        <strong>{plannedLayouts.size} bundled plans</strong>
-        <span>{savedLayouts.size} layouts saved locally</span>
+        <strong>{army==='daemons'?9:plannedLayouts.size} bundled plans</strong>
+        <span>{savedLayouts.size} openings saved locally</span>
       </div>
       <div className="plan-matchup-grid">
         {matchups.map(([matchup, layouts]) => (
@@ -57,15 +63,20 @@ export default function PlanLibrary() {
               {layouts.map((layout) => {
                 const page = String(layout.pdfPage).padStart(2, '0');
                 const bundled = plannedLayouts.get(layout.id);
+                const study = army==='daemons' && openingFor(layout.id);
                 const saved = savedLayouts.has(layout.id);
+                const guns = study==='votann' && savedLayouts.has(layout.id+':guns');
+                const art = study ? mapPage(layout.id,page) : page;
+                const image = study && layout.id===pair+'c' ? basePath+'/daemons-votann/c.svg' : basePath+'/reference/11th-edition/maps/layout-'+art+'.jpg';
                 return (
-                  <Link className={`plan-layout-card${bundled || saved ? ' planned' : ''}`} href={`/planner/?layout=${layout.id}&army=${army}`} key={layout.id}>
+                  <div key={layout.id}><Link className={`plan-layout-card${study || bundled || saved ? ' planned' : ''}`} href={study?openingUrl(layout.id,false):`/planner/?layout=${layout.id}&army=${army}`}>
                     <img
-                      src={bundled ? `${basePath}/reference/11th-edition/plans/${bundled.preview}` : `${basePath}/reference/11th-edition/maps/layout-${page}.jpg`}
+                      src={bundled ? `${basePath}/reference/11th-edition/plans/${bundled.preview}` : image}
                       alt=""
                     />
-                    <span><strong>Layout {layout.layout}</strong><small>{saved ? 'Local plan' : bundled || (army==='daemons' && layout.id.startsWith('take-and-hold-vs-priority-assets-')) ? 'Bundled plan' : 'Not planned yet'}</small></span>
+                    <span><strong>Layout {layout.layout}</strong><small>{saved ? 'Local plan' : study==='votann'?'Lighter fire':bundled || study ? 'Bundled plan' : 'Not planned yet'}</small></span>
                   </Link>
+                  {study==='votann'&&<Link href={openingUrl(layout.id,true)}>Heavy fire{guns?' · saved':''} →</Link>}</div>
                 );
               })}
             </div>

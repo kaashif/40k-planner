@@ -19,3 +19,9 @@
 .kin-notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;border-block:1px solid #384657;margin:28px 0 16px;padding:26px 0}
 .kin-unit{border-bottom:1px solid #303844;padding:4px 0;font-size:13px;gap:2px}.kin-unit span{font-variant-numeric:tabular-nums}
 @media(max-width:840px){.kin-study,.kin-notes{grid-template-columns:1fr}.kin nav span{order:3;width:100%}.kin-switch button{font-size:13px;padding:9px 11px}.kin-surface svg{max-height:72svh}.kin-grid{font-size:12px}.kin .kin-open{text-align:center;width:100%}}
+
+.kin .kin-reserves{padding:8px 12px;border-left:3px solid #f3ce83;background:#232b34;font-size:14px;color:#eaeff6}
+.kin-reserves strong{color:#f3ce83}
+.kin-score{margin:24px 0;padding-bottom:12px;border-bottom:1px solid #384657}
+.kin-score p{max-width:90ch}
+@media(max-width:480px){.kin-switch{gap:8px}.kin-switch button{padding:8px 10px}.kin .kin-lead{font-size:15px}}

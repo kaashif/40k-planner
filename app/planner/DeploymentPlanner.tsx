@@ -5,7 +5,8 @@ import { PointerEvent, useCallback, useEffect, useMemo, useRef, useState } from 
 import { useRouter, useSearchParams } from 'next/navigation';
 import layoutsData from '../../public/reference/11th-edition/data/event-layouts.json';
 import daemons from '../../armies/daemons-2000.json';
-import { defaultBoard, deployment, pair } from './daemons';
+import { defaultBoard, deployment } from './daemons';
+import { mapPage, openingFor, openingKey, openingUrl } from './openings';
 import './wings.css';
 import necrons from '../../armies/necrons-2000.json';
 import thousandSons from '../../armies/thousand-sons-2000.json';
@@ -119,15 +120,19 @@ export default function DeploymentPlanner() {
   const layout = layoutsData.layouts.find(({ id }) => id === requestedId) ?? (armyId === 'daemons' ? layoutsData.layouts.find(l=>l.id===defaultBoard)! : armyId === 'thousand-sons' ? layoutsData.layouts.find(l=>l.id==='purge-the-foe-vs-priority-assets-a')! : layoutsData.layouts[0]);
   const requestedFirst = dispositions.find((name) => dispositionId(name) === searchParams.get('first'));
   const requestedSecond = dispositions.find((name) => dispositionId(name) === searchParams.get('second'));
-  const vsVotann = armyId==='daemons' && layout.id.startsWith(pair);
+  const study = armyId==='daemons' ? openingFor(layout.id) : undefined;
+  const vsVotann = study === 'votann';
+  const reserveGuo = vsVotann && searchParams.get('opening') === 'guns';
+  const opponentName = vsVotann ? (reserveGuo ? 'Yaegirs · heavy fire' : 'Yaegirs') : 'Custodes';
   const firstDisposition = requestedFirst ?? layout.attacker.forceDisposition;
   const secondDisposition = requestedSecond ?? layout.defender.forceDisposition;
   const bundledPlan = armyId === 'necrons' ? deploymentPlans.plans.find(({ layoutId }) => layoutId === layout.id) : undefined;
-  const storageKey = armyId === 'necrons' ? `deployment-planner:v2:${layout.id}` : `deployment-planner:v3:${armyId}:${layout.id}`;
+  const storageKey = study ? openingKey(layout.id,reserveGuo) : armyId === 'necrons' ? `deployment-planner:v2:${layout.id}` : `deployment-planner:v3:${armyId}:${layout.id}`;
   const page = String(layout.pdfPage).padStart(2, '0');
+  const art = study ? mapPage(layout.id,page) : page;
   const currentC = vsVotann && page==='23';
-  const mapUrl = currentC ? basePath+'/daemons-votann/c.svg' : referenceRoot+'/maps/layout-'+page+'.jpg';
-  const maskUrl = currentC ? basePath+'/daemons-votann/c-mask.svg' : referenceRoot+'/terrain-masks/layout-'+page+'.png';
+  const mapUrl = currentC ? basePath+'/daemons-votann/c.svg' : referenceRoot+'/maps/layout-'+art+'.jpg';
+  const maskUrl = currentC ? basePath+'/daemons-votann/c-mask.svg' : referenceRoot+'/terrain-masks/layout-'+art+'.png';
   const boardRef = useRef<HTMLDivElement>(null);
   const nextId = useRef(1);
   const nextMarkupId = useRef(1);
@@ -233,7 +238,9 @@ export default function DeploymentPlanner() {
       (candidate.attacker.forceDisposition === first && candidate.defender.forceDisposition === second)
       || (candidate.attacker.forceDisposition === second && candidate.defender.forceDisposition === first)
     ));
-    if (match) router.push(`/planner/?layout=${match.id}&army=${armyId}&first=${dispositionId(first)}&second=${dispositionId(second)}`);
+    if (!match) return;
+    const target = armyId==='daemons' && openingFor(match.id) ? openingUrl(match.id,reserveGuo) : `/planner/?layout=${match.id}&army=${armyId}`;
+    router.push(target + `&first=${dispositionId(first)}&second=${dispositionId(second)}`);
   }
 
   useEffect(() => {
@@ -297,12 +304,12 @@ export default function DeploymentPlanner() {
         lastRestoredBackup.current=restoredBackup?storageKey:'';
         setLastSavedAt(restoredBackup ? 'restored' : data.savedAt || 'restored');
       } else {
-        const staged = armyId==='daemons' ? deployment(armyData,layout.id) : {markers:[],deepStrikeMarkers:[]};
+        const staged = armyId==='daemons' ? deployment(armyData,layout.id,false,reserveGuo) : {markers:[],deepStrikeMarkers:[]};
         setSide('blue');setVisibilityEnabled(false);setThreatEnabled(false);setShowEnemy(false);
         setMarkers(staged.markers);
         setDeepStrikeMarkers(staged.deepStrikeMarkers);
-        setPlanName(vsVotann?'Yaegirs · deployment':armyId==='daemons'?'Roster tray':'');
-        setPlanIntent(armyId==='daemons'&&!vsVotann?'Staged models only. Move into a legal deployment.':'');
+        setPlanName(study?opponentName+' · deployment':armyId==='daemons'?'Roster tray':'');
+        setPlanIntent(armyId==='daemons'&&!study?'Staged models only. Move into a legal deployment.':'');
         setSightLines([]);setPivotLines([]);setSelectedPivot(null);
         setMarkupPaths([]);
         setSelectedIds([]);
@@ -314,7 +321,7 @@ export default function DeploymentPlanner() {
       return;
     }
     setRestoredLayout(storageKey);
-  }, [armyData, armyId, storageKey, layout.id, vsVotann]);
+  }, [armyData, armyId, storageKey, layout.id, study, reserveGuo, opponentName]);
 
   useEffect(() => {
     if (restoredLayout !== storageKey) return;
@@ -521,14 +528,14 @@ export default function DeploymentPlanner() {
   }
 
   function placeDaemons(turnOne:boolean) {
-    const staged = deployment(armyData,layout.id,turnOne);
+    const staged = deployment(armyData,layout.id,turnOne,reserveGuo);
     const place = (m:PlannerMarker) => {
       const previous=[...markers,...deepStrikeMarkers].find(old=>old.rosterUnitId===m.rosterUnitId);
       return {...m,id:nextId.current++,wings:refitWings(m,previous)};
     };
     setMarkers([...markers.filter(m=>!rosterUnitId(m,armyData)),...staged.markers.map(place)]);
     setDeepStrikeMarkers([...deepStrikeMarkers.filter(m=>!rosterUnitId(m,armyData)),...staged.deepStrikeMarkers.map(place)]);
-    setPlanName(vsVotann?(turnOne?'Yaegirs · turn 1':'Yaegirs · deployment'):'Roster tray');
+    setPlanName(study?opponentName+(turnOne?' · turn 1':' · deployment'):'Roster tray');
     setSide('blue');setSelectedIds([]);setSuggestionVisible(true);setSightLines([]);setPlanIntent('');
   }
 
@@ -642,7 +649,7 @@ export default function DeploymentPlanner() {
         <nav className="planner-controls" aria-label="Deployment planner controls">
           <div className="planner-context-row">
             <Link className="planner-back-link" href="/library/">← All tools</Link>
-            {vsVotann&&<Link className="planner-back-link" href={"/matchups/daemons-votann/?layout="+layout.layout}>Yaegir guide ↗</Link>}
+            {study&&<Link className="planner-back-link" href={'/matchups/daemons-'+study+'/?layout='+layout.layout+(vsVotann&&!reserveGuo?'&opening=table':'')}>{vsVotann?'Yaegir':'Custodes'} guide ↗</Link>}
             <Link className="planner-back-link" href="/missions/">Missions</Link>
             <label className="planner-army-select">Army<select aria-label="Army" value={armyId} onChange={event=>router.push(`/planner/?layout=${layout.id}&army=${event.target.value}`)}><option value="daemons">Daemonic Incursion · 2,000</option><option value="thousand-sons">Somehow...Magnus returned</option><option value="necrons">Brighton Necrons</option></select></label>
             <label className="matchup-selector">
@@ -672,7 +679,7 @@ export default function DeploymentPlanner() {
             <span className={`planner-status${markerCoherencyIssues.size ? ' warning' : ''}`}>
               {markers.length} models · {markerCoherencyIssues.size ? `${markerCoherencyIssues.size} incoherent` : 'coherent'}
             </span>
-            <a className="planner-source-link" href={vsVotann?"https://assets.warhammer-community.com/eng_09-12_warhammer40k_event_companion-nhuujbdwr1-bkjc4crzf4.pdf#page="+page:`${referenceRoot}/current-layout-reference.pdf#page=${layout.pdfPage - 7}`} target="_blank">Current PDF ↗</a>
+            <a className="planner-source-link" href={study?"https://assets.warhammer-community.com/eng_09-12_warhammer40k_event_companion-nhuujbdwr1-bkjc4crzf4.pdf#page="+page:`${referenceRoot}/current-layout-reference.pdf#page=${layout.pdfPage - 7}`} target="_blank">Current PDF ↗</a>
           </div>
 
           <div className="planner-toolstrip" aria-label="Planner tools">
@@ -740,10 +747,15 @@ export default function DeploymentPlanner() {
             {selected && visibilityEnabled && suggestionVisible && <output className="wing-legend" aria-live="polite" ref={legendRef}/>}
             {selected?.wings&&<WingControls marker={selected} onChange={wings=>setMarkers(ms=>ms.map(m=>m.id===selected.id?{...m,wings}:m))}/>}
             {threatEnabled&&selected&&<ThreatPercentile value={threatSettings} onChange={setThreatSettings} ruleTags={selected.ruleTags}/>}
+            {vsVotann&&<div className="opening-choice">
+              <strong>{reserveGuo?'Heavy fire · GUO in reserve':'Lighter fire · GUO deployed'}</strong>
+              <Link href={openingUrl(layout.id,!reserveGuo)}>{reserveGuo?'Lighter fire':'Heavy fire'} ↗</Link>
+              <small>Each opening saves separately. Deploy or T1 resets the friendly army.</small>
+            </div>}
             <div className="deploy-buttons">
               <button onClick={loadArmy}>Reset army off board</button>
-              {armyId==='daemons'&&<button onClick={()=>placeDaemons(false)} title="Replace friendly positions with the opening setup">{vsVotann?'Deploy':'Stage army'}</button>}
-              {vsVotann&&<button onClick={()=>placeDaemons(true)} title="Replace friendly positions with suggested turn one">T1</button>}
+              {armyId==='daemons'&&<button onClick={()=>placeDaemons(false)} title="Replace friendly positions with the opening setup">{study?'Deploy':'Stage army'}</button>}
+              {study&&<button onClick={()=>placeDaemons(true)} title="Replace friendly positions with suggested turn one">T1</button>}
             </div>
             <div className="side-toggle" aria-label="Base side">
               <button className={side === 'blue' ? 'active blue' : ''} onClick={() => setSide('blue')}>Blue</button>

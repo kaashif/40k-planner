@@ -7,34 +7,28 @@ import boards from './board.json';
 import {wingsOf} from '../../planner/sight';
 import army from '../../../armies/daemons-2000.json';
 
-const layouts=[
-  {name:'Inside the diagonal', setup:'Nurglings just above the near triangle. Keep them off the objective. Hounds on home, second pack beside the right barricade. Leave the angled wall for the Bloodthirster and the gap beside home for the Great Unclean One.',
-   enemy:'A split five can score on the upper-right expansion. Another can hold the upper triangle. Expect a Carrier coming down the right and fresh troops replacing the first screen on T2.',
-   first:'Advance the Great Unclean One 8″ through the gap, then bring Be’lakor up behind it. Advance Plaguebearers just under 6″ onto the left expansion. Three touching bases give 6 OC. Stage the right Hounds off the triangle.',
-   second:'If the gap is blocked, keep the monster back. Use Be’lakor and the Flamers to clear the inside corner. Use the mobile Hounds to contest if that wins the third objective. Save 1CP for Warp Surge if charging after advancing in Shadow.',
-   finish:'If the right channel is open, land Skarbrand there. Use Hounds to clear the near triangle and commit the axe around the angled wall only when the supporting guns are reachable.',
-   pressure:[[32,7,33,14],[18,14,20,22],[34,21,29,31]],focus:[30,28]},
-  {name:'Keep the wall between you',setup:'Deny the gap between the left expansion and upper triangle with Nurglings. Put the Plaguebearers near the 42″ line and the Flamers on their right. Hold the mobile pack on the right of home.',
-   enemy:'Expect an action on the upper right and a Carrier down the edge. He wants to draw the Great Unclean One around the wall. A T2 plasma drop can punish an abandoned home.',
-   first:'Walk the Plaguebearers 4.9″ onto the left expansion. The Great Unclean One needs only 3.8″ to touch the near triangle. Stop at its rear tip. Keep the second Hounds behind it until their OC matters.',
-   second:'Five Yaegirs on the triangle tie the monster’s 5 OC. Kill one or add an OC-bearing model. Keep the Flamers outside 8″ of all Yaegir units where possible while bringing their 12″ weapons into range.',
-   finish:'If he reinforces the triangle, use the mobile pack through the wall and shoot the flank. If he hangs back, look beside the upper triangle for Skarbrand. Check Plaguebearer sticky control before moving them off.',
-   pressure:[[35,14,36,22],[19,13,20,24],[29,19,28.5,32]],focus:[15,27]},
-  {name:'Check the right firing lane',setup:'This view rotates the card clockwise. Place Nurglings between the right expansion and triangle. Plaguebearers face the expansion with Flamers behind them. Mobile Hounds start left of home.',
-   enemy:'He can do the action on the left and screen both triangles. The dotted red lane is a possible 16.2″ line to your T1 monster from x = 39.4″. Wreathed will not stop that shot. Watch for a second five and Hearthguard on T2.',
-   first:'Walk the Plaguebearers up to 4.9″ onto the right expansion. The Great Unclean One needs 9.6″ to reach the right triangle. Go only on a 3+ Advance with the firing lane safe. On a low roll keep two objectives and preserve the threat.',
-   second:'If he took the firing lane, hold behind the barricade. Shift the mobile Hounds towards the left triangle. Take a vacant third only if the points justify risking that pack. Avoid handing him an easy 2 VP kill.',
-   finish:'If he stacked the right, threaten the left with the mobile pack and Skarbrand. Otherwise use the Flamers on his next screen and send the axe after the supporting guns through the gap left of the right barricade.',
-   pressure:[[9,9,11,15],[22,10,25,18],[35,9,33,20]],focus:[20,23]},
-];
+import {openingUrl, pair, purge} from '../../planner/openings';
+import {votannLayouts} from './layouts';
+import {custodesLayouts} from '../daemons-custodes/layouts';
+import custodesBoards from '../daemons-custodes/board.json';
+
 const colours:Record<string,string>={home:'#45618b',central:'#226758',expansion:'#856332'};
 const names:Record<string,string>={N:'Nurglings',H:'Home Hounds',P:'Plaguebearers',G:'Great Unclean One',B:'Be’lakor',T:'Bloodthirster',F:'Flamers',R:'Mobile Hounds'};
 
-export default function Guide(){
+export default function Guide({custodes=false}:{custodes?:boolean}){
  const query=useSearchParams();
  const [which,setWhich]=useState(Math.max(0,['A','B','C'].indexOf(query.get('layout')??'A')));
  const [second,setSecond]=useState(false),[step,setStep]=useState(0),[span,setSpan]=useState(true);
- const b=boards[which], plan=layouts[which],letter='ABC'[which];
+ const [guns,setGuns]=useState(query.get('opening')!=='table');
+ const reserveGuo=!custodes && guns;
+ const b=(custodes?custodesBoards:boards)[which], letter='ABC'[which];
+ const plan=(custodes?custodesLayouts:votannLayouts)[which];
+ const opponent=custodes?'Custodes':'Votann';
+ const layout=(custodes?purge:pair)+letter.toLowerCase();
+ const turnAdvice = custodes
+   ? second ? 'Make him show the first charge lane. Keep a gap behind the screen so a consolidation cannot reach the monster.' : 'Take the safest central edge. Leave the second wave behind cover until he commits a walker or Trajann’s unit.'
+   : second ? 'Reserve 1CP. At the end of his T2 Movement phase, Rapid Ingress Skarbrand out of sight. He must survive shooting before he can move and threaten a charge on your T2.'
+            : 'Your T2 comes first. Keep Skarbrand in reserve and save 1CP for Rapid Ingress at the end of his T2 Movement phase. That sets up your T3. Deep Strike on your T2 only if you need him immediately.';
  const units:Record<string,number[][]>=step===0?b.start:b.end;
  const caption=step===0?plan.setup:step===1?(second?plan.second:plan.first):plan.finish;
  const [tx,ty]=plan.focus;
@@ -42,7 +36,11 @@ export default function Guide(){
   <div className="kin-switch">
     <div>{['A','B','C'].map((v,i)=><button key={v} aria-pressed={which===i} onClick={()=>setWhich(i)}>Layout {v}</button>)}</div>
     <div>{['Deploy','Turn 1','Turn 2'].map((v,i)=><button key={v} aria-pressed={step===i} onClick={()=>setStep(i)}>{v}</button>)}</div>
-    <div>{['You first','Votann first'].map((v,i)=><button key={v} aria-pressed={Number(second)===i} onClick={()=>setSecond(!!i)}>{v}</button>)}</div>
+    <div>{['You first',opponent+' first'].map((v,i)=><button key={v} aria-pressed={Number(second)===i} onClick={()=>setSecond(!!i)}>{v}</button>)}</div>
+    {!custodes&&<div role="group" aria-label="Votann shooting">
+      <button aria-pressed={guns} onClick={()=>setGuns(true)}>Heavy fire</button>
+      <button aria-pressed={!guns} onClick={()=>setGuns(false)}>Lighter fire</button>
+    </div>}
     <label><input type="checkbox" checked={span} onChange={e=>setSpan(e.target.checked)}/> Wing estimates</label>
   </div>
   <section className="kin-study">
@@ -57,11 +55,13 @@ export default function Guide(){
         <rect width="100%" height="100%" fill="url(#squares)"/>
         {b.areas.map((a,i)=><polygon key={i} points={a.points.join(' ')} fill={colours[a.kind]??'#394550'} stroke="#98a7ab" strokeWidth=".074"/>)}
         {b.features.map((a,i)=><polygon key={i} points={a.points.join(' ')} fill={a.kind==='DENSE'?'#10191f':'#b29369'}/>)}
-        {!step&&<polygon points={b.exclude.join(' ')} fill="#47d1a510" stroke="#83dfbd" strokeWidth=".13" strokeDasharray=".55 .4"/>}
+        {!step&&custodes&&custodesLayouts[which].routes.map(([x,y],i)=><line key={i} x1={b.start.G[0][0]} y1={b.start.G[0][1]} x2={x} y2={y} stroke="#8af1c6" strokeDasharray=".55 .35" strokeWidth=".32" markerEnd="url(#tip1)"/>)}
+        {!step&&!custodes&&<polygon points={b.exclude.join(' ')} fill="#47d1a510" stroke="#83dfbd" strokeWidth=".13" strokeDasharray=".55 .4"/>}
         {plan.pressure.map(([x,y,u,v],i)=><line key={i} x1={x} y1={y} x2={u} y2={v} stroke="#ff957d" strokeWidth=".27" markerEnd="url(#tip0)"/>)}
-        {which===2&&<line x1="39.4" y1="11.4" x2="38.21" y2="27.59" stroke="#ff785e" strokeWidth=".22" strokeDasharray=".44 .31"/>}
+        {!custodes&&!guns&&which===2&&<line x1="39.4" y1="11.4" x2="38.21" y2="27.59" stroke="#ff785e" strokeWidth=".22" strokeDasharray=".44 .31"/>}
         {step===2&&<g><circle cx={tx} cy={ty} r="4" fill="#ffdf7b22" stroke="#ffdf7b" strokeWidth=".19" strokeDasharray=".6 .4"/><text x={tx} y={ty+.42} fill="#ffdf7b" textAnchor="middle" fontSize="1.4">T2</text></g>}
         {Object.entries(units).map(([k,models])=>{
+          if(reserveGuo&&k==='G')return null;
           const idx=Math.floor(models.length/2), [x,y]=models[idx];
           const [sx,sy]=b.start[k as keyof typeof b.start][idx];
           const preset=army.units.find(u=>u.label===k)?.wings;
@@ -76,14 +76,18 @@ export default function Guide(){
       </svg>
     </div>
     <article aria-live="polite"><small>LAYOUT {letter}　 /　 {step===0?'DEPLOYMENT':'TURN '+step}</small>
-      <h2>{plan.name}</h2><p>{caption}</p>
-      <h3>{second?'If Votann go first':'If you go first'}</h3>
-      <p>{step===1?(second?'Count OC after his first move. Spend the mobile pack only if it flips the point.':'Stop a base short of his 8″ reaction when possible. Recheck the landing space after each move.'):step===0?(second?'The first turn roll follows deployment. Block the forward Scout before play. Screen the gun lane if he has the first shot.':'Get three objectives without exposing the axe. Keep the Hounds off the central footprint unless they flip it.'):(second?'Consider Rapid Ingress at the end of his T2 Movement phase behind cover. Leave room to walk around the wall.':'Place reserves before shooting. Keep all seven cavalry bases together. If they will not fit, land Skarbrand first and wait until T3 for the riders.')}</p>
-      <h3 className="kin-red">Likely Votann moves</h3><p>{plan.enemy}</p>
-      <p className="kin-key">{step===0?'Dashed line · 8″ from Nurglings':step===1?'Green arrows · suggested first moves':'Gold ring · pressure area, not a guaranteed landing. Bases show T1.'}　 Red arrows · likely pressure. Blue · home. Gold · expansion. Green · central. Grid · 2″.</p>
-      <div className="kin-grid">{Object.entries(names).map(([k,v])=><span key={k}><b>{k}</b> {v}</span>)}</div>
-      <Link className="kin-open" href={'/planner/?army=daemons&layout=take-and-hold-vs-priority-assets-'+letter.toLowerCase()}>Edit layout {letter} and check visibility →</Link>
-      <p className="kin-key">The planner restores your saved board. Deploy and T1 replace friendly positions. On C the planner shows the official portrait orientation.</p>
+      <h2>{plan.name}</h2>
+      <p className="kin-reserves"><strong>{reserveGuo?'910':'625'} pts in Deep Strike</strong> · Skarbrand, Skullmaster and six Bloodcrushers{reserveGuo?' plus the GUO.':' · GUO on the table.'}</p>
+      <p>{caption}</p>
+      {!custodes&&step<2&&<p>{reserveGuo?'Keep the GUO off the board. Hide both sets of wings, then check the firing lanes from the likely gun positions. Aim for home and the natural before risking a third.':votannLayouts[which].table}</p>}
+      <h3>{second?'If '+opponent+' go first':'If you go first'}</h3>
+      <p>{turnAdvice}</p>
+      {step===2&&reserveGuo&&<p>Bring the GUO down behind the contested flank once the firing lane closes. Check all 130 mm of base and save a separate pocket for Skarbrand. The riders can wait for T3 if space is tight.</p>}
+      <h3 className="kin-red">Likely {opponent} moves</h3><p>{plan.enemy}</p>
+      <p className="kin-key">{step===0?(custodes?'Dashed green · GUO options within 7″':'Dashed line · 8″ from Nurglings'):step===1?'Green arrows · suggested first moves':'Gold ring · T2 pressure area. Check landing space separately. Bases show T1.'}　 Red arrows · likely pressure. Blue · home. Gold · natural. Green · centre. Grid · 2″.</p>
+      <div className="kin-grid">{Object.entries(names).map(([k,v])=>reserveGuo&&k==='G'?null:<span key={k}><b>{k}</b> {v}</span>)}</div>
+      <Link className="kin-open" href={openingUrl(layout,reserveGuo)}>Edit layout {letter} and check visibility →</Link>
+      <p className="kin-key">The planner restores your saved board. Deploy and T1 replace friendly positions. {custodes?'Use Enemy models to add the Allarus list.':which===2?'The planner shows C in portrait orientation.':''}</p>
     </article>
   </section>
  </>;

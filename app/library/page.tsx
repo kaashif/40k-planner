@@ -2,12 +2,13 @@ import Link from 'next/link';
 import VodReview from '../vod/VodReview';
 import '../vod/vod.css';
 const tools=[
+ ["/matchups/daemons-custodes/","Daemonic Incursion vs Custodes · Purge the Foe","Face Trajann and eight Allarus on A, B and C. Check GUO routes, charge screens and both turn orders with the 2,000-point army."],
  ["/matchups/daemons-votann/","Daemonic Incursion vs Votann · Priority Assets","Plan for Yaegir screens on all three layouts. Compare first and second turn, then move the 2,000-point army on the board."],
  ["/matchups/daemons-world-eaters/","Monster Mash vs World Eaters · Sweeping Engagement","Take and Hold vs Purge the Foe. Compare the predicted deployment with 41 game reviews, charge odds and the Bloodthirster sheet."],
  ["/film/","Chaos Daemons · Take and Hold film room","Match replays with labelled screenshots, tactical maps, unit tracking and event logs."],
- ["/matchups/custodes-purge/","Monster Mash vs Custodes · Hammer and Anvil","Take and Hold against Purge the Foe. Measure Layout A, compare profiles and plan the turn-two drops."],
+ ["/matchups/custodes-purge/","Earlier Monster Mash vs Custodes · Hammer and Anvil","Take and Hold against Purge the Foe. Measure Layout A, compare profiles and plan the turn-two drops."],
  ['/armies/daemonic-incursion/','Daemonic Incursion: lists and winning games','Exact recent tournament rosters, confirmed winning VODs, Monster Mash comparisons and rules reminders.'],
- ['/matchups/custodes/','Daemonic Incursion vs Custodes','Skullmaster roster, reserve timing, matchup rules and 11th-edition profiles for both armies.'],
+ ['/matchups/custodes/','Earlier Daemonic Incursion vs Custodes · Take and Hold mirror','Skullmaster roster, reserve timing, matchup rules and 11th-edition profiles for both armies.'],
  ['/matchups/drukhari/','Thousand Sons vs Seb’s Drukhari','PA vs Recon objectives, every unit and weapon, transport threats, detachments and tactics.'],
  ['/matchups/adeptus-mechanicus/','Thousand Sons vs Kastelans','Longways deployment diagrams, screens, AdMech rules, reserve denial and Robot threat ranges.'],
  ['/planner/','Deployment planner','Daemonic Incursion, Thousand Sons and Necrons. Move bases, check visibility including wings, and save plans.'],
