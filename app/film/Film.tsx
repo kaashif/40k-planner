@@ -21,6 +21,7 @@ function Top() {
   return (
     <header>
       <a href={link()}>◈ &nbsp; DAEMON FILM ROOM</a>
+      {!offline && <a href={prefix + "/film/daemonic-incursion/"}>Daemonic Incursion ↗</a>}
       {!offline && <a href={prefix + "/film/sources/"}>Video sources ↗</a>}
       <a href={offline ? link("plan") : prefix + "/matchups/daemons-custodes/"}>
         Custodes planner ↗
@@ -92,6 +93,8 @@ export function Library() {
       </div>
       <nav>
         {["Take and Hold", "Custodes", "Daemonic Incursion", "All"].map((v) => (
+          v === "Daemonic Incursion" && !offline ?
+          <a key={v} href={prefix + "/film/daemonic-incursion/"}>{v} ↗</a> :
           <button key={v} aria-pressed={filter === v} onClick={() => set(v)}>
             {v}
           </button>

@@ -58,6 +58,7 @@ export default function DaemonicIncursion() {
     <nav className="daemons-nav" aria-label="On this page">
       <Link href="/matchups/daemons-votann/">2,000 vs Votann</Link><Link href="/matchups/daemons-custodes/">2,000 vs Custodes</Link><Link href="/planner/">Interactive deployment</Link>
       <a href="#results">Tournament results</a><a href="#watch">Winning VODs</a><a href="#your-list">Your Monster Mash</a><a href="#rules">Rules reminders</a><a href="#sources">Sources</a>
+      <Link href="/film/daemonic-incursion/">All Incursion games ↗</Link>
     </nav>
 
     <section id="results">

@@ -7,7 +7,7 @@ export const metadata={title:'Daemons · Video sources | 40k Field Notes',descri
 
 export default function Page(){
   return <main className="evidence">
-    <nav><Link href="/film/">← Daemon film room</Link><Link href="/matchups/daemons-votann/">Votann</Link><Link href="/matchups/daemons-custodes/">Custodes</Link><Link href="/library/">All tools</Link></nav>
+    <nav><Link href="/film/">← Daemon film room</Link><Link href="/film/daemonic-incursion/">Daemonic Incursion games</Link><Link href="/matchups/daemons-votann/">Votann</Link><Link href="/matchups/daemons-custodes/">Custodes</Link><Link href="/library/">All tools</Link></nav>
     <header>
       <small>11TH EDITION　 /　 {sources.length} VIDEOS　 /　 {moments.length} MOMENTS</small>
       <h1>Deployment on film</h1>
