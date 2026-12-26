@@ -1,5 +1,6 @@
 'use client';
 
+import OnFilm from '../OnFilm';
 import {useState} from 'react';
 import {useSearchParams} from 'next/navigation';
 import Link from 'next/link';
@@ -26,7 +27,7 @@ export default function Guide({custodes=false}:{custodes?:boolean}){
  const opponent=custodes?'Custodes':'Votann';
  const layout=(custodes?purge:pair)+letter.toLowerCase();
  const turnAdvice = custodes
-   ? second ? 'Make him show the first charge lane. Keep a gap behind the screen so a consolidation cannot reach the monster.' : 'Take the safest central edge. Leave the second wave behind cover until he commits a walker or Trajann’s unit.'
+   ? second ? 'Check Calistus before relying on a screen. Deny landing space behind the front rank, and leave the GUO clear of a consolidation.' : 'Take the safest central edge. Leave the second wave behind cover until he commits a walker or Trajann’s unit.'
    : second ? 'Reserve 1CP. At the end of his T2 Movement phase, Rapid Ingress Skarbrand out of sight. He must survive shooting before he can move and threaten a charge on your T2.'
             : 'Your T2 comes first. Keep Skarbrand in reserve and save 1CP for Rapid Ingress at the end of his T2 Movement phase. That sets up your T3. Deep Strike on your T2 only if you need him immediately.';
  const units:Record<string,number[][]>=step===0?b.start:b.end;
@@ -79,7 +80,7 @@ export default function Guide({custodes=false}:{custodes?:boolean}){
       <h2>{plan.name}</h2>
       <p className="kin-reserves"><strong>{reserveGuo?'910':'625'} pts in Deep Strike</strong> · Skarbrand, Skullmaster and six Bloodcrushers{reserveGuo?' plus the GUO.':' · GUO on the table.'}</p>
       <p>{caption}</p>
-      {!custodes&&step<2&&<p>{reserveGuo?'Keep the GUO off the board. Hide both sets of wings, then check the firing lanes from the likely gun positions. Aim for home and the natural before risking a third.':votannLayouts[which].table}</p>}
+      {!custodes&&step<2&&<p>{reserveGuo?'Keep the GUO off the board. Hide both sets of wings, then check the firing lanes from the likely gun positions. Hold home and the natural, then use the mobile Hounds to contest their third if it changes the score.':votannLayouts[which].table}</p>}
       <h3>{second?'If '+opponent+' go first':'If you go first'}</h3>
       <p>{turnAdvice}</p>
       {step===2&&reserveGuo&&<p>Bring the GUO down behind the contested flank once the firing lane closes. Check all 130 mm of base and save a separate pocket for Skarbrand. The riders can wait for T3 if space is tight.</p>}
@@ -88,6 +89,7 @@ export default function Guide({custodes=false}:{custodes?:boolean}){
       <div className="kin-grid">{Object.entries(names).map(([k,v])=>reserveGuo&&k==='G'?null:<span key={k}><b>{k}</b> {v}</span>)}</div>
       <Link className="kin-open" href={openingUrl(layout,reserveGuo)}>Edit layout {letter} and check visibility →</Link>
       <p className="kin-key">The planner restores your saved board. Deploy and T1 replace friendly positions. {custodes?'Use Enemy models to add the Allarus list.':which===2?'The planner shows C in portrait orientation.':''}</p>
+      <OnFilm enemy={custodes?'custodes':'votann'} layout={which} step={step}/>
     </article>
   </section>
  </>;

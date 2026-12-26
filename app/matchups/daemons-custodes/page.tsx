@@ -15,7 +15,7 @@ export default function Page(){
     <nav><Link href="/library/">← All planners</Link><span>11TH EDITION　 /　 TAKE AND HOLD × PURGE THE FOE</span>
       <Link href="/matchups/daemons-votann/">vs Votann →</Link></nav>
     <h1>Chaos Daemons <i>vs</i> Adeptus Custodes</h1>
-    <p className="kin-lead">Hide the wings from the Caladius. Give the Great Unclean One two objectives to defend and make Trajann charge a screen first.</p>
+    <p className="kin-lead">Hide the wings from the Caladius. Give the Great Unclean One two objectives to defend and make Trajann work for a clean charge.</p>
     <Suspense fallback={<p>Loading layouts…</p>}><Guide custodes/></Suspense>
     <section className="kin-notes">
       <DaemonPriorities melee/>
@@ -26,11 +26,11 @@ export default function Page(){
       <div><small>YOUR SECOND WAVE　 /　 2,000 PTS</small><h2>Keep a route back in</h2>
         <p>Start with 1,375 points on the table. Hold Skarbrand and the Skullmaster’s six Bloodcrushers in Deep Strike. Check space for all seven cavalry bases before deciding which flank to reinforce.</p>
         <p>A centre is valuable at turn end, but an easy kill pays Purge. Use the Plaguebearers to force a charge that leaves his unit exposed. Keep the Bloodthirster close enough to punish it.</p>
-        <p>Before moving the home pack, check whether the Allarus can land behind your screen. Keep the Nurglings back if losing them would open that pocket.</p>
+        <p>Check <a href="https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/">Calistus</a> and where a readied unit could finish after moving through models. Close those gaps. If Sisters hold a flank alone, clear them and make an expensive unit turn back.</p>
       </div>
     </section>
     <footer><p>Green routes use the GUO’s 7″ move and 130 mm base. Check actual wall clearance, enemy positions and wing tips on the table. The diagrams use the December <a href="https://assets.warhammer-community.com/eng_09-12_warhammer40k_event_companion-nhuujbdwr1-bkjc4crzf4.pdf#page=12">Event Companion, pp. 12–14</a> and <a href="https://rapidingress.com/">Rapid Ingress</a> terrain.</p>
-      Previous studies · <Link href="/matchups/custodes-purge/">Monster Mash on A</Link> · <Link href="/matchups/custodes/">Take and Hold mirror</Link>
+      <Link href="/film/sources/#7xpsXo9Je58">Watch the Custodes counterplay lesson →</Link> · Previous studies · <Link href="/matchups/custodes-purge/">Monster Mash on A</Link> · <Link href="/matchups/custodes/">Take and Hold mirror</Link>
     </footer>
   </main>;
 }

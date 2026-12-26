@@ -5,6 +5,7 @@ const tools=[
  ["/matchups/daemons-custodes/","Daemonic Incursion vs Custodes · Purge the Foe","Face Trajann and eight Allarus on A, B and C. Check GUO routes, charge screens and both turn orders with the 2,000-point army."],
  ["/matchups/daemons-votann/","Daemonic Incursion vs Votann · Priority Assets","Plan for Yaegir screens on all three layouts. Compare first and second turn, then move the 2,000-point army on the board."],
  ["/matchups/daemons-world-eaters/","Monster Mash vs World Eaters · Sweeping Engagement","Take and Hold vs Purge the Foe. Compare the predicted deployment with 41 game reviews, charge odds and the Bloodthirster sheet."],
+ ["/film/sources/","Deployment on film · Art of War & Happy Krumping","Search 11th edition games and tactics by opponent, mission or unit. Watch each decision and see how it applies to Daemonic Incursion."],
  ["/film/","Chaos Daemons · Take and Hold film room","Match replays with labelled screenshots, tactical maps, unit tracking and event logs."],
  ["/matchups/custodes-purge/","Earlier Monster Mash vs Custodes · Hammer and Anvil","Take and Hold against Purge the Foe. Measure Layout A, compare profiles and plan the turn-two drops."],
  ['/armies/daemonic-incursion/','Daemonic Incursion: lists and winning games','Exact recent tournament rosters, confirmed winning VODs, Monster Mash comparisons and rules reminders.'],

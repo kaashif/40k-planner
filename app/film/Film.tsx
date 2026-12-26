@@ -21,7 +21,8 @@ function Top() {
   return (
     <header>
       <a href={link()}>◈ &nbsp; DAEMON FILM ROOM</a>
-      <a href={offline ? link("plan") : prefix + "/matchups/custodes-purge/"}>
+      {!offline && <a href={prefix + "/film/sources/"}>Video sources ↗</a>}
+      <a href={offline ? link("plan") : prefix + "/matchups/daemons-custodes/"}>
         Custodes planner ↗
       </a>
     </header>
@@ -117,6 +118,7 @@ export function Library() {
           </button>
         </p>
       )}
+      {!offline && <p><a href={prefix + '/film/sources/'}>Search Art of War and Happy Krumping →</a> · Daemons games, matchup lessons and deployment decisions by timestamp.</p>}
       <div className="fr-cards">
         {entries.map(([k, g]) => (
           <a key={k} href={link(k)}>

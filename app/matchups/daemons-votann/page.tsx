@@ -22,6 +22,7 @@ export default function Page(){
       </div>
       <div><small>THE MATCHUP　 /　 PUBLISHED EXAMPLES</small><h2>Expect six small squads</h2>
         <p><a href="https://listhammer.info/list/12a7419dbfb307d0c2">Brando McCready’s 4–1 Surrey list</a> used Hearthguard Covenant and Needgaârd Oathband. It had 30 Yaegirs, three Carriers, six Pioneers, 15 Hearthguard, 12 Thunderkyn and a Hekaton. This historical example anchors the predictions here. The actual opponent’s list is unknown.</p>
+        <p><Link href="/film/sources/#e-1qM2K3Bkg">Nanavati vs Siegler · eight decisions on film →</Link> Their game used Purge the Foe and a different Daemons detachment. Their turn-one Ingress does not transfer to this list.</p>
         <p>Each <a href="https://www.wahapedia.ru/wh40k11ed/factions/leagues-of-votann/Kapricus-Carrier">Carrier</a> can split a ten. One five starts aboard, the other can infiltrate. Watch for the 9″ Scout. <a href="https://www.wahapedia.ru/wh40k11ed/factions/leagues-of-votann/Hernkyn-Yaegirs">Unengaged Yaegirs</a> can move up to D6″ if you finish a move within 8″ in your Movement phase. They may step into your landing space. Check after every move.</p>
         <p>Against <a href="https://listhammer.info/list/97428671371e0391b5">Jim Allan’s 4–1 December variant</a>, expect 20 Yaegirs but two six-model beamer units. Choose Heavy fire and keep the Bloodthirster within 6″ of Be’lakor. Wreathed in Shadows only stops shots from beyond 18″.</p>
       </div>

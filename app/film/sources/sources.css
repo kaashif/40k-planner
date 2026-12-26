@@ -1,0 +1,29 @@
+.evidence{max-width:1180px;margin:auto;color:#e6eef5;width:92%;padding:20px 0 60px;line-height:1.5}
+.evidence nav,.e-ideas,.e-control{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.evidence nav{font:600 12px monospace;gap:16px;padding-bottom:15px;border-bottom:1px solid #384555}
+.evidence nav a:first-child{margin-right:auto}
+.evidence a{color:#ffd280}
+.evidence a:hover{text-decoration:underline}
+.evidence header{padding:28px 0 12px}
+.evidence h1,.evidence h2{font:700 clamp(34px,5vw,58px)/1.15 Georgia;margin:10px 0}
+.evidence h2{font-size:clamp(23px,3vw,32px)}
+.evidence small,.evidence .e-count,.evidence .e-method{font:600 12px/1.5 monospace;color:#a7bacb;letter-spacing:.025em}
+.evidence header p,.evidence section>p{max-width:90ch;margin:8px 0;color:#c8d5df}
+.evidence input,.evidence select,.evidence button{border:1px solid #465464;background:#182230;color:#e6eef5;border-radius:5px;font:inherit;padding:10px 12px;min-width:0}
+.evidence input{flex:1 1 310px}
+.evidence select,.evidence button{cursor:pointer}
+.evidence button{font-size:13px;padding:6px 11px}
+.evidence button[aria-pressed=true]{background:#ffcf80;color:#151a23}
+.evidence button:hover,.evidence :focus-visible{outline:2px solid #ffd280;outline-offset:2px}
+.e-ideas{margin:12px 0 20px;gap:8px}
+.evidence section,.evidence footer{border-top:1px solid #425366;margin-top:20px;padding:22px 0}
+.evidence article{display:grid;grid-template-columns:160px 1fr 1fr;gap:24px;padding:18px 14px;border-top:1px solid #304050;font-size:15px;scroll-margin-top:22px}
+.evidence article:target{background:#202c37;box-shadow:inset 3px 0 #ffcf80}
+.evidence article a{font:700 17px monospace}
+.evidence article h3{font-size:14px;margin-top:5px}
+.evidence article strong{color:#96e5c6;font-size:13px}
+.evidence article p{margin:5px 0;color:#d8e3ed}
+.evidence .e-method{margin-bottom:18px}
+.evidence footer{font-size:13px;color:#bccad5}
+@media(max-width:750px){.evidence nav{gap:10px}.evidence nav a:first-child{width:100%}.evidence input{flex:1 0 100%}.evidence select{flex:1 1 calc(50% - 4px);font-size:14px;padding:9px 4px}.e-control{gap:8px}.evidence article{grid-template-columns:1fr;gap:10px;padding:17px 7px}.evidence article h3{display:inline;margin-left:14px}.evidence section{padding-bottom:0}}
+.evidence .e-target{display:none}.evidence article:target .e-target{display:block;grid-column:1/-1}

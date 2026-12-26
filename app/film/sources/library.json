@@ -1,0 +1,412 @@
+[
+  {
+    "id": "e-1qM2K3Bkg",
+    "channel": "Art of War 40k",
+    "date": "2026-09-09",
+    "kind": "Game",
+    "title": "Chaos Daemons vs Leagues of Votann",
+    "context": "Nick Nanavati vs Richard Siegler · Blood Legion and Cavalcade of Chaos · Take and Hold vs Purge the Foe. Their mission differs from the planner’s, and their cavalry can use a special first-turn arrival.",
+    "members": true,
+    "notes": [
+      {
+        "at": 327,
+        "topic": "Deployment",
+        "observation": "Nanavati stacks six Bloodcrushers behind the central blocker, flanked by Be’lakor and Skarbrand. He spreads Hounds wide and reserves the Skullmaster’s unit.",
+        "application": "Hide the important bases first. Keep the home Hounds back and give the mobile pack a clear exit. Your only cavalry brick can start off board."
+      },
+      {
+        "at": 388,
+        "topic": "Scout blocking",
+        "observation": "Siegler has two infiltrating Yaegir fives, a Carrier on each flank and a Hekaton positioned for a disembarking grav unit.",
+        "application": "Put Nurglings across the Scout route that opens a firing angle into your natural. Test the disembark position as well as the hull."
+      },
+      {
+        "at": 695,
+        "topic": "Visibility",
+        "observation": "Nanavati declines to touch a footprint with a Crusher after discussing the Hekaton’s route and where the passengers can get out.",
+        "application": "Check the exposed tip of a base before counting its OC. Move the simulated shooter to its likely firing position and check the wings."
+      },
+      {
+        "at": 906,
+        "topic": "Landing space",
+        "observation": "Siegler describes moving Yaegirs just outside 8″ to push back the next arrival.",
+        "application": "Recheck both pockets at the end of enemy movement. One enemy five can deny a lot more ground than it occupies."
+      },
+      {
+        "at": 1147,
+        "topic": "Rapid Ingress",
+        "observation": "Siegler proposes pulling the fortress back to cover a possible Ingress landing. The players check Be’lakor’s protection.",
+        "application": "Test Skarbrand’s wings against the tank’s final position. Check the next move around the wall before spending CP."
+      },
+      {
+        "at": 1520,
+        "topic": "Rapid Ingress",
+        "observation": "Nanavati brings in unled cavalry on turn one with a Cavalcade-specific option and keeps the character unit back.",
+        "application": "Do not copy the turn-one timing into Daemonic Incursion. Save CP for a legal hidden arrival after the opponent moves."
+      },
+      {
+        "at": 1691,
+        "topic": "Move order",
+        "observation": "At the start of the second Daemon turn, a possible Yaegir reaction prompts Nanavati to change which Crushers he moves first.",
+        "application": "Secure the indispensable lane before the optional move that can trigger a reaction. Recheck the gap after every move."
+      },
+      {
+        "at": 8880,
+        "topic": "Trading",
+        "observation": "In review the players question spending Be’lakor on two screens when a cheaper dog pack could do the job.",
+        "application": "Use Flamers or the second Hounds for the first five where possible. Keep the monsters for a gun platform or a decisive point."
+      }
+    ],
+    "evidence": "Sampled frames and spoken commentary via captions",
+    "edition": 11
+  },
+  {
+    "id": "KcXMDNWKEfs",
+    "channel": "Art of War 40k",
+    "date": "2026-09-02",
+    "kind": "Game",
+    "title": "Chaos Daemons vs Grey Knights",
+    "context": "Michael Mann · Daemonic Incursion · Take and Hold vs Priority Assets. Two Plaguebearer units and twelve Bloodcrushers give him more redundancy.",
+    "members": true,
+    "notes": [
+      {
+        "at": 242,
+        "topic": "Home and natural",
+        "observation": "Mann describes Hounds protecting a home point claimed by Plaguebearers, with a second infantry unit aimed at the expansion.",
+        "application": "Your Hounds 1 cover home. Put the only Plaguebearers where they can walk onto the natural or screen the centre."
+      },
+      {
+        "at": 266,
+        "topic": "Reserves",
+        "observation": "Mann has both Crusher units and a Rendmaster off board. He describes different entry plans for the two cavalry threats.",
+        "application": "Before the first drop, measure a pocket for all seven cavalry models and a separate one for Skarbrand. Decide which arrival needs CP."
+      },
+      {
+        "at": 9188,
+        "topic": "Trading",
+        "observation": "In the debrief Mann describes spending cavalry repeatedly to preserve mobile Greater Daemons.",
+        "application": "With only one led brick, demand a real return. Check which enemy unit can kill your Greater Daemons before committing the riders."
+      }
+    ],
+    "evidence": "Sampled frames and spoken commentary via captions",
+    "edition": 11
+  },
+  {
+    "id": "GCvjuyOvmQs",
+    "channel": "Art of War 40k",
+    "date": "2026-12-02",
+    "kind": "Game",
+    "title": "Chaos Daemons vs Imperial Knights",
+    "context": "Michael Mann vs Brian Jones · Daemonic Incursion · Take and Hold vs Priority Assets. The existing detailed review covers this same broadcast.",
+    "members": true,
+    "notes": [
+      {
+        "at": 965,
+        "topic": "Screening",
+        "observation": "The Beasts work on scoring while Plaguebearers move toward the near central ruin. The large models are still clustered behind them.",
+        "application": "Stage a screen that can score. Avoid committing a winged attacker to a task the infantry can finish."
+      },
+      {
+        "at": 1160,
+        "topic": "Visibility",
+        "observation": "Mann has adjusted his Lord of Change back after checking its distance to Be’lakor. The GUO is beside the diagonal wall.",
+        "application": "After moving the first monster, check the second from its actual final position. Measure the protective aura separately from visibility."
+      },
+      {
+        "at": 4420,
+        "topic": "Failed charge",
+        "observation": "Skarbrand remains by the ruin while Be’lakor reaches the Castellan. The earlier plan relied on a short reinforcement charge.",
+        "application": "Map a failed charge as well as a successful one. Prefer hidden Ingress when a normal move next turn gives another angle."
+      }
+    ],
+    "review": "war",
+    "evidence": "Frames and the existing film-room review",
+    "edition": 11
+  },
+  {
+    "id": "sfR1nvb9VH8",
+    "channel": "Art of War 40k",
+    "date": "2026-11-25",
+    "kind": "Game",
+    "title": "T’au Empire vs Chaos Daemons",
+    "context": "Richard Siegler vs Nick Nanavati · Plague Legion and Warptide · Reconnaissance vs Take and Hold. The defensive buffs differ from Daemonic Incursion.",
+    "members": true,
+    "notes": [
+      {
+        "at": 380,
+        "topic": "GUO placement",
+        "observation": "Nanavati reserves a Plaguebearer package and starts the GUO behind a wall with Rotigus on a flank. His plan combines a physical blocker with a protective aura.",
+        "application": "Treat this as a test for an exception. Start your GUO in reserve against serious guns unless the wall, protection and follow-up route actually work."
+      },
+      {
+        "at": 411,
+        "topic": "Screening",
+        "observation": "Nanavati puts an unled infantry unit forward and a led unit behind it.",
+        "application": "Screen first contact with Plaguebearers and keep the path behind them clear for a monster to countercharge."
+      },
+      {
+        "at": 1762,
+        "topic": "Landing space",
+        "observation": "The T’au player gives up a possible shot to occupy more space against Ingress.",
+        "application": "Check the cheap outlying model before choosing an arrival. It may matter more to your landing than the largest gun."
+      }
+    ],
+    "evidence": "Sampled frames and spoken commentary via captions",
+    "edition": 11
+  },
+  {
+    "id": "5kCySHP8VJo",
+    "channel": "Art of War 40k",
+    "date": "2026-08-05",
+    "kind": "Game",
+    "title": "Chaos Daemons vs T’au Empire",
+    "context": "Nick Nanavati vs Richard Siegler · Legion of Excess into Kroot Hunting Pack and Experimental Prototype Cadre · Priority Assets vs Take and Hold.",
+    "members": true,
+    "notes": [
+      {
+        "at": 374,
+        "topic": "Scout blocking",
+        "observation": "Siegler uses infiltrators for objectives and screening. The Daemons are set back, leaving room for Rampagers to Scout while making a first-turn charge long.",
+        "application": "Hiding can give up space. Block the Scout move that changes who reaches the natural, even when the rest of the deployment stays deep."
+      },
+      {
+        "at": 9831,
+        "topic": "Commitment",
+        "observation": "The postgame discussion questions holding back on the attack turn against Kroot because of expectations about T’au shooting.",
+        "application": "Count the guns with a real lane and the units that can countercharge. A Kroot screen and a heavy gun line demand different reserve decisions."
+      }
+    ],
+    "evidence": "Sampled frames and spoken commentary via captions",
+    "edition": 11
+  },
+  {
+    "id": "ewEa3w34Ng8",
+    "channel": "Art of War 40k",
+    "date": "2026-08-12",
+    "kind": "Game",
+    "title": "Chaos Daemons vs Astra Militarum",
+    "context": "Jack Harpster vs Tucker · Plague Legion and Warptide · Take and Hold mirror. The Daemons have multiple led infantry units.",
+    "members": true,
+    "notes": [
+      {
+        "at": 345,
+        "topic": "Natural or centre",
+        "observation": "Harpster redirects his toughest Plaguebearer unit from its usual expansion job toward the more contested centre. Another squad still covers the expansion.",
+        "application": "Choose the threatened point for your single unit. If that is centre, only send Flamers to the natural when they have cover and enough support."
+      },
+      {
+        "at": 2445,
+        "topic": "Counterfire",
+        "observation": "Guard consider reserve threats and line up the front unit so two Russes can respond to a Plaguebearer charge.",
+        "application": "Before charging chaff, check where the survivors will stand in the next shooting phase. Stay on the point if the trade opens the way to a monster."
+      }
+    ],
+    "evidence": "Sampled frames and spoken commentary via captions",
+    "edition": 11
+  },
+  {
+    "id": "z7hPcfa2R_w",
+    "channel": "Art of War 40k",
+    "date": "2026-10-28",
+    "kind": "Game",
+    "title": "Drukhari vs Chaos Daemons",
+    "context": "Skari vs Nick Nanavati · Plague Legion and Warptide · Priority Assets vs Take and Hold. Fifty Plaguebearers change how much of the board the army can cover.",
+    "members": true,
+    "notes": [
+      {
+        "at": 302,
+        "topic": "Screening",
+        "observation": "Nanavati starts everything on the board and describes two Hound packs as a threat to an open flank.",
+        "application": "Leaving a mobile pack uncommitted can force the opponent to screen. The other pack still has a job on home."
+      },
+      {
+        "at": 427,
+        "topic": "Backfield",
+        "observation": "Skari points out the Reavers guarding his rear against the Hounds.",
+        "application": "When the opponent spends real resources screening, count what has been pulled away from centre before going after the back line."
+      },
+      {
+        "at": 12168,
+        "topic": "Patience",
+        "observation": "In the review Skari says he would have held the Scourges longer and body-blocked later.",
+        "application": "Plan for the opponent who waits. Stage behind a second blocker and make them choose between keeping the gun unit safe and contesting."
+      }
+    ],
+    "evidence": "Sampled frames and spoken commentary via captions",
+    "edition": 11
+  },
+  {
+    "id": "C09fynLNYrA",
+    "channel": "Art of War 40k",
+    "date": "2026-12-24",
+    "kind": "Special",
+    "title": "Chaos Daemons vs Orks · holiday special",
+    "context": "Michael and Garrett · custom holiday scenario with additional forces and objectives. Excluded from competitive recommendations.",
+    "members": false,
+    "notes": [
+      {
+        "at": 551,
+        "topic": "Scenario",
+        "observation": "The opening overhead shows the gift markers and decorated terrain. The game has its own holiday mission rules.",
+        "application": "Use the game as a visual comparison only. Its objective and reinforcement incentives do not support a matched-play deployment choice."
+      }
+    ],
+    "evidence": "Sampled frames and chapter headings",
+    "edition": 11
+  },
+  {
+    "id": "7xpsXo9Je58",
+    "channel": "Art of War 40k",
+    "date": "2026-11-30",
+    "kind": "Tactics",
+    "title": "Know Thy Enemy · Adeptus Custodes",
+    "context": "Art of War tabletop demonstration against Chaos Space Marines. The example has more walkers than the planner’s Custodes list. Check detachment and available CP before assuming any optional move.",
+    "members": true,
+    "notes": [
+      {
+        "at": 714,
+        "topic": "Custodes staging",
+        "observation": "Sisters occupy a sheltered position. The smaller Dreadnoughts tuck into gaps from which they can reach centre without offering an easy trade.",
+        "application": "Check for the Achillus behind a short wall even if the Telemon cannot fit there. Measure its response to a charge on the Sisters."
+      },
+      {
+        "at": 907,
+        "topic": "Wall routes",
+        "observation": "The presenter demonstrates an optional Dreadnought move through terrain and contrasts it with walking around.",
+        "application": "Ask which movement options are live. Measure the shortest eligible route to the GUO before relying on a wall."
+      },
+      {
+        "at": 990,
+        "topic": "Allarus",
+        "observation": "The lesson considers Allarus Terminators returning to reserve and threatening another area later.",
+        "application": "Leave a legal screen on home after the first arrival. Check whether the pair can return before walking the Hounds away."
+      },
+      {
+        "at": 1176,
+        "topic": "Countercharge",
+        "observation": "In the demonstration Sisters claim a point and the Telemon offers a charge with other walkers ready to collapse. Trajann can lead the next push.",
+        "application": "Price in the second combat. If the Achillus and Trajann can reach the same fight, contest with Plaguebearers and send a cheap unit wide."
+      },
+      {
+        "at": 1253,
+        "topic": "Split the defence",
+        "observation": "The counterplay section suggests contesting cheaply, removing Sisters and forcing a low-activation army to divide its response.",
+        "application": "Use the natural to threaten one Sister unit with Flamers. Keep the GUO able to pivot while making the opposing walkers choose between two points."
+      },
+      {
+        "at": 1330,
+        "topic": "Charge selection",
+        "observation": "The speaker checks which Custodes units are still readied before valuing the melee trade.",
+        "application": "Before sending Skarbrand or the Bloodthirster, check the target’s remaining ka’tah and the intervention lane. Recalculate if the trade depends on average damage."
+      },
+      {
+        "at": 1482,
+        "topic": "Battle-shock",
+        "observation": "The presenter highlights how losing access to a key stratagem can hurt even an army with strong Leadership.",
+        "application": "Check the result before declaring the expensive charge. Force the test where possible, but retain a plan for a pass."
+      }
+    ],
+    "evidence": "Board demonstration, chapter markers and locally transcribed commentary",
+    "edition": 11
+  },
+  {
+    "id": "aEP6YRN77Vo",
+    "channel": "Happy Krumping",
+    "date": "2026-07-02",
+    "kind": "Tactics",
+    "title": "Dispositions and army construction",
+    "context": "Early 11th edition mission analysis. Check the current mission card before applying a scoring example.",
+    "members": false,
+    "notes": [
+      {
+        "at": 999,
+        "topic": "Priority Assets",
+        "observation": "Happy Krumping identifies Priority Assets as a difficult pairing for Take and Hold because the opponent can reach three without winning every central fight.",
+        "application": "Home and natural are a base. Choose the third objective you can contest before the next scoring check, even in the heavy-fire plan."
+      },
+      {
+        "at": 1010,
+        "topic": "Contest the middle",
+        "observation": "He explains why contesting the centre matters more than passively holding the safe side against Priority Assets.",
+        "application": "When a small Votann team is about to secure their third, compare denying it with sending a monster onto a different objective."
+      }
+    ],
+    "evidence": "Sampled frames and spoken commentary via captions",
+    "edition": 11
+  },
+  {
+    "id": "vPnYI4JFKVY",
+    "channel": "Happy Krumping",
+    "date": "2026-12-17",
+    "kind": "Tactics",
+    "title": "Purge the Foe after the December changes",
+    "context": "Happy Krumping compares scoring incentives across pairings. His matchup estimates are opinions before army and terrain effects.",
+    "members": false,
+    "notes": [
+      {
+        "at": 604,
+        "topic": "Mission choice",
+        "observation": "He rates Take and Hold more favourably into Purge than into Priority Assets.",
+        "application": "Against Custodes, score the central edge you can protect. Against Votann, identify the point their third unit wants and plan a denial."
+      },
+      {
+        "at": 673,
+        "topic": "Purge the Foe",
+        "observation": "He describes Take and Hold as one of the harder scoring opponents for Purge in this pack.",
+        "application": "Make the opponent commit to shift you. Avoid presenting a cheap, isolated unit to a Purge player for little scoring return."
+      }
+    ],
+    "evidence": "Sampled frames and spoken commentary via captions",
+    "edition": 11
+  },
+  {
+    "id": "uXHvq5RbKJg",
+    "channel": "Happy Krumping",
+    "date": "2026-09-25",
+    "kind": "Tactics",
+    "title": "What changed for Custodes in 11th",
+    "context": "Happy Krumping evaluates the Custodes rules preview. Check the current detachment, readied state and stratagems at the table.",
+    "members": false,
+    "notes": [
+      {
+        "at": 252,
+        "topic": "Calistus",
+        "observation": "The movement example shows why a readied Custodes unit with Calistus can pass through a first screen on a normal move, Advance or Fall Back.",
+        "application": "Check the legal end positions behind the Plaguebearers. Fill the space where a base would have to stop, then check the remaining charge. This movement ability alone does not grant an Advance and charge."
+      },
+      {
+        "at": 853,
+        "topic": "Trajann",
+        "observation": "The discussion separates Trajann’s support for nearby eligible models from the vehicles and monsters excluded in the preview.",
+        "application": "Draw the support area around Trajann’s trio and measure to the other Allarus. Check each walker on its own datasheet."
+      }
+    ],
+    "evidence": "Sampled frames and spoken commentary via captions",
+    "edition": 11
+  },
+  {
+    "id": "853mA5v-4F0",
+    "channel": "Art of War 40k",
+    "date": "2026-10-20",
+    "kind": "Tactics",
+    "title": "Daemons list concepts after the dataslate",
+    "context": "Nick Nanavati compares builds across detachments. The October slides reflect the points and options available at the time.",
+    "members": true,
+    "notes": [
+      {
+        "at": 82,
+        "topic": "Plague Legion",
+        "observation": "The first example has multiple led Plaguebearer units, two large Nurgle models and two Hound packs.",
+        "application": "When borrowing a plan from a mass infantry list, count the layers. One Plaguebearer unit cannot independently hold two flanks."
+      },
+      {
+        "at": 376,
+        "topic": "Daemonic Incursion",
+        "observation": "The Incursion example shows Be’lakor, the GUO, a Lord of Change, two six-model Crusher units and one Hound pack.",
+        "application": "This example has twice your cavalry. Plan for your Skullmaster unit to arrive as a single threat and retain the mobile Hounds as a second way to contest."
+      }
+    ],
+    "evidence": "List slides at the linked times",
+    "edition": 11
+  }
+]

@@ -25,3 +25,7 @@
 .kin-score{margin:24px 0;padding-bottom:12px;border-bottom:1px solid #384657}
 .kin-score p{max-width:90ch}
 @media(max-width:480px){.kin-switch{gap:8px}.kin-switch button{padding:8px 10px}.kin .kin-lead{font-size:15px}}
+
+.kin .kin-film{border-top:1px solid #435064;margin:18px 0 0;padding-top:13px;font-size:13px;color:#b8c6d6}
+.kin .kin-film strong{color:#97eace}
+.kin .kin-film p{margin:.4em 0}

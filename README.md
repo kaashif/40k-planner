@@ -18,6 +18,10 @@ Use these starting priorities when adding a matchup for the [2,000-point army](a
 
 The [Votann openings](app/matchups/daemons-votann) and [Custodes openings](app/matchups/daemons-custodes) share their deployment and first-move coordinates with the editor. Votann’s heavy-fire variant uses a separate browser save.
 
+## Video sources for deployment advice
+
+Search the [11th edition source notes](docs/40k-sources.md) with `node scripts/40k-sources.mjs Votann --json` or open [Deployment on film](https://kaashif.github.io/40k-planner/film/sources/). Each result links a specific moment and separates recorded evidence from suggestions for the current list.
+
 ## VOD analysis
 
 The [implementation plan](docs/vod-analysis-plan.md) records scope, evidence standards and progress. Checkpoint data and frame provenance live under `public/vod/`, with one directory per game. `game.json` records the published sequence, reviewed timestamps, roster sources and tracking limitations. Only selected commentary stills are committed; raw frames and captions stay in ignored `.cache/`. No complete videos, credentials or signed media URLs are published. Intervening-frame review recovered Fowler–Power turn-one coverage before the index timestamp; its changing camera angles are normalized to one map orientation. Terroxer’s final result comes from the match index, not the earlier live score on the last published frame.
