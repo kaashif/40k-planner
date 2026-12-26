@@ -8,7 +8,7 @@ export function validatePlan(value:unknown):PlanFile{
  if(!value||typeof value!=='object')throw new Error('Expected a deployment plan object.');
  const p=value as PlanFile;
  if(p.schemaVersion!==1||typeof p.name!=='string'||typeof p.layoutId!=='string'||!Array.isArray(p.markers))throw new Error('Unsupported deployment plan.');
- if(p.armyId&&!['necrons','thousand-sons'].includes(p.armyId))throw new Error('Unknown army in deployment plan.');
+ if(p.armyId&&!['necrons','thousand-sons','daemons'].includes(p.armyId))throw new Error('Unknown army in deployment plan.');
  if(p.deepStrikeMarkers!==undefined&&!Array.isArray(p.deepStrikeMarkers))throw new Error('Invalid reserve list.');
  const ids=new Set<number>();
  for(const m of [...p.markers,...(p.deepStrikeMarkers??[])]){
@@ -17,6 +17,10 @@ export function validatePlan(value:unknown):PlanFile{
   if(m.scoutInches!==undefined&&(!Number.isFinite(m.scoutInches)||m.scoutInches<0||m.scoutInches>100))throw new Error('Invalid Scout value.');
   if(m.shape!==undefined&&m.shape!=='hull')throw new Error('Invalid model shape.');
   if(m.ruleTags!==undefined&&(!Array.isArray(m.ruleTags)||m.ruleTags.some(t=>typeof t!=='string')))throw new Error('Invalid rule tags.');
+  if(m.wings!==undefined){
+   const w=m.wings;
+   if(!w||![w.span,w.depth,w.angle].every(Number.isFinite)||w.span<1||w.span>600||w.depth<1||w.depth>300||Math.abs(w.angle)>180)throw new Error('Invalid wing dimensions or angle.');
+  }
   ids.add(m.id);
  }
  if(p.markupPaths!==undefined){if(!Array.isArray(p.markupPaths))throw new Error('Invalid markup.');for(const path of p.markupPaths){if(!path||!Number.isInteger(path.id)||typeof path.color!=='string'||path.kind!==undefined&&path.kind!=='arrow'||!Array.isArray(path.points)||path.kind==='arrow'&&(path.points.length<1||path.points.length>2)||path.points.some(point=>!point||!Number.isFinite(point.x)||!Number.isFinite(point.y)))throw new Error('Invalid markup path.');}}

@@ -14,13 +14,13 @@ function subscribeToLocalSaves(callback: () => void) {
 }
 
 function localSaveSnapshot() {
-  return ['necrons','thousand-sons'].flatMap(army => layoutsData.layouts
-    .filter(layout => localStorage.getItem(army === 'necrons' ? `deployment-planner:v2:${layout.id}` : `deployment-planner:v3:thousand-sons:${layout.id}`) !== null)
+  return ['necrons','thousand-sons','daemons'].flatMap(army => layoutsData.layouts
+    .filter(layout => localStorage.getItem(army === 'necrons' ? `deployment-planner:v2:${layout.id}` : `deployment-planner:v3:${army}:${layout.id}`) !== null)
     .map(({id}) => `${army}:${id}`)).join(',');
 }
 
 export default function PlanLibrary() {
-  const [army,setArmy] = useState('thousand-sons');
+  const [army,setArmy] = useState('daemons');
   const savedSnapshot = useSyncExternalStore(subscribeToLocalSaves, localSaveSnapshot, () => '');
   const savedLayouts = useMemo(() => new Set(savedSnapshot.split(',').filter(s=>s.startsWith(`${army}:`)).map(s=>s.slice(army.length+1))), [savedSnapshot,army]);
   const plannedLayouts = useMemo(() => new Map((army==='necrons'?deploymentPlans.plans:[]).map((plan) => [plan.layoutId, plan])), [army]);
@@ -44,7 +44,7 @@ export default function PlanLibrary() {
         </div>
       </header>
       <NamedPlanLinks/>
-      <label>Army <select aria-label="Army" value={army} onChange={e=>setArmy(e.target.value)}><option value="thousand-sons">Somehow...Magnus returned</option><option value="necrons">Brighton Necrons</option></select></label>
+      <label>Army <select aria-label="Army" value={army} onChange={e=>setArmy(e.target.value)}><option value="daemons">Daemonic Incursion · 2,000</option><option value="thousand-sons">Somehow...Magnus returned</option><option value="necrons">Brighton Necrons</option></select></label>
       <div className="plan-library-summary">
         <strong>{plannedLayouts.size} bundled plans</strong>
         <span>{savedLayouts.size} layouts saved locally</span>
@@ -64,7 +64,7 @@ export default function PlanLibrary() {
                       src={bundled ? `${basePath}/reference/11th-edition/plans/${bundled.preview}` : `${basePath}/reference/11th-edition/maps/layout-${page}.jpg`}
                       alt=""
                     />
-                    <span><strong>Layout {layout.layout}</strong><small>{bundled ? 'Bundled plan' : saved ? 'Local plan' : 'Not planned yet'}</small></span>
+                    <span><strong>Layout {layout.layout}</strong><small>{saved ? 'Local plan' : bundled || (army==='daemons' && layout.id.startsWith('take-and-hold-vs-priority-assets-')) ? 'Bundled plan' : 'Not planned yet'}</small></span>
                   </Link>
                 );
               })}

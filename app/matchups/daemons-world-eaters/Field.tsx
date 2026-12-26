@@ -47,6 +47,8 @@ export default function Field() {
     <main className="weField">
       <header>
         <Link href="/library/">← ALL PLANNERS</Link>
+        <Link href="/matchups/daemons-votann/">DAEMONS vs VOTANN ↗</Link>
+        <Link href="/planner/">DEPLOYMENT PLANNER ↗</Link>
         <a href="/battleplan.html" target="_top">BATTLEPLAN INDEX ↗</a>
         <span>11TH EDITION　 /　 LAYOUT C　 /　 60 × 44″</span>
       </header>

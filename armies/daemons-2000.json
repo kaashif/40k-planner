@@ -1,0 +1,148 @@
+{
+  "id": "daemons",
+  "name": "Daemonic Incursion · 2,000",
+  "faction": "Chaos Daemons",
+  "pointsLimit": 2000,
+  "edition": 11,
+  "detachment": "Daemonic Incursion",
+  "forceDisposition": "Take and Hold",
+  "units": [
+    {
+      "id": "cd-g",
+      "label": "G",
+      "name": "Great Unclean One · Endless Gift",
+      "points": 285,
+      "models": 1,
+      "baseMm": 130,
+      "movementInches": 7,
+      "source": "https://wahapedia.ru/wh40k11ed/factions/chaos-daemons/Great-Unclean-One"
+    },
+    {
+      "id": "cd-k",
+      "label": "K",
+      "name": "Skarbrand",
+      "points": 330,
+      "models": 1,
+      "baseMm": 100,
+      "movementInches": 10,
+      "defaultDeepStrike": true,
+      "ruleTags": [
+        "advance-charge"
+      ],
+      "wings": {
+        "span": 140,
+        "depth": 42,
+        "angle": 0
+      },
+      "source": "https://wahapedia.ru/wh40k11ed/factions/chaos-daemons/Skarbrand"
+    },
+    {
+      "id": "cd-b",
+      "label": "B",
+      "name": "Be’lakor",
+      "points": 390,
+      "models": 1,
+      "baseMm": 100,
+      "movementInches": 12,
+      "wings": {
+        "span": 216,
+        "depth": 54,
+        "angle": 0
+      },
+      "source": "https://wahapedia.ru/wh40k11ed/factions/chaos-daemons/Be-lakor"
+    },
+    {
+      "id": "cd-t",
+      "label": "T",
+      "name": "Bloodthirster · A’rgath",
+      "points": 330,
+      "models": 1,
+      "baseMm": 120,
+      "movementInches": 12,
+      "heightMm": 92,
+      "wings": {
+        "span": 229,
+        "depth": 60,
+        "angle": 0
+      },
+      "source": "https://wahapedia.ru/wh40k11ed/factions/chaos-daemons/Bloodthirster"
+    },
+    {
+      "id": "cd-j",
+      "label": "J",
+      "name": "Bloodcrushers",
+      "points": 210,
+      "models": 6,
+      "baseMm": 90,
+      "movementInches": 10,
+      "heightMm": 52.5,
+      "defaultDeepStrike": true,
+      "source": "https://wahapedia.ru/wh40k11ed/factions/chaos-daemons/Bloodcrushers"
+    },
+    {
+      "id": "cd-l",
+      "label": "L",
+      "name": "Skullmaster",
+      "points": 85,
+      "models": 1,
+      "baseMm": 90,
+      "movementInches": 10,
+      "heightMm": 52.5,
+      "attachedTo": "cd-j",
+      "defaultDeepStrike": true,
+      "source": "https://wahapedia.ru/wh40k11ed/factions/chaos-daemons/Skullmaster"
+    },
+    {
+      "id": "cd-p",
+      "label": "P",
+      "name": "Plaguebearers",
+      "points": 105,
+      "models": 10,
+      "baseMm": 32,
+      "movementInches": 5,
+      "source": "https://wahapedia.ru/wh40k11ed/factions/chaos-daemons/Plaguebearers"
+    },
+    {
+      "id": "cd-n",
+      "label": "N",
+      "name": "Nurglings",
+      "points": 40,
+      "models": 3,
+      "baseMm": 40,
+      "movementInches": 5,
+      "source": "https://wahapedia.ru/wh40k11ed/factions/chaos-daemons/Nurglings"
+    },
+    {
+      "id": "cd-h",
+      "label": "H",
+      "name": "Flesh Hounds · home",
+      "points": 80,
+      "models": 5,
+      "baseMm": 35.5,
+      "movementInches": 12,
+      "heightMm": 60,
+      "source": "https://wahapedia.ru/wh40k11ed/factions/chaos-daemons/Flesh-Hounds"
+    },
+    {
+      "id": "cd-r",
+      "label": "R",
+      "name": "Flesh Hounds · mobile",
+      "points": 80,
+      "models": 5,
+      "baseMm": 35.5,
+      "movementInches": 12,
+      "heightMm": 60,
+      "source": "https://wahapedia.ru/wh40k11ed/factions/chaos-daemons/Flesh-Hounds"
+    },
+    {
+      "id": "cd-f",
+      "label": "F",
+      "name": "Flamers",
+      "points": 65,
+      "models": 3,
+      "baseMm": 32,
+      "movementInches": 9,
+      "source": "https://wahapedia.ru/wh40k11ed/factions/chaos-daemons/Flamers"
+    }
+  ]
+}

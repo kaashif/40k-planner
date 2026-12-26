@@ -2,6 +2,7 @@ import Link from 'next/link';
 import VodReview from '../vod/VodReview';
 import '../vod/vod.css';
 const tools=[
+ ["/matchups/daemons-votann/","Daemonic Incursion vs Votann · Priority Assets","Plan for Yaegir screens on all three layouts. Compare first and second turn, then move the 2,000-point army on the board."],
  ["/matchups/daemons-world-eaters/","Monster Mash vs World Eaters · Sweeping Engagement","Take and Hold vs Purge the Foe. Compare the predicted deployment with 41 game reviews, charge odds and the Bloodthirster sheet."],
  ["/film/","Chaos Daemons · Take and Hold film room","Match replays with labelled screenshots, tactical maps, unit tracking and event logs."],
  ["/matchups/custodes-purge/","Monster Mash vs Custodes · Hammer and Anvil","Take and Hold against Purge the Foe. Measure Layout A, compare profiles and plan the turn-two drops."],
@@ -9,7 +10,7 @@ const tools=[
  ['/matchups/custodes/','Daemonic Incursion vs Custodes','Skullmaster roster, reserve timing, matchup rules and 11th-edition profiles for both armies.'],
  ['/matchups/drukhari/','Thousand Sons vs Seb’s Drukhari','PA vs Recon objectives, every unit and weapon, transport threats, detachments and tactics.'],
  ['/matchups/adeptus-mechanicus/','Thousand Sons vs Kastelans','Longways deployment diagrams, screens, AdMech rules, reserve denial and Robot threat ranges.'],
- ['/planner/','Deployment planner','Your Thousand Sons roster, measured bases, enemy models, named saves and threat rings.'],
+ ['/planner/','Deployment planner','Daemonic Incursion, Thousand Sons and Necrons. Move bases, check visibility including wings, and save plans.'],
  ['/threat-ranges/','Threat range calculator','Compare movement, Scout, Advance and charge scenarios, with charge odds.'],
  ['/plans/','Saved deployment plans','Reopen named plans and browse saved boards by army and terrain layout.'],
  ['/missions/','Missions and terrain','Choose a force-disposition matchup and inspect its three terrain layouts.'],

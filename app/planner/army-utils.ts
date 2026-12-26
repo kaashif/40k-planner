@@ -1,5 +1,5 @@
 import type { PlannerMarker } from './planner-utils';
-export type ArmyUnit={id:string;label:string;name:string;points:number;models:number;baseMm:number;movementInches:number;attachedTo?:string;source?:string;defaultDeepStrike?:boolean};
+export type ArmyUnit={id:string;label:string;name:string;points:number;models:number;baseMm:number;heightMm?:number;wings?:PlannerMarker['wings'];ruleTags?:string[];movementInches:number;attachedTo?:string;source?:string;defaultDeepStrike?:boolean};
 export type Army={name:string;faction:string;pointsLimit:number;units:ArmyUnit[]};
 export function rosterUnitId(marker:PlannerMarker,army:Army){
  if(marker.rosterUnitId)return army.units.find(u=>u.id===marker.rosterUnitId)?.id;
@@ -12,10 +12,11 @@ export function stageArmy(army:Army,side:'blue'|'red'='blue'){
  const groups=[...new Set(army.units.map(u=>u.attachedTo??u.id))];
  groups.forEach((group,index)=>{
   const units=army.units.filter(u=>(u.attachedTo??u.id)===group);
-  const spacing=Math.max(2.2,...units.map(u=>u.baseMm/25.4+.65));
+  const spacing=Math.max(2.2,...units.map(u=>Math.max(u.baseMm,u.heightMm??0)/25.4+.65));
   let model=0;
   for(const unit of units)for(let i=0;i<unit.models;i++){
-   const marker:PlannerMarker={id:id++,x:(6+(index%3)*13+(model%3)*spacing)/44,y:(7+Math.floor(index/3)*13+Math.floor(model/3)*spacing)/60,widthMm:unit.baseMm,heightMm:unit.baseMm,label:unit.name,unitId:group,rosterUnitId:unit.id,side,moveInches:unit.movementInches};
+   const marker:PlannerMarker={id:id++,x:(6+(index%3)*13+(model%3)*spacing)/44,y:(7+Math.floor(index/3)*13+Math.floor(model/3)*spacing)/60,widthMm:unit.baseMm,heightMm:unit.heightMm??unit.baseMm,label:unit.name,unitId:group,rosterUnitId:unit.id,side,moveInches:unit.movementInches,
+    ...(unit.wings && {wings:{...unit.wings}}), ...(unit.ruleTags && {ruleTags:unit.ruleTags})};
    (units.some(u=>u.defaultDeepStrike)?deepStrikeMarkers:markers).push(marker);model++;
   }
  });

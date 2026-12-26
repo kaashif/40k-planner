@@ -2,7 +2,9 @@ export const TABLE_WIDTH = 44;
 export const TABLE_HEIGHT = 60;
 export const MM_PER_INCH = 25.4;
 
+export type Wings = { span: number; depth: number; angle: number };
 export type PlannerMarker = {
+  wings?: Wings;
   id: number;
   x: number;
   y: number;

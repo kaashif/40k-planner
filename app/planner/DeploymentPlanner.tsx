@@ -4,17 +4,21 @@ import Link from 'next/link';
 import { PointerEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import layoutsData from '../../public/reference/11th-edition/data/event-layouts.json';
+import daemons from '../../armies/daemons-2000.json';
+import { defaultBoard, deployment, pair } from './daemons';
+import './wings.css';
 import necrons from '../../armies/necrons-2000.json';
 import thousandSons from '../../armies/thousand-sons-2000.json';
 import { rosterUnitId, setArmyReserve, type Army } from './army-utils';
 import deploymentPlans from '../../public/reference/11th-edition/plans/index.json';
-import TerrainVisibility from './TerrainVisibility';
+import TerrainVisibility, { WingControls, WingOutlines } from './TerrainVisibility';
 import MapAuditOverlay from './MapAuditOverlay';
 import InfiltrateOverlay from './InfiltrateOverlay';
 import PlanManager from './PlanManager';
 import {pivotEndpoints,type PivotLine} from './pivot-utils';
 import EnemyModels from './EnemyModels';
-import {spawnOpponents,type OpponentUnit} from './opponent-utils';
+import {stageGroup} from './staging';
+import {opponentLists,spawnOpponents,type OpponentUnit} from './opponent-utils';
 import {applyThreatRules} from './threat-rules';
 import ThreatCalculator from './ThreatCalculator';
 import ThreatOverlay from './ThreatOverlay';
@@ -96,20 +100,31 @@ function clamp(value: number, minimum: number, maximum: number) {
   return Math.min(maximum, Math.max(minimum, value));
 }
 
+function currentOpponent(models:PlannerMarker[]){
+  const group=models.findLast(m=>m.rosterUnitId?.includes(':'))?.rosterUnitId?.split(':')[0];
+  return opponentLists.find(l=>l.id===group)?.id??'joe';
+}
+
 export default function DeploymentPlanner() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const armyId = searchParams.get('army') === 'necrons' ? 'necrons' : 'thousand-sons';
-  const armyData: Army = armyId === 'necrons' ? necrons : thousandSons;
+  const requestedArmy = searchParams.get('army');
+  const requestedOpponent=opponentLists.find(l=>l.id===searchParams.get('opponent'))?.id;
+  const armyId = requestedArmy==='necrons' || requestedArmy==='thousand-sons' ? requestedArmy : 'daemons';
+  const armyData: Army = armyId === 'necrons' ? necrons : armyId==='daemons' ? daemons : thousandSons;
   const requestedId = searchParams.get('layout');
-  const layout = layoutsData.layouts.find(({ id }) => id === requestedId) ?? (armyId === 'thousand-sons' ? layoutsData.layouts.find(l=>l.id==='purge-the-foe-vs-priority-assets-a')! : layoutsData.layouts[0]);
+  const layout = layoutsData.layouts.find(({ id }) => id === requestedId) ?? (armyId === 'daemons' ? layoutsData.layouts.find(l=>l.id===defaultBoard)! : armyId === 'thousand-sons' ? layoutsData.layouts.find(l=>l.id==='purge-the-foe-vs-priority-assets-a')! : layoutsData.layouts[0]);
   const requestedFirst = dispositions.find((name) => dispositionId(name) === searchParams.get('first'));
   const requestedSecond = dispositions.find((name) => dispositionId(name) === searchParams.get('second'));
+  const vsVotann = armyId==='daemons' && layout.id.startsWith(pair);
   const firstDisposition = requestedFirst ?? layout.attacker.forceDisposition;
   const secondDisposition = requestedSecond ?? layout.defender.forceDisposition;
   const bundledPlan = armyId === 'necrons' ? deploymentPlans.plans.find(({ layoutId }) => layoutId === layout.id) : undefined;
   const storageKey = armyId === 'necrons' ? `deployment-planner:v2:${layout.id}` : `deployment-planner:v3:${armyId}:${layout.id}`;
   const page = String(layout.pdfPage).padStart(2, '0');
+  const currentC = vsVotann && page==='23';
+  const mapUrl = currentC ? basePath+'/daemons-votann/c.svg' : referenceRoot+'/maps/layout-'+page+'.jpg';
+  const maskUrl = currentC ? basePath+'/daemons-votann/c-mask.svg' : referenceRoot+'/terrain-masks/layout-'+page+'.png';
   const boardRef = useRef<HTMLDivElement>(null);
   const nextId = useRef(1);
   const nextMarkupId = useRef(1);
@@ -118,6 +133,7 @@ export default function DeploymentPlanner() {
     id: number;
     x: number;
     y: number;
+    grab: {x:number;y:number};
     markers: Array<{ id: number; x: number; y: number; widthMm: number; heightMm: number; moveInches?: number }>;
   } | null>(null);
   const measureDrag = useRef(false);
@@ -129,6 +145,10 @@ export default function DeploymentPlanner() {
   const markupDrag = useRef<number | null>(null);
   const reverseArrowDrag = useRef(false);
   const boxDrag = useRef<null | { start: { x: number; y: number }; additive: boolean }>(null);
+  const lastRestoredBackup=useRef('');
+  const legendRef=useRef<HTMLOutputElement>(null);
+  const [showLabels,setShowLabels]=useState(true);
+  const [opponentId,setOpponentId]=useState('joe');
   const [showEnemy,setShowEnemy] = useState(false);
   const [threatSettingsVisible,setThreatSettingsVisible] = useState(true);
   const [threatEnabled,setThreatEnabled] = useState(false);
@@ -214,8 +234,13 @@ export default function DeploymentPlanner() {
 
   useEffect(() => {
     setRestoredLayout('');
+    setArrowEnabled(false);setPivotEnabled(false);setImportError('');
+    setMeasurement(null);setMeasureEnabled(false);setMarkupEnabled(false);
+    setMovementEnabled(false);setBoundedMoveEnabled(false);setScreenEnabled(false);
+    setInfiltrateEnabled(false);setAuditEnabled(false);setOpponentId('joe');
     setSelectedMarkup(null);
     setSuggestionVisible(true);
+    setLastSavedAt('');
     try {
       const primary = localStorage.getItem(storageKey);
       const backup = localStorage.getItem(`${storageKey}:backup`);
@@ -224,7 +249,12 @@ export default function DeploymentPlanner() {
       for (const [raw, isBackup] of [[primary, false], [backup, true]] as const) {
         if (!raw) continue;
         try {
-          data = JSON.parse(raw) as SavedPlanner;
+          const candidate=JSON.parse(raw) as SavedPlanner;
+          if(!Array.isArray(candidate?.markers))continue;
+          const scale=(m:PlannerMarker)=>({...m,x:m.x*TABLE_WIDTH,y:m.y*TABLE_HEIGHT});
+          validatePlan({...candidate,schemaVersion:1,layoutId:layout.id,name:candidate.planName??'',
+            markers:candidate.markers.map(scale),deepStrikeMarkers:candidate.deepStrikeMarkers?.map(scale)});
+          data=candidate;
           restoredBackup = isBackup;
           break;
         } catch {
@@ -235,7 +265,8 @@ export default function DeploymentPlanner() {
         if(armyId==='thousand-sons')data=correctThousandSonsRoster(data);
         setMarkers(Array.isArray(data.markers) ? data.markers : []);
         setDeepStrikeMarkers(Array.isArray(data.deepStrikeMarkers) ? data.deepStrikeMarkers : []);
-        setPlanName(data.planName || 'Saved deployment');
+        setOpponentId(currentOpponent([...data.markers,...(data.deepStrikeMarkers??[])]));
+        setPlanName(data.planName ?? 'Saved deployment');
         if(data.threatSettings){setThreatSettings(data.threatSettings);loadedThreatId.current=data.selectedIds?.at(-1)??null;}setThreatEnabled(data.threatEnabled??false);
         setPlanIntent(data.planIntent || '');
         setPivotLines(data.pivotLines??[]);setSelectedPivot(null);
@@ -258,13 +289,15 @@ export default function DeploymentPlanner() {
         if (data.measurement) setMeasurement(data.measurement);
         const restoredMarkers=data.markers;
         setSelectedIds(Array.isArray(data.selectedIds) ? data.selectedIds.filter((id) => restoredMarkers.some((marker) => marker.id === id)) : []);
+        lastRestoredBackup.current=restoredBackup?storageKey:'';
         setLastSavedAt(restoredBackup ? 'restored' : data.savedAt || 'restored');
       } else {
-        const staged = {markers:[],deepStrikeMarkers:[]};
+        const staged = armyId==='daemons' ? deployment(armyData,layout.id) : {markers:[],deepStrikeMarkers:[]};
+        setSide('blue');setVisibilityEnabled(false);setThreatEnabled(false);setShowEnemy(false);
         setMarkers(staged.markers);
         setDeepStrikeMarkers(staged.deepStrikeMarkers);
-        setPlanName('');
-        setPlanIntent('');
+        setPlanName(vsVotann?'Yaegirs · deployment':armyId==='daemons'?'Roster tray':'');
+        setPlanIntent(armyId==='daemons'&&!vsVotann?'Staged models only. Move into a legal deployment.':'');
         setSightLines([]);setPivotLines([]);setSelectedPivot(null);
         setMarkupPaths([]);
         setSelectedIds([]);
@@ -272,10 +305,11 @@ export default function DeploymentPlanner() {
         nextMarkupId.current = 1;
       }
     } catch {
-      localStorage.removeItem(storageKey);
+      setImportError('Could not restore this board. Your saved data is unchanged.');
+      return;
     }
     setRestoredLayout(storageKey);
-  }, [armyData, armyId, storageKey]);
+  }, [armyData, armyId, storageKey, layout.id, vsVotann]);
 
   useEffect(() => {
     if (restoredLayout !== storageKey) return;
@@ -286,11 +320,20 @@ export default function DeploymentPlanner() {
       measurement, selectedIds, savedAt,rosterRevision:2,
     };
     const serialized = JSON.stringify(saved);
-    const previous = localStorage.getItem(storageKey);
-    if (previous && previous !== serialized) localStorage.setItem(`${storageKey}:backup`, previous);
-    localStorage.setItem(storageKey, serialized);
-    setLastSavedAt(savedAt);
+    try {
+      const previous = localStorage.getItem(storageKey);
+      if (previous && previous !== serialized && lastRestoredBackup.current!==storageKey) {
+        localStorage.setItem(`${storageKey}:backup`, previous);
+      }
+      localStorage.setItem(storageKey, serialized);
+      lastRestoredBackup.current='';
+      setLastSavedAt(savedAt);
+    } catch {setLastSavedAt('');setImportError('Autosave unavailable. Export your plan to keep a copy.');}
   }, [auditEnabled, boundedMoveEnabled, deepStrikeMarkers, infiltrateEnabled, storageKey, markers, markupColor, markupEnabled, markupPaths, measureEnabled, measurement, movementEnabled, planIntent, planName, pivotLines, threatSettings, threatEnabled, restoredLayout, screenEnabled, screenSide, screenRange, selectedIds, side, sightLines, visibilityEnabled]);
+
+  useEffect(()=>{
+    if(requestedOpponent){setOpponentId(requestedOpponent);setShowEnemy(true);}
+  },[requestedOpponent,storageKey]);
 
   function pointFromEvent(event: PointerEvent) {
     const bounds = boardRef.current!.getBoundingClientRect();
@@ -304,6 +347,7 @@ export default function DeploymentPlanner() {
     const marker = markers.find((candidate) => candidate.id === id);
     const origin = dragOrigin.current;
     if (!marker || !origin || origin.id !== id) return;
+    point={x:origin.x+point.x-origin.grab.x,y:origin.y+point.y-origin.grab.y};
     let destination = point;
     const movementValues = origin.markers.map(({ moveInches }) => moveInches).filter((value): value is number => Boolean(value));
     const maximum = movementValues.length === origin.markers.length ? Math.min(...movementValues) : marker.moveInches;
@@ -357,7 +401,7 @@ export default function DeploymentPlanner() {
 
   function onBoardPointerDown(event: PointerEvent<HTMLDivElement>) {
     if(selectEnabled)setSelectedMarkup(null);
-    if (event.target !== event.currentTarget && !pivotEnabled && !arrowEnabled) return;
+    if (event.button!==0 || (selectEnabled && event.target!==event.currentTarget)) return;
     if(pivotEnabled){const point=pointFromEvent(event);event.currentTarget.setPointerCapture(event.pointerId);
       const existing=selectedPivot!==null&&pivotLines.find(p=>p.id===selectedPivot);
       if(existing){pivotDrag.current=existing.id;setPivotLines(lines=>lines.map(p=>p.id===existing.id?{...p,angle:Math.atan2(point.y*60-p.y,point.x*44-p.x)}:p));}
@@ -425,14 +469,24 @@ export default function DeploymentPlanner() {
     setSelectedIds([]);
   }
 
+  function returnModels(models:PlannerMarker[]){
+    try {
+      const placed=stageGroup(models,markers,true);
+      const ids=new Set(placed.map(m=>m.id));
+      setMarkers([...markers,...placed]);setDeepStrikeMarkers(deepStrikeMarkers.filter(m=>!ids.has(m.id)));
+      setSelectedIds([...ids]);setSuggestionVisible(true);setImportError('');
+    } catch(error){setImportError(error instanceof Error?error.message:'Could not return reserved models.');}
+  }
+
   function toggleArmyReserve(unitId:string,enabled:boolean) {
     const result=setArmyReserve(armyData,unitId,markers,deepStrikeMarkers,enabled,nextId.current,side);
+    if(!enabled)return returnModels(deepStrikeMarkers.filter(m=>!result.deepStrikeMarkers.includes(m)));
     nextId.current=result.nextId;setMarkers(result.markers);setDeepStrikeMarkers(result.deepStrikeMarkers);setSelectedIds([]);
   }
 
   function toggleEnemyReserve(listId:string,unit:OpponentUnit,enabled:boolean){
     const rosterId=`${listId}:${unit.id}`;
-    if(!enabled){setDeepStrikeMarkers(ms=>ms.filter(m=>m.rosterUnitId!==rosterId));return;}
+    if(!enabled)return returnModels(deepStrikeMarkers.filter(m=>m.rosterUnitId===rosterId));
     try{const result=spawnOpponents(listId,[unit],markers,deepStrikeMarkers,nextId.current,side==='blue'?'red':'blue');nextId.current=result.nextId;
     setDeepStrikeMarkers(ms=>[...ms,...markers.filter(m=>m.rosterUnitId===rosterId),...result.added]);setMarkers(ms=>ms.filter(m=>m.rosterUnitId!==rosterId));setSelectedIds([]);
     }catch(error){setImportError(error instanceof Error?error.message:'Could not reserve opponent unit.');}
@@ -441,27 +495,55 @@ export default function DeploymentPlanner() {
   function addArmyUnit(unit: (typeof armyData.units)[number]) {
     const groupId = unit.attachedTo ?? unit.id;
     const remaining = unit.models - (accountedByArmyUnit.get(unit.id) ?? 0);
-    const columns = Math.min(3, unit.models);
-    const spacing = Math.max(2.2, unit.baseMm / MM_PER_INCH + .65);
-    const added = Array.from({ length: remaining }, (_, index): BaseMarker => ({
-      id: nextId.current++,
-      x: clamp((18 + (index % columns) * spacing) / TABLE_WIDTH, .05, .95),
-      y: clamp((38 + Math.floor(index / columns) * spacing) / TABLE_HEIGHT, .05, .95),
+    const additions = Array.from({ length: remaining }, (): BaseMarker => ({
+      id: nextId.current++, x:0, y:0,
       widthMm: unit.baseMm,
-      heightMm: unit.baseMm,
+      heightMm: unit.heightMm??unit.baseMm,
+      wings: unit.wings,
+      ruleTags: unit.ruleTags,
       label: unit.name,
       side,
       unitId: groupId,
       rosterUnitId: unit.id,
       moveInches: unit.movementInches,
     }));
-    setMarkers((current) => [...current, ...added]);
-    setSelectedIds(added.map(({ id }) => id));
+    try{
+      const added=stageGroup(additions,markers);
+      setMarkers([...markers,...added]);setSelectedIds(added.map(({id})=>id));
+      setSuggestionVisible(true);setImportError('');
+    }catch(error){setImportError(error instanceof Error?error.message:'Could not stage unit.');}
+  }
+
+  function placeDaemons(turnOne:boolean) {
+    const staged = deployment(armyData,layout.id,turnOne);
+    const place = (m:PlannerMarker) => {
+      const previous=[...markers,...deepStrikeMarkers].find(old=>old.rosterUnitId===m.rosterUnitId);
+      return {...m,id:nextId.current++,wings:previous?.wings??m.wings};
+    };
+    setMarkers([...markers.filter(m=>!rosterUnitId(m,armyData)),...staged.markers.map(place)]);
+    setDeepStrikeMarkers([...deepStrikeMarkers.filter(m=>!rosterUnitId(m,armyData)),...staged.deepStrikeMarkers.map(place)]);
+    setPlanName(vsVotann?(turnOne?'Yaegirs · turn 1':'Yaegirs · deployment'):'Roster tray');
+    setSide('blue');setSelectedIds([]);setSuggestionVisible(true);setSightLines([]);setPlanIntent('');
   }
 
   function loadArmy() {
     setMarkers(ms=>ms.filter(m=>!rosterUnitId(m,armyData)));setDeepStrikeMarkers(ms=>ms.filter(m=>!rosterUnitId(m,armyData)));
     setSelectedIds([]);setSuggestionVisible(true);
+  }
+
+  function pickUnit(rosterId:string) {
+    const member=markers.find(m=>m.rosterUnitId===rosterId || rosterUnitId(m,armyData)===rosterId);
+    if(!member)return;
+    const group=markers.filter(m=>m.side===member.side&&(member.unitId?m.unitId===member.unitId:m.id===member.id));
+    setSelectedIds(group.map(m=>m.id));setSuggestionVisible(true);
+    setMeasureEnabled(false);setArrowEnabled(false);setMarkupEnabled(false);setPivotEnabled(false);
+    setSelectedMarkup(null);
+  }
+
+  function clearOpponent(id:string){
+    const keep=(m:PlannerMarker)=>!m.rosterUnitId?.startsWith(id+':');
+    setMarkers(markers.filter(keep));setDeepStrikeMarkers(deepStrikeMarkers.filter(keep));
+    setSelectedIds([]);setSightLines([]);setImportError('');
   }
 
   function addEnemy(listId:string,units:OpponentUnit[]) {
@@ -473,10 +555,13 @@ export default function DeploymentPlanner() {
   function rotateSelected() {
     const selectedSet = new Set(selectedIds);
     if (!selected || selectedIds.length === 0) return;
-    setMarkers((current) => current.map((marker) => selectedSet.has(marker.id) && marker.widthMm !== marker.heightMm ? {
+    setMarkers((current) => current.map((marker) => selectedSet.has(marker.id) && (marker.wings || marker.widthMm !== marker.heightMm) ? {
       ...marker,
+      x: clamp(marker.x,marker.heightMm/50.8/44,1-marker.heightMm/50.8/44),
+      y: clamp(marker.y,marker.widthMm/50.8/60,1-marker.widthMm/50.8/60),
       widthMm: marker.heightMm,
       heightMm: marker.widthMm,
+      wings: marker.wings && {...marker.wings,angle:(marker.wings.angle+270)%360-180},
     } : marker));
   }
 
@@ -495,6 +580,8 @@ export default function DeploymentPlanner() {
       y: marker.y / TABLE_HEIGHT,
     }));
     setMarkers(imported);
+    setOpponentId(currentOpponent([...imported,...importedDeepStrike]));
+    setMeasurement(null);setMeasureEnabled(false);setMarkupEnabled(false);setArrowEnabled(false);setPivotEnabled(false);
     setDeepStrikeMarkers(importedDeepStrike);
     nextId.current = Math.max(0, ...imported.map(({ id }) => id), ...importedDeepStrike.map(({ id }) => id)) + 1;
     setPivotLines(data.pivotLines??[]);setSelectedPivot(null);
@@ -511,19 +598,28 @@ export default function DeploymentPlanner() {
     setImportError('');
   }, [layout.id]);
 
+  const pendingExample=useRef<AbortController|null>(null);
+  useEffect(()=>()=>pendingExample.current?.abort(),[storageKey]);
   const loadExample = useCallback(async () => {
     try {
       if (!bundledPlan) throw new Error('No bundled Necron plan exists for this layout.');
-      const response = await fetch(`${referenceRoot}/plans/${bundledPlan.file}`);
+      pendingExample.current?.abort();
+      const request=new AbortController();
+      pendingExample.current=request;
+      const response = await fetch(`${referenceRoot}/plans/${bundledPlan.file}`,{signal:request.signal});
       if (!response.ok) throw new Error('Could not load the bundled deployment.');
-      loadPlan(await response.json());
+      const plan=await response.json();
+      if(!request.signal.aborted)loadPlan(plan);
     } catch (error) {
+      if(error instanceof Error&&error.name==='AbortError')return;
       setImportError(error instanceof Error ? error.message : 'Could not load example plan.');
     }
   }, [bundledPlan, loadPlan]);
 
   useEffect(() => {
-    const hasSavedDeployment = localStorage.getItem(storageKey) !== null;
+    if(!bundledPlan || searchParams.get('plan'))return;
+    let hasSavedDeployment=false;
+    try{hasSavedDeployment=localStorage.getItem(storageKey)!==null;}catch{return;}
     if ((searchParams.get('suggestion') === '1' || !hasSavedDeployment) && bundledPlan) {
       void loadExample();
     }
@@ -542,9 +638,10 @@ export default function DeploymentPlanner() {
       <div className="planner-workspace">
         <nav className="planner-controls" aria-label="Deployment planner controls">
           <div className="planner-context-row">
-            <Link className="planner-back-link" href="/">← All tools</Link>
+            <Link className="planner-back-link" href="/library/">← All tools</Link>
+            {vsVotann&&<Link className="planner-back-link" href={"/matchups/daemons-votann/?layout="+layout.layout}>Yaegir guide ↗</Link>}
             <Link className="planner-back-link" href="/missions/">Missions</Link>
-            <label className="planner-army-select">Army<select aria-label="Army" value={armyId} onChange={event=>router.push(`/planner/?layout=${layout.id}&army=${event.target.value}`)}><option value="thousand-sons">Somehow...Magnus returned</option><option value="necrons">Brighton Necrons</option></select></label>
+            <label className="planner-army-select">Army<select aria-label="Army" value={armyId} onChange={event=>router.push(`/planner/?layout=${layout.id}&army=${event.target.value}`)}><option value="daemons">Daemonic Incursion · 2,000</option><option value="thousand-sons">Somehow...Magnus returned</option><option value="necrons">Brighton Necrons</option></select></label>
             <label className="matchup-selector">
               <span>First objective</span>
               <select aria-label="First objective" value={firstDisposition} onChange={(event) => navigateMatchup(event.target.value, secondDisposition, layout.layout)}>
@@ -572,7 +669,7 @@ export default function DeploymentPlanner() {
             <span className={`planner-status${markerCoherencyIssues.size ? ' warning' : ''}`}>
               {markers.length} models · {markerCoherencyIssues.size ? `${markerCoherencyIssues.size} incoherent` : 'coherent'}
             </span>
-            <a className="planner-source-link" href={`${referenceRoot}/current-layout-reference.pdf#page=${layout.pdfPage - 7}`} target="_blank">Current PDF ↗</a>
+            <a className="planner-source-link" href={vsVotann?"https://assets.warhammer-community.com/eng_09-12_warhammer40k_event_companion-nhuujbdwr1-bkjc4crzf4.pdf#page="+page:`${referenceRoot}/current-layout-reference.pdf#page=${layout.pdfPage - 7}`} target="_blank">Current PDF ↗</a>
           </div>
 
           <div className="planner-toolstrip" aria-label="Planner tools">
@@ -584,16 +681,17 @@ export default function DeploymentPlanner() {
               {selectedIds.length > 1 ? `${selectedIds.length} selected` : selected ? selected.label : 'No selection'}
             </span>
             <button disabled={selectedIds.length<2||new Set(markers.filter(m=>selectedIdSet.has(m.id)).map(m=>m.side)).size!==1} onClick={()=>{const group=markers.filter(m=>selectedIdSet.has(m.id));const tags=[...new Set(group.flatMap(m=>m.ruleTags??[]))];const scout=Math.min(...group.map(m=>m.scoutInches??0));setMarkers(ms=>ms.map(m=>selectedIdSet.has(m.id)?{...m,unitId:`group-${selectedIds[0]}`,ruleTags:tags,scoutInches:scout}:m));}} title="Select all models in the bodyguard and leader first. Groups share coherency and reserve selection.">Group selected</button>
-            <button disabled={!markers.some((marker) => selectedIdSet.has(marker.id) && marker.widthMm !== marker.heightMm)} onClick={rotateSelected} title="Rotate selected oval bases 90°">Rotate</button>
+            <button disabled={!markers.some((marker) => selectedIdSet.has(marker.id) && (marker.wings || marker.widthMm !== marker.heightMm))} onClick={rotateSelected} title="Rotate selected ovals and wing outlines 90°">Rotate</button>
             <button className="danger-button" disabled={selectedIds.length === 0} onClick={removeSelected} title="Remove selected models">Remove</button>
             <button className="deep-strike-toggle" disabled={selectedIds.length === 0} onClick={markSelectedDeepStrike} title="Move every model in the selected unit or units into deep strike">Deep strike</button>
-            <button disabled={markers.length === 0} onClick={() => { setMarkers([]); setSelectedIds([]); setSightLines([]); setPlanName(''); setPlanIntent(''); }} title="Remove every model">Clear models</button>
+            <button disabled={markers.length === 0} onClick={() => { setMarkers([]); setSelectedIds([]); setSightLines([]); setPlanName(''); setPlanIntent(''); }} title="Remove models on the board and keep your reserves">Clear board</button>
             <span className="toolstrip-divider" />
+            <button aria-pressed={showLabels} title="Toggle unit labels. Select units from the roster when hidden." onClick={()=>setShowLabels(v=>!v)}>{showLabels?'Hide labels':'Show labels'}</button>
             <button disabled={!selected} aria-pressed={threatEnabled} onClick={()=>{setThreatEnabled(v=>!v);setThreatSettingsVisible(true);}}>Threat ranges</button>
             {threatEnabled&&selected&&<button onClick={()=>setThreatSettingsVisible(v=>!v)}>{threatSettingsVisible?'Hide threat settings':'Show threat settings'}</button>}
             <button className={auditEnabled ? 'audit-toggle active' : 'audit-toggle'} onClick={() => setAuditEnabled((enabled) => !enabled)} title="Show the deployment zones and sight-blocking geometry the planner reads">Map check</button>
             <button className={infiltrateEnabled ? 'infiltrate-toggle active' : 'infiltrate-toggle'} onClick={() => setInfiltrateEnabled((enabled) => !enabled)} title={`Show every position within 8″ of the opponent's ${side === 'blue' ? 'red' : 'blue'} deployment zone`}>Infiltrate 8″</button>
-            <button className={visibilityEnabled ? 'los-toggle active' : 'los-toggle'} disabled={!selected} onClick={() => setVisibilityEnabled((enabled) => !enabled)} title="Show positions visible from the selected base">Visibility</button>
+            <button className={visibilityEnabled ? 'los-toggle active' : 'los-toggle'} disabled={!selected} onClick={() => setVisibilityEnabled((enabled) => !enabled)} aria-pressed={visibilityEnabled} title="Trace angles from the base perimeter and any wings">Visibility</button>
             <button className={movementEnabled ? 'movement-toggle active' : 'movement-toggle'} disabled={!selected?.moveInches} onClick={() => setMovementEnabled((enabled) => !enabled)} title="Show the selected model's real Movement range">Move range{movementEnabled && selected?.moveInches ? ` ${selected.moveInches}″` : ''}</button>
             <button className={boundedMoveEnabled ? 'bounded-move-toggle active' : 'bounded-move-toggle'} onClick={() => setBoundedMoveEnabled((enabled) => !enabled)} title="Limit dragging to the model's Movement characteristic and measure it live">Move lock</button>
             <span className="screen-side-toggle" aria-label="Deep-strike screening side">
@@ -616,25 +714,34 @@ export default function DeploymentPlanner() {
               {sightLines.filter((line) => line.clear).length} visible · {sightLines.filter((line) => !line.clear).length} blocked
             </span>}
           </div>
-          <PlanManager getPlan={currentPlan} onOpen={openSavedPlan} requestedId={searchParams.get('plan')} ready={restoredLayout===storageKey} layoutId={layout.id} armyId={armyId}/>
+
+          <details className="save-drawer"><summary>Save, load or export a plan</summary>
+          <PlanManager key={storageKey} getPlan={currentPlan} onOpen={openSavedPlan} requestedId={searchParams.get('plan')} ready={restoredLayout===storageKey} layoutId={layout.id} armyId={armyId}/>
+          </details>
           {pivotEnabled&&<p className="pivot-help">Click and drag to place a pivot and rotate its line in both directions. With a pivot selected, drag anywhere on the map to rotate it again. Choose New pivot to add another. Manual visual guide; terrain blocking is not calculated.</p>}
 
         </nav>
 
         <div className="planner-main-row">
           <aside className="army-sidebar">
+            {selected && visibilityEnabled && suggestionVisible && <output className="wing-legend" aria-live="polite" ref={legendRef}/>}
+            {selected?.wings&&<WingControls marker={selected} onChange={wings=>setMarkers(ms=>ms.map(m=>m.id===selected.id?{...m,wings}:m))}/>}
             {threatEnabled&&selected&&<ThreatPercentile value={threatSettings} onChange={setThreatSettings} ruleTags={selected.ruleTags}/>}
-            <button onClick={loadArmy}>Reset army off board</button>
+            <div className="deploy-buttons">
+              <button onClick={loadArmy}>Reset army off board</button>
+              {armyId==='daemons'&&<button onClick={()=>placeDaemons(false)} title="Replace friendly positions with the opening setup">{vsVotann?'Deploy':'Stage army'}</button>}
+              {vsVotann&&<button onClick={()=>placeDaemons(true)} title="Replace friendly positions with suggested turn one">T1</button>}
+            </div>
             <div className="side-toggle" aria-label="Base side">
               <button className={side === 'blue' ? 'active blue' : ''} onClick={() => setSide('blue')}>Blue</button>
               <button className={side === 'red' ? 'active red' : ''} onClick={() => setSide('red')}>Red</button>
             </div>
             <div className="side-toggle" aria-label="Model catalogue"><button aria-pressed={!showEnemy} onClick={()=>setShowEnemy(false)}>Your army</button><button aria-pressed={showEnemy} onClick={()=>setShowEnemy(true)}>Enemy models</button></div>
-            {showEnemy?<EnemyModels onAdd={addEnemy} onReserve={toggleEnemyReserve} reserves={deepStrikeMarkers} markers={[...markers,...deepStrikeMarkers]}/>:<div className="army-roster" style={{gridTemplateRows:`repeat(${armyData.units.length}, minmax(0, 1fr))`}}>
+            {showEnemy?<EnemyModels onSelect={pickUnit} listId={opponentId} setListId={setOpponentId} onClear={clearOpponent} onAdd={addEnemy} onReserve={toggleEnemyReserve} reserves={deepStrikeMarkers} markers={[...markers,...deepStrikeMarkers]}/>:<div className="army-roster" style={{gridTemplateRows:`repeat(${armyData.units.length}, minmax(0, 1fr))`}}>
               {armyData.units.map((unit) => (
                 <div className="army-roster-unit" key={unit.id} data-roster-unit={unit.id}>
-                  <div><strong title={unit.name}>{unit.name}</strong><span>{accountedByArmyUnit.get(unit.id) ?? 0}/{unit.models} · {unit.points} pts · {unit.baseMm}mm · M{unit.movementInches}″ {unit.source&&<a href={unit.source} target="_blank" rel="noreferrer" title="Base and movement source">↗</a>}</span></div>
-                  <label className="roster-reserve" title="Deep strike"><input type="checkbox" aria-label={`Deep strike ${unit.name}`} checked={deepStrikeMarkers.filter(m=>rosterUnitId(m,armyData)===unit.id).length>=unit.models} onChange={e=>toggleArmyReserve(unit.id,e.target.checked)}/> DS</label>
+                  <div><button className="pick-unit" disabled={!markers.some(m=>rosterUnitId(m,armyData)===unit.id)} onClick={()=>pickUnit(unit.id)} aria-label={'Select '+unit.name}><strong title={unit.name}>{unit.name}</strong></button><span>{accountedByArmyUnit.get(unit.id) ?? 0}/{unit.models} · {unit.points} pts · {unit.baseMm}{unit.heightMm?"×"+unit.heightMm:""}mm · M{unit.movementInches}″ {unit.source&&<a href={unit.source} target="_blank" rel="noreferrer" title="Base and movement source">↗</a>}</span></div>
+                  <label className="roster-reserve" title="Check to reserve this unit. Uncheck to return it to the board."><input type="checkbox" aria-label={`Deep strike ${unit.name}`} checked={deepStrikeMarkers.filter(m=>rosterUnitId(m,armyData)===unit.id).length>=unit.models} onChange={e=>toggleArmyReserve(unit.id,e.target.checked)}/> DS</label>
                   <button aria-label={`Add ${unit.name}`} disabled={(accountedByArmyUnit.get(unit.id) ?? 0) >= unit.models} onClick={() => addArmyUnit(unit)}>Add</button>
                 </div>
               ))}
@@ -653,16 +760,16 @@ export default function DeploymentPlanner() {
             onPointerCancel={finishBoardPointer}
             onDoubleClick={() => { measureDrag.current = false; setMeasurement(null); }}
           >
-            <img src={`${referenceRoot}/maps/layout-${page}.jpg`} alt={`Map-only view of layout ${layout.layout}`} draggable={false} />
+            <img src={mapUrl} alt={`Map-only view of layout ${layout.layout}`} draggable={false} />
             <svg className="pivot-overlay" viewBox="0 0 44 60" aria-label="Pivot sight lines">{pivotLines.map(p=>{const [a,b]=pivotEndpoints(p);return <g key={p.id} data-pivot={p.id}><line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={p.color} strokeWidth=".14"/><circle cx={p.x} cy={p.y} r=".4" fill={p.color} stroke={selectedPivot===p.id?'white':'#111'} strokeWidth=".12"/><title>Pivot {p.id} · {(p.angle*180/Math.PI).toFixed(1)}°</title></g>})}</svg>
             {threatEnabled&&selected&&<ThreatOverlay marker={selected} settings={applyThreatRules(threatSettings,selected.ruleTags??[])} onAngleChange={directionAngle=>setThreatSettings(s=>({...s,directionAngle}))}/>}
             {auditEnabled && (
               <MapAuditOverlay
-                mapUrl={`${referenceRoot}/maps/layout-${page}.jpg`}
-                terrainMaskUrl={`${referenceRoot}/terrain-masks/layout-${page}.png`}
+                mapUrl={mapUrl}
+                terrainMaskUrl={maskUrl}
               />
             )}
-            {infiltrateEnabled && <InfiltrateOverlay mapUrl={`${referenceRoot}/maps/layout-${page}.jpg`} playerSide={side} />}
+            {infiltrateEnabled && <InfiltrateOverlay mapUrl={mapUrl} playerSide={side} />}
             {selected && movementEnabled && selected.moveInches && (
               <svg className="movement-overlay" viewBox={`0 0 ${TABLE_WIDTH} ${TABLE_HEIGHT}`} aria-label={`${selected.label} movement range`}>
                 <ellipse
@@ -708,14 +815,9 @@ export default function DeploymentPlanner() {
                 <rect width={TABLE_WIDTH} height={TABLE_HEIGHT} mask="url(#deep-strike-screen-mask)" />
               </svg>
             )}
-            {selected && (
-              <TerrainVisibility
-                enabled={visibilityEnabled}
-                maskUrl={`${referenceRoot}/terrain-masks/layout-${page}.png`}
-                x={selected.x}
-                y={selected.y}
-              />
-            )}
+            {suggestionVisible && <WingOutlines markers={markers}/>}
+            {selected && visibilityEnabled && suggestionVisible &&
+              <TerrainVisibility note={legendRef} maskUrl={maskUrl} selected={selected} markers={markers}/>}
             {markupPaths.length > 0 && (
               <svg className={`markup-overlay${selectEnabled?' select-mode':''}`} viewBox={`0 0 ${TABLE_WIDTH} ${TABLE_HEIGHT}`} aria-label="Deployment markup">
                 {markupPaths.map(path=><g key={path.id} data-markup-id={path.id} className={selectEnabled&&selectedMarkup===path.id?'selected-markup':''}
@@ -768,7 +870,7 @@ export default function DeploymentPlanner() {
                 aria-label={`${marker.label}, ${dimensions(marker.widthMm, marker.heightMm)}, ${marker.side}`}
                 onPointerDown={(event) => {
                   setSelectedMarkup(null);
-                  if(pivotEnabled||arrowEnabled)return;
+                  if(!selectEnabled||event.button!==0)return;
                   event.stopPropagation();
                   event.currentTarget.setPointerCapture(event.pointerId);
                   const additive = event.metaKey || event.ctrlKey;
@@ -788,26 +890,29 @@ export default function DeploymentPlanner() {
                   dragId.current = marker.id;
                   dragOrigin.current = {
                     id: marker.id,
+                    grab: pointFromEvent(event),
                     x: marker.x,
                     y: marker.y,
                     markers: group.map(({ id, x, y, widthMm, heightMm, moveInches }) => ({ id, x, y, widthMm, heightMm, moveInches })),
                   };
                   setLiveMove(null);
                 }}
+                onClick={event=>{if(event.detail===0 && selectEnabled)setSelectedIds([marker.id]);}}
                 onPointerMove={(event) => {
                   if (dragId.current === marker.id) moveMarker(marker.id, pointFromEvent(event));
                 }}
                 onPointerUp={() => { dragId.current = null; dragOrigin.current = null; setLiveMove(null); }}
               />
             ))}
-            {unitLabels.map((label) => (
+            {showLabels && unitLabels.map((label) => (
               <button
                 type="button"
                 key={label.key}
                 className={`unit-name-label ${label.side}${label.markerIds.every((id) => selectedIdSet.has(id)) ? ' selected' : ''}`}
                 style={{ left: `${label.x * 100}%`, top: `${label.y * 100}%` }}
-                onPointerDown={(event) => {setSelectedMarkup(null);event.stopPropagation();}}
+                onPointerDown={(event) => {if(selectEnabled){setSelectedMarkup(null);event.stopPropagation();}}}
                 onClick={(event) => {
+                  if(!selectEnabled)return;
                   const allSelected = label.markerIds.every((id) => selectedIdSet.has(id));
                   if (event.metaKey || event.ctrlKey) {
                     setSelectedIds((current) => allSelected

@@ -1,0 +1,21 @@
+.kin{max-width:1340px;margin:auto;padding:20px clamp(14px,3.6vw,54px) 60px;color:#eaf0f6;line-height:1.5}
+.kin nav,.kin-switch,.kin-switch>div,.kin-unit{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.kin nav,.kin small{font:600 11px/1.4 monospace;letter-spacing:.08em;color:#b8c6d6}
+.kin nav{padding-bottom:14px;border-bottom:1px solid #3c4551}
+.kin h1,.kin h2{font:bold clamp(30px,4vw,54px)/1.1 Georgia;margin:23px 0 10px}
+.kin i{font-weight:400;color:#8496ae}.kin h2{font-size:clamp(23px,2vw,31px);margin:10px 0}
+.kin p{color:#cbd6df;margin:.55em 0 1em}.kin .kin-lead{font-size:17px;color:#d9e3ed}
+.kin-switch{justify-content:flex-start;gap:10px 22px;margin:1.5em 0 1em}
+.kin-switch>div{gap:0;border:1px solid #445161;border-radius:5px;overflow:hidden}.kin-switch button{background:#1c2431;cursor:pointer;padding:8px 13px;font-weight:bold;color:#dce4ed}
+.kin-switch button:hover,.kin-switch button:focus-visible{box-shadow:inset 0 0 0 2px #eee}.kin-switch button[aria-pressed=true],.kin .kin-open{color:#111924;background:#f3ce83}
+.kin-switch label{cursor:pointer}.kin input{accent-color:#f3ce83;vertical-align:middle}
+.kin-study{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(330px,1fr);gap:clamp(16px,3vw,38px);align-items:start}
+.kin-surface{background:#0b0e14;border:1px solid #39434f;display:flex;align-items:center;justify-content:center;padding:9px}
+.kin-surface svg{display:block;width:100%;max-height:80vh}
+.kin article{padding:5px 0;font-size:15px}
+.kin h3{color:#8fe1c1;font-size:16px;font-weight:bold;margin-top:1em}.kin .kin-red{color:#ff9f86}
+.kin .kin-key,.kin footer{font-size:12.5px;color:#a6b7ca}.kin-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;font-size:13px}.kin-grid b{color:#a8d6ff;display:inline-block;min-width:1.4em}
+.kin .kin-open{display:inline-block;padding:10px 15px;border-radius:4px;font-weight:bold;margin:19px 0 3px}
+.kin-notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;border-block:1px solid #384657;margin:28px 0 16px;padding:26px 0}
+.kin-unit{border-bottom:1px solid #303844;padding:4px 0;font-size:13px;gap:2px}.kin-unit span{font-variant-numeric:tabular-nums}
+@media(max-width:840px){.kin-study,.kin-notes{grid-template-columns:1fr}.kin nav span{order:3;width:100%}.kin-switch button{font-size:13px;padding:9px 11px}.kin-surface svg{max-height:72svh}.kin-grid{font-size:12px}.kin .kin-open{text-align:center;width:100%}}

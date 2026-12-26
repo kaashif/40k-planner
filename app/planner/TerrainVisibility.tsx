@@ -1,145 +1,105 @@
 'use client';
+import {useEffect,useRef,type RefObject} from 'react';
+import type {PlannerMarker,Wings} from './planner-utils';
+import {footprints,fan,samples,occupied,onBoard,sightLine,wingsOf,type BoardMask} from './sight';
 
-import { useEffect, useRef } from 'react';
-
-const CORNER_EPSILON = 0.00012;
-
-type TerrainMask = {
-  width: number;
-  height: number;
-  pixels: Uint8ClampedArray;
-  corners: Array<[number, number]>;
-};
-
-const maskCache = new Map<string, Promise<TerrainMask>>();
-
-function loadTerrainMask(url: string) {
-  const cached = maskCache.get(url);
-  if (cached) return cached;
-
-  const request = new Promise<TerrainMask>((resolve, reject) => {
-    const image = new Image();
-    image.onload = () => {
-      const canvas = document.createElement('canvas');
-      canvas.width = image.naturalWidth;
-      canvas.height = image.naturalHeight;
-      const context = canvas.getContext('2d', { willReadFrequently: true });
-      if (!context) {
-        reject(new Error('Could not read terrain mask.'));
-        return;
-      }
-      context.drawImage(image, 0, 0);
-      const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
-      const blocked = (x: number, y: number) => pixels[(y * canvas.width + x) * 4] > 127;
-      const corners: Array<[number, number]> = [
-        [0, 0],
-        [canvas.width, 0],
-        [canvas.width, canvas.height],
-        [0, canvas.height],
-      ];
-
-      // A 2×2 cell containing one or three blocked pixels is a turn in the
-      // blocker outline. These are the vertices that define visibility cones.
-      for (let y = 0; y < canvas.height - 1; y += 1) {
-        for (let x = 0; x < canvas.width - 1; x += 1) {
-          const count = Number(blocked(x, y))
-            + Number(blocked(x + 1, y))
-            + Number(blocked(x, y + 1))
-            + Number(blocked(x + 1, y + 1));
-          if (count === 1 || count === 3) corners.push([x + .5, y + .5]);
-        }
-      }
-      resolve({ width: canvas.width, height: canvas.height, pixels, corners });
-    };
-    image.onerror = () => reject(new Error(`Could not load terrain mask: ${url}`));
-    image.src = url;
-  });
-  maskCache.set(url, request);
-  return request;
+const cache=new Map<string,Promise<BoardMask>>();
+function load(url:string){
+  let result=cache.get(url);
+  if(!result){
+    result=new Promise<BoardMask>((resolve,reject)=>{
+      const img=new Image();
+      img.onload=()=>{
+        const canvas=document.createElement('canvas');
+        const w=canvas.width=img.naturalWidth,h=canvas.height=img.naturalHeight;
+        const ctx=canvas.getContext('2d');
+        if(!ctx)return reject();
+        ctx.drawImage(img,0,0);
+        resolve(footprints(w,h,ctx.getImageData(0,0,w,h).data));
+      };
+      img.onerror=()=>reject();
+      img.src=url;
+    });
+    cache.set(url,result);
+  }
+  return result;
 }
 
-export default function TerrainVisibility({
-  enabled,
-  maskUrl,
-  x,
-  y,
-}: {
-  enabled: boolean;
-  maskUrl: string;
-  x: number;
-  y: number;
-}) {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+export function WingOutlines({markers}:{markers:PlannerMarker[]}){
+  return <svg className="wing-projections" viewBox="0 0 44 60" aria-label="Estimated wing outlines">
+    {markers.filter(m=>m.wings).map(m=><g key={m.id} data-model={m.label}>
+      {wingsOf(m).map((points,i)=><polygon key={i} points={points.join(' ')}/>)}
+    </g>)}
+  </svg>;
+}
 
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const context = canvas.getContext('2d');
-    if (!context) return;
-    context.clearRect(0, 0, canvas.width, canvas.height);
-    if (!enabled) return;
+export function WingControls({marker,onChange}:{marker:PlannerMarker;onChange:(w:Wings)=>void}){
+  const w=marker.wings;
+  if(!w)return null;
+  return <div className="wing-controls">
+    <strong>Estimated wings</strong>
+    {(['span','depth','angle'] as const).map(key=><label key={key}>
+      {key==='angle'?'Angle':key==='span'?'Span':'Depth'}
+      <input type="range" min={key==='angle'?-180:1} max={key==='angle'?180:key==='depth'?300:600}
+        value={w[key]} aria-label={'Wing '+key} onChange={e=>onChange({...w,[key]:Number(e.target.value)})}/>
+      <output>{w[key]}{key==='angle'?'°':' mm'}</output>
+    </label>)}
+    <span>Top view only. Fit to your model. Check height at the table.</span>
+  </div>;
+}
 
-    let cancelled = false;
-    const renderTimer = window.setTimeout(async () => {
-      const mask = await loadTerrainMask(maskUrl);
-      if (cancelled) return;
-      const originX = x * mask.width;
-      const originY = y * mask.height;
-      const maxDistance = Math.hypot(mask.width, mask.height);
-      const isBlocked = (sampleX: number, sampleY: number) => {
-        const pixelX = Math.max(0, Math.min(mask.width - 1, Math.floor(sampleX)));
-        const pixelY = Math.max(0, Math.min(mask.height - 1, Math.floor(sampleY)));
-        return mask.pixels[(pixelY * mask.width + pixelX) * 4] > 127;
-      };
-      const startsInTerrain = isBlocked(originX, originY);
-      const angles = mask.corners.flatMap(([cornerX, cornerY]) => {
-        const angle = Math.atan2(cornerY - originY, cornerX - originX);
-        return [angle - CORNER_EPSILON, angle, angle + CORNER_EPSILON];
-      }).sort((left, right) => left - right);
-      const uniqueAngles = angles.filter((angle, index) => index === 0 || Math.abs(angle - angles[index - 1]) > 0.000001);
-      const points: Array<[number, number]> = [];
+export default function TerrainVisibility({maskUrl,selected,markers,note}:{
+  note:RefObject<HTMLOutputElement|null>;
+  maskUrl:string;selected:PlannerMarker;markers:PlannerMarker[]
+}){
+  const canvasRef=useRef<HTMLCanvasElement>(null);
 
-      for (const angle of uniqueAngles) {
-        const directionX = Math.cos(angle);
-        const directionY = Math.sin(angle);
-        let endpointX = originX;
-        let endpointY = originY;
-        let leftStartingTerrain = !startsInTerrain;
-
-        for (let distance = .5; distance < maxDistance; distance += .5) {
-          const sampleX = originX + directionX * distance;
-          const sampleY = originY + directionY * distance;
-          if (sampleX < 0 || sampleX >= mask.width || sampleY < 0 || sampleY >= mask.height) break;
-          const blocked = isBlocked(sampleX, sampleY);
-          if (!leftStartingTerrain) {
-            if (!blocked) leftStartingTerrain = true;
-          } else if (blocked) {
-            break;
-          }
-          endpointX = sampleX;
-          endpointY = sampleY;
+  useEffect(()=>{
+    const canvas=canvasRef.current,legend=note.current;
+    if(!canvas||!legend)return;
+    const ctx=canvas.getContext('2d');
+    if(!ctx)return;
+    let cancelled=false;
+    if(!legend.textContent)legend.textContent='Checking angles…';
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    const timer=window.setTimeout(async()=>{
+      try {
+        const mask=await load(maskUrl);
+        if(cancelled)return;
+        canvas.width=mask.w;canvas.height=mask.h;
+        const ignore=occupied(mask,selected);
+        const base=new Path2D(),wings=new Path2D();
+        for(const sample of samples(selected)){
+          if(onBoard(sample.p))fan(mask,sample.p,ignore,sample.wing?wings:base);
         }
-        points.push([endpointX, endpointY]);
-      }
+        ctx.fillStyle='rgba(246,168,17,.65)';ctx.fill(wings);
+        ctx.globalCompositeOperation='destination-out';ctx.fillStyle='#fff';ctx.fill(base);
+        ctx.globalCompositeOperation='source-over';ctx.fillStyle='rgba(228,16,50,.34)';ctx.fill(base);
+        const results=new Map<string,string>();
+        const wingHits=new Set<string>();
+        for(const other of markers){
+          if(other.side===selected.side)continue;
+          const key=other.unitId??String(other.id);
+          const hit=sightLine(mask,selected,other);
+          if(!hit)continue;
+          if(!hit.wing){results.set(key,other.label);continue;}
+          wingHits.add(other.label);
+          ctx.beginPath();ctx.moveTo(hit.from[0]*mask.w/44,hit.from[1]*mask.h/60);
+          ctx.lineTo(hit.to[0]*mask.w/44,hit.to[1]*mask.h/60);
+          ctx.strokeStyle='#ffbb00';ctx.lineWidth=2.5;ctx.stroke();
+        }
+        const hits=Array.from(wingHits);
+        legend.textContent='Red · base view'+(selected.wings?'   /   Amber · wing only':'')
+          +(hits.length?'   /   Wing angle to '+hits.join(', '):'')
+          +(results.size?'   /   Base angle to '+Array.from(new Set(results.values())).join(', '):'')
+          +(!hits.length&&!results.size&&markers.some(m=>m.side!==selected.side)?'   /   No sampled enemy line':'');
+        canvas.dataset.ready='true';
+      } catch { if(!cancelled){cache.delete(maskUrl);legend.textContent='Terrain unavailable. Reload to check visibility.';} }
+    },55);
+    return ()=>{cancelled=true;window.clearTimeout(timer);delete canvas.dataset.ready;};
+  },[maskUrl,selected,markers,note]);
+  return <>
+    <canvas ref={canvasRef} className="visibility-overlay" aria-hidden="true"/>
 
-      context.clearRect(0, 0, canvas.width, canvas.height);
-      if (points.length < 3) return;
-      context.beginPath();
-      context.moveTo(points[0][0], points[0][1]);
-      for (let index = 1; index < points.length; index += 1) context.lineTo(points[index][0], points[index][1]);
-      context.closePath();
-      context.fillStyle = 'rgba(235, 35, 53, .30)';
-      context.fill();
-      context.strokeStyle = 'rgba(255, 72, 84, .9)';
-      context.lineWidth = 1.25;
-      context.stroke();
-    }, 35);
-
-    return () => {
-      cancelled = true;
-      window.clearTimeout(renderTimer);
-    };
-  }, [enabled, maskUrl, x, y]);
-
-  return <canvas ref={canvasRef} className="visibility-overlay" width={522} height={708} aria-hidden="true" />;
+  </>;
 }

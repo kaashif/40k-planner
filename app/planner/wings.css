@@ -1,0 +1,59 @@
+.wing-projections{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.wing-projections polygon{fill:#ffaa2666;stroke:#7f3d06;stroke-width:.11;stroke-linejoin:round}
+.wing-controls,.deploy-buttons{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.deploy-buttons button{flex:1;white-space:nowrap;padding:4px;font-size:10px;min-height:24px}
+.wing-controls{padding:4px 8px;border-top:1px solid #6a5639;background:#29251f;font-size:11px;color:#ffd588;gap:8px 15px}
+.wing-controls label{display:inline-flex;align-items:center;gap:5px}
+.wing-controls input{accent-color:#ffc569;width:100px}
+.wing-controls output{min-width:43px;font-variant-numeric:tabular-nums}
+.wing-controls span{color:#c6bfad}
+.wing-legend{border-left:3px solid #ffc569;max-height:76px;overflow:auto;padding:4px 6px;background:#101720ed;color:white;font:600 11px/1.4 system-ui}
+
+.planner-shell .save-drawer summary{font-size:11px;font-weight:600;cursor:pointer;color:#abdbff;padding:5px 3px}
+.planner-shell .save-drawer summary:hover{color:white}
+.planner-shell .army-sidebar{overflow-y:auto}
+.planner-shell .army-sidebar .army-roster,.planner-shell .enemy-models .opponent-roster{
+ overflow-y:auto;grid-template-rows:none!important;grid-auto-rows:minmax(39px,1fr);min-height:110px
+}
+.planner-shell .enemy-models{min-height:255px}
+.planner-shell .army-sidebar>*:not(.army-roster,.enemy-models){flex-shrink:0}
+.planner-shell .army-sidebar .wing-controls{padding:7px;gap:4px 8px;border:1px solid #6a5639}
+.wing-controls label{width:100%;justify-content:space-between}
+.wing-controls input{width:58%}
+.wing-controls span{font-size:10px}
+.custodes-note{font-size:11px;margin:4px 0;color:#d0daeb}
+.opponent-settings select{width:100%}
+.planner-shell .opponent-actions button{min-height:27px;font-size:11px}
+.planner-shell .army-sidebar :is(.army-roster-unit,.opponent-unit) strong{font-size:11px}
+.planner-shell .army-sidebar :is(.army-roster-unit,.opponent-unit) span{font-size:10px}
+.planner-shell .army-sidebar button.pick-unit{display:block;color:white;text-align:left;width:100%;padding:0;border:none;background:none;min-height:17px}
+.planner-shell .army-sidebar button.pick-unit:disabled{opacity:1;cursor:default}
+.planner-shell .army-sidebar button.pick-unit:enabled:hover strong{color:#7fd5ff;text-decoration:underline}
+.planner-shell .roster-reserve{cursor:pointer;min-height:28px}
+.planner-shell .roster-reserve input{width:15px;height:15px}
+.planner-shell .army-sidebar button[aria-pressed=true]{background:#24415d;border-color:#76bfe9}
+.planner-shell .planner-context-row .matchup-selector{flex:none;min-width:120px}
+.planner-shell .matchup-selector select{min-width:119px}
+.planner-shell .planner-context-row .planner-back-link{font-size:11px}
+.planner-shell .planner-context-row .planner-back-link::after{content:none}
+@media(max-width:740px),(max-height:520px){
+  .planner-shell:has(.planner-controls){height:auto;overflow:visible}
+  .planner-shell .planner-main-row{flex-direction:column;min-height:max-content}
+  .planner-shell .planner-workspace{height:auto}
+  .planner-shell .planner-main-row .army-sidebar{order:2;width:100%;height:auto;overflow:visible}
+  .planner-shell .planner-main-row .battlefield-panel{width:100%;height:min(960px,calc((100vw - 6px)*60 / 44));min-height:0;position:relative;top:0;flex:none}
+  .planner-shell .army-sidebar .army-roster,.planner-shell .enemy-models .opponent-roster{grid-auto-rows:minmax(45px,auto);overflow:visible}
+  .planner-shell .army-sidebar .enemy-models{overflow:visible}
+  .planner-shell .army-sidebar :is(.army-roster-unit,.opponent-unit){grid-template-columns:minmax(0,1fr) 44px 42px}
+  .planner-shell .army-sidebar :is(.army-roster-unit,.opponent-unit) button{font-size:12px}
+  .planner-shell .planner-context-row .planner-army-select{width:100%;font-size:11px}
+  .planner-shell .planner-context-row .planner-army-select select{flex:1}
+  .planner-shell .planner-context-row select,.planner-shell .planner-toolstrip button,.planner-shell .planner-controls summary{min-height:31px;font-size:11px}
+  .planner-shell .planner-context-row .matchup-selector{flex:1 0 34%;min-width:0}
+  .planner-shell .matchup-selector select{min-width:0;width:100%}
+  .planner-shell .planner-context-row .matchup-versus{display:block}
+  .planner-shell .planner-controls summary{padding:7px}
+  .planner-shell .planner-main-row .threat-sidebar{order:3;max-height:none;width:100%}
+  .planner-shell .roster-reserve input{width:19px;height:19px}
+  .planner-shell .deploy-buttons button{min-height:34px}
+}

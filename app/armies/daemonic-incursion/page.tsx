@@ -56,6 +56,7 @@ export default function DaemonicIncursion() {
       <p>Recent results include five-monster armies close to yours, plus builds that trade a monster or two for more supporting units. Start with Mark’s roster for comparison and Brendan’s game for a recent win.</p>
     </header>
     <nav className="daemons-nav" aria-label="On this page">
+      <Link href="/matchups/daemons-votann/">2,000 vs Votann</Link><Link href="/planner/">Interactive deployment</Link>
       <a href="#results">Tournament results</a><a href="#watch">Winning VODs</a><a href="#your-list">Your Monster Mash</a><a href="#rules">Rules reminders</a><a href="#sources">Sources</a>
     </nav>
 
