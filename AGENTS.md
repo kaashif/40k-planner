@@ -7,3 +7,9 @@ To answer “why”, look up a unit, opponent or mission with `node scripts/40k-
 ## Generating a deployment from scratch
 
 Read [the generation and review guide](docs/deployment-generation.md). Save the matchup decisions, evidence and exceptions in a reusable brief under `plans/briefs/`. Generate from the roster and matching map revision, then inspect the board, first moves, both turn orders and reserve fallback. Keep the editor import and the explanation together. Preserve reviewed openings and user saves unless asked to replace them.
+
+## Reviewing Kaashif’s feedback
+
+Compare the reviewed position with the proposed change on the same layout and turn order. Test both against the same enemy response. Explain what changes for scoring, exposure, movement and the next trade. Apply improvements to the relevant brief or generator, regenerate and recheck affected layouts, and save the reason with the change.
+
+If you disagree, show a relevant timestamped VOD or a screenshot that demonstrates the disputed point. For a geometry question, mark the bases, route and measurements on the actual board. Explain what the evidence establishes, differences from this matchup, the tradeoff and when the alternative would be better. If the evidence is inconclusive, say so and keep the decision open. Distinguish personal preferences from factual claims.
