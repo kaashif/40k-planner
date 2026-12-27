@@ -1,6 +1,8 @@
-# Daemons into Custodes on all three layouts
+# Daemons into Custodes on the wide map and Search and Destroy
 
-[Layout A](custodes-centre-a.png) · [Search and Destroy B](custodes-centre-b.png) · [Layout C](custodes-centre-c.png) · [Deployment brief](../../plans/briefs/custodes-centre.json) · [Opposing rules audit](../../plans/opponents/custodes.json)
+[Wide C, Daemons along the bottom](custodes-wide-c.png) · [Search and Destroy B](custodes-centre-b.png) · [C in editor orientation](custodes-centre-c.png) · [Deployment brief](../../plans/briefs/custodes-centre.json) · [Opposing rules audit](../../plans/opponents/custodes.json)
+
+For this game, review only the wide map (C) and Search and Destroy (B). [Layout A](custodes-centre-a.png) remains available for reference. The wide preview rotates the editor view clockwise so our home is on the left and the expansion is on the right. All written coordinates and directions below use the original editor orientation.
 
 These are proposed openings for the [2,000-point Daemons](../../armies/daemons-2000.json) on the December 2026 PF-TH maps. Blue plays Take and Hold into Purge. Red illustrates all nine opposing units deployed on the board, including Trajann with three Allarus. Confirm their detachments, weapons, remaining CP and reserves. Coordinates are inches right and down from the top left. Check the actual Caladius Frame and wings.
 
