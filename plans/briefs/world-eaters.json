@@ -1,0 +1,389 @@
+{
+  "name": "Daemonic Incursion vs World Eaters · Search and Destroy",
+  "matchup": "PF-TH",
+  "mission": "TH",
+  "points": 2000,
+  "reserveCap": 1000,
+  "sources": [
+    "armies/daemons-2000.json",
+    "app/matchups/daemons-world-eaters/board.ts",
+    "plans/opponents/world-eaters.json",
+    "https://wahapedia.ru/wh40k11ed/factions/world-eaters/",
+    "https://wahapedia.ru/wh40k11ed/the-rules/core-rules/",
+    "https://wahapedia.ru/wh40k11ed/factions/chaos-daemons/Bloodthirster",
+    "https://wahapedia.ru/wh40k11ed/factions/chaos-daemons/"
+  ],
+  "opponent": "Two Forgefiends, Angron, two regular and two Exalted Eightbound squads, three Slaughterbound including the Glaive leader, Khârn and ten Berzerkers in a Rhino, Jakhals and Goremongers. Assume Berzerker Warband and Vessels of Wrath. Test Bloodlust active and two CP before any other spend.",
+  "intent": "Put the GUO on the inward diagonal and invite the charge. Hold 1 CP for the Bloodthirster. If free, head for both centres as a group after checking the Forgefiends. Keep all ten Hounds on home and the Nurglings on the outside Scout lane.",
+  "groups": [
+    {
+      "id": "G",
+      "goal": "central",
+      "job": "Invite the charge and absorb shooting. A lone Forgefiend angle is acceptable. If free, Advance for the near centre on a 5+. On 2–4 stage for a normal move onto both next turn. On 1 stage for another Advance. Keep the left shoulder open for the Bloodthirster."
+    },
+    {
+      "id": "B",
+      "goal": "central",
+      "angle": -70,
+      "job": "Use Wreathed against the Forgefiends. Stay close to both monsters, watch the right flank and keep the left landing clear. Recheck after every move."
+    },
+    {
+      "id": "T",
+      "goal": "central",
+      "angle": -90,
+      "link": [
+        "B",
+        6
+      ],
+      "job": "Save 1 CP. If they only tag the GUO, check the closest charging base and the whole landing. Heroic on foot and sweep the Berzerkers if the trade is good. They can fight first and hit you. Decline a trap and hit back next turn."
+    },
+    {
+      "id": "H",
+      "goal": "home",
+      "job": "All five on the right edge of home. Leave the elbow clear for the rear pack. Recheck deep strikes before peeling away.",
+      "angle": 90
+    },
+    {
+      "id": "R",
+      "goal": "home",
+      "job": "Turn the corner and run along the rear edge of home. Keep all five bases touching the footprint. Release only once the rear is safe."
+    },
+    {
+      "id": "F",
+      "goal": "home",
+      "job": "Hide behind the home ruin in Be’lakor’s aura. Burn light contesting units. Recheck the far right before Exalted can arrive and when Be’lakor moves.",
+      "formation": "sheltered"
+    },
+    {
+      "id": "P",
+      "goal": "expansion",
+      "job": "The lead model reaches the expansion on a 4+ Advance along the shown route. Take it only if it survives or the trade scores. Otherwise hold the left rear and stage for round two.",
+      "advanceTo": [
+        [
+          15.39,
+          52.63
+        ],
+        [
+          23.44,
+          58.52
+        ],
+        [
+          15.44,
+          54.15
+        ],
+        [
+          17.8,
+          55.74
+        ],
+        [
+          20.25,
+          57.62
+        ],
+        [
+          22.01,
+          57.87
+        ],
+        [
+          15.44,
+          55.53
+        ],
+        [
+          17.8,
+          57.12
+        ],
+        [
+          20.25,
+          59.0
+        ],
+        [
+          22.01,
+          59.25
+        ]
+      ],
+      "formation": "rearRanks"
+    },
+    {
+      "id": "N",
+      "goal": "expansion",
+      "infiltrate": 8,
+      "job": "Take the outside file early if Goremongers can steal it. Deny the expansion-side Eightbound Scout. If contested, measure from their bases and adjust or decline the sacrifice. Never wrap the GUO."
+    },
+    {
+      "id": "K",
+      "reserve": "Deep Strike",
+      "job": "Use a sheltered turn-two entry, or Rapid Ingress after their movement if CP and the route allow. Punish the unit that commits second."
+    },
+    {
+      "id": "J",
+      "reserve": "Deep Strike",
+      "job": "Keep all seven mounted ovals together. Land opposite a cleared lane to the expansion or centre. If blocked, use the safer outside pocket."
+    }
+  ],
+  "branches": {
+    "Going first": "Advance the GUO for the near centre even if a Forgefiend can see it. Bring Be’lakor and the Bloodthirster along. A 5+ reaches the nearer centre. On 2–4 stage for a normal move onto both, on 1 stage for another Advance. Take the 6.68″ short stop only if concentrated shooting plus melee would break the position. Hold the Plaguebearers back if moving them gives away an easy kill.",
+    "Going second": "Keep 1 CP. At the end of their Charge phase check whether only the GUO is engaged. If the Bloodthirster is free, measure to a charger and check the whole path. Use Leap to Defend and sweep if the trade is worth their first swing. If pinned, blocked or facing a second hammer, keep the CP and reassess after the fight.",
+    "Round two": "Check expansion control in Command. With a clear lane, put the GUO across both middle footprints. If still pinned, clear the fight first. Recheck actual control and the mission cap. Keep a second answer for Angron or the Glaive squad.",
+    "If screened": "Clear a flank for round two. Try Skarbrand first on a sheltered lane near the fighting. Offset the mounted unit to fit seven ovals. If closed, test the opposite flank before committing and resolve starting reserves by the deadline.",
+    "Closing turns": "Preserve home denial while Exalted can drop. Use the mobile Hounds to flip a point once the back is secure. Avoid feeding Purge a kill with no scoring gain.",
+    "Before the roll": "Contest the outside Scout lane early because Goremongers can infiltrate. If they win it, measure their flank threat before placing support. Build the Hound L on home. Keep the monsters together and aim the GUO toward the Rhino’s approach."
+  },
+  "army": "armies/daemons-2000.json",
+  "layoutPrefix": "take-and-hold-vs-purge-the-foe-",
+  "evidence": {
+    "title": "Happy Krumping · Purge the Foe · 11:13",
+    "url": "https://www.youtube.com/watch?v=vPnYI4JFKVY&t=673s",
+    "note": "Take and Hold can make Purge chase scoring. Here, risk the Nurglings only to deny an important Scout or infiltration route. The commentary discusses the mission, not this layout."
+  },
+  "opposingList": "world-eaters",
+  "layout": "B",
+  "availableCP": 2,
+  "checks": {
+    "homeDiagonal": true,
+    "enemyInfiltratorMm": 32,
+    "exampleDrops": [
+      {
+        "unit": "M",
+        "centres": [
+          [
+            16.45,
+            24.45
+          ],
+          [
+            17.7,
+            25.9
+          ],
+          [
+            16.25,
+            25.9
+          ],
+          [
+            17.7,
+            27.35
+          ],
+          [
+            19.15,
+            27.35
+          ],
+          [
+            17.7,
+            28.95
+          ],
+          [
+            19.15,
+            28.95
+          ],
+          [
+            20.6,
+            28.95
+          ]
+        ]
+      }
+    ],
+    "reviewOverlay": true,
+    "aura": "B",
+    "radius": 6,
+    "targetLimit": 18,
+    "protect": [
+      "G",
+      "T",
+      "H",
+      "R",
+      "F"
+    ],
+    "arrivalMm": 40,
+    "exclusion": 8,
+    "anchors": [
+      "H",
+      "R",
+      "F",
+      "T"
+    ],
+    "rearDepth": 14,
+    "rearLeft": 19,
+    "scoutLane": {
+      "id": "E1",
+      "unit": "Eightbound",
+      "move": 6,
+      "x": 12.05,
+      "y": 29.05,
+      "baseMm": 40,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0.43,
+          -1.85
+        ],
+        [
+          1,
+          -3.8
+        ]
+      ]
+    },
+    "homeEdge": [
+      "H",
+      "R"
+    ],
+    "monsterCluster": {
+      "units": [
+        "G",
+        "B",
+        "T"
+      ],
+      "maxGap": 2
+    },
+    "bait": {
+      "unit": "G",
+      "counter": "T",
+      "attacker": "passengers",
+      "heroic": {
+        "contacts": [
+          [
+            25.55,
+            49.57,
+            32
+          ],
+          [
+            27.03,
+            47.31,
+            32
+          ],
+          [
+            28.56,
+            46.56,
+            32
+          ],
+          [
+            25,
+            47.13,
+            32
+          ],
+          [
+            26.15,
+            46.25,
+            32
+          ],
+          [
+            27.51,
+            45.72,
+            32
+          ],
+          [
+            29.4,
+            45.5,
+            32
+          ],
+          [
+            23.65,
+            46.85,
+            32
+          ],
+          [
+            24.76,
+            45.76,
+            32
+          ],
+          [
+            23.35,
+            45.33,
+            32
+          ],
+          [
+            27.94,
+            44.21,
+            40
+          ]
+        ],
+        "land": [
+          23,
+          52.1
+        ]
+      }
+    },
+    "middle": {
+      "unit": "G",
+      "waypoints": [
+        [
+          29.65,
+          43.13
+        ],
+        [
+          29.38,
+          42.17
+        ],
+        [
+          29.05,
+          41.42
+        ],
+        [
+          28.55,
+          40.58
+        ],
+        [
+          27.12,
+          38.94
+        ]
+      ],
+      "stops": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "finish": [
+        27.29,
+        35.0
+      ],
+      "support": {
+        "B": [
+          29.4,
+          48.95
+        ],
+        "T": [
+          24.72,
+          47.45
+        ]
+      },
+      "flyTo": {
+        "T": [
+          24.33,
+          39.08
+        ],
+        "B": [
+          29.72,
+          39.4
+        ]
+      }
+    },
+    "reviewForwardFlank": true,
+    "homeFire": {
+      "guns": [
+        "F1",
+        "F2"
+      ],
+      "radius": 6,
+      "range": 36,
+      "at": [
+        14.5,
+        20
+      ],
+      "angle": 45,
+      "ray": [
+        [
+          16.17,
+          21.67
+        ],
+        [
+          29.67,
+          38.94
+        ]
+      ],
+      "stop": 4,
+      "fallback": 0
+    },
+    "onDiagonal": "G"
+  },
+  "formation": "compactMelee"
+}

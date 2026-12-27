@@ -10,6 +10,7 @@ import {
   roster,
   checklist,
   describeThreat,
+  threatReport,
 } from "./opponent-checks.mjs";
 import { samples, wingsOf } from "../app/planner/sight.ts";
 
@@ -20,7 +21,24 @@ if (!file || !dir || !/^([ABC])$/.test(letter))
   );
 const read = (file) => JSON.parse(readFileSync(file, "utf8"));
 const brief = read(file);
+if (brief.layout && brief.layout !== letter)
+  throw Error("This brief is scoped to layout " + brief.layout);
 if (brief.opposingList) brief.assessment = assess(roster(brief.opposingList));
+if (brief.formation === "compactMelee") {
+  const rows = Array.from({ length: 45 }, (_, i) => [i + 1, i + 1]);
+  const probe = {
+    enemyGaps: {},
+    enemyReserves: [],
+    enemyZoneGaps: Object.fromEntries(rows),
+  };
+  const likely = threatReport(
+    brief.assessment,
+    probe,
+    brief.likelyCharge,
+    brief.availableCP,
+  ).filter((t) => t.likely);
+  brief.safeGap = Math.max(0, ...likely.map((t) => t.gap));
+}
 const adjustment = brief.adjustments?.[letter];
 if (adjustment) {
   Object.assign(brief.branches, adjustment.branches);
@@ -56,10 +74,17 @@ for (const g of brief.groups) {
   Object.assign(g, {
     name: members.map((u) => u.name).join(" + "),
     models: models.length,
-    base: [first.widthMm, first.heightMm],
+    // Python uses board-aligned diameters. The exported planner uses the
+    // original base dimensions with its own rotation.
+    base:
+      Math.abs(g.angle) === 90
+        ? [first.heightMm, first.widthMm]
+        : [first.widthMm, first.heightMm],
     points: members.reduce((n, u) => n + u.points, 0),
     move: Math.min(...members.map((u) => u.movementInches)),
   });
+  if (first.widthMm !== first.heightMm && (g.angle ?? 0) % 90)
+    throw Error("Use quarter turns for oval draft formations");
   if (first.wings) {
     const origin = {
       ...first,
@@ -118,6 +143,13 @@ draft.audit = {
   threshold: report.threshold,
   pending: report.rulesPending,
   scoutLimit: report.measurements.scoutForwardLimit,
+  diagonal: report.measurements.diagonalClearance,
+  protectedRear: report.measurements.behindDiagonalCovered,
+  heroic: report.measurements.heroic,
+  middle: report.measurements.middle,
+  rearAfterMove: report.measurements.rearAfterMove,
+  monsterGaps: report.measurements.monsterGaps,
+  homeContacts: report.measurements.homeContacts,
   threats: report.threats.map((t) => ({
     target: t.target,
     likely: t.likely,

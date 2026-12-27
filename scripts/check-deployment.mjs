@@ -2,6 +2,7 @@
 import { readFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { validatePlan } from "../app/planner/plan-files.ts";
+import { chargeChance, defaultThreat } from "../app/planner/threat-utils.ts";
 import { wingsOf } from "../app/planner/sight.ts";
 import { pathToFileURL } from "node:url";
 import {
@@ -22,6 +23,7 @@ export function check(briefPath, planPath, scoutX) {
   const army = read(brief.army);
   const letter = plan.layoutId.slice(-1).toUpperCase();
   if (
+    (brief.layout && brief.layout !== letter) ||
     !["A", "B", "C"].includes(letter) ||
     plan.layoutId !== brief.layoutPrefix + letter.toLowerCase()
   )
@@ -57,18 +59,25 @@ export function check(briefPath, planPath, scoutX) {
   const examples = [];
   for (const drop of checks.exampleDrops ?? []) {
     const u = assessment?.rows.find((u) => u.id === drop.unit);
-    if (!u || u.models?.length !== 1 || u.models[0].count !== 1)
-      throw Error("Example drops require a single-model opponent entry");
+    const models = u?.models?.flatMap((m) => Array(m.count).fill(m));
+    const centres = drop.centres ?? [drop.at];
+    if (!models?.length || models.length !== centres.length)
+      throw Error(
+        "Supply one example position for every model in " + drop.unit,
+      );
     const key = assessment.id + ":" + u.id;
     if (red.some((m) => m.rosterUnitId === key)) continue;
-    examples.push({
-      ...u.models[0],
-      x: drop.at[0],
-      y: drop.at[1],
-      angle: drop.angle ?? 0,
-      key,
-      unit: u.id,
-    });
+    centres.forEach(([x, y], i) =>
+      examples.push({
+        ...models[i],
+        x,
+        y,
+        angle: drop.angle ?? 0,
+        key,
+        unit: u.id,
+        infiltrates: u.infiltrates,
+      }),
+    );
   }
   const lane = checks.scoutLane;
   if (lane?.id && lane.offsets) {
@@ -112,6 +121,15 @@ export function check(briefPath, planPath, scoutX) {
     throw Error(result.stderr || "Geometry check failed");
   const report = JSON.parse(result.stdout);
   const metrics = report.measurements;
+  if (metrics.heroic) {
+    const settings = { ...defaultThreat, move: 0 };
+    metrics.heroic.probability = chargeChance(metrics.heroic.charge, settings);
+    metrics.heroic.withReroll = chargeChance(
+      metrics.heroic.charge,
+      settings,
+      true,
+    );
+  }
   report.threshold = brief.likelyCharge ?? 0.5;
   report.rulesPending = assessment?.missingRules.slice() ?? [
     "No opposing roster and rule audit. Supply the actual list.",
@@ -171,7 +189,8 @@ export function check(briefPath, planPath, scoutX) {
         t.target === bait?.unit &&
         !!bait.counter &&
         t.id === bait.attacker &&
-        (!bait.stage || !!metrics.counterRoute);
+        (!bait.stage || !!metrics.counterRoute) &&
+        (!bait.heroic || !!metrics.heroic);
     const likely = new Map();
     for (const t of report.threats) {
       if (!t.likely) continue;

@@ -101,6 +101,8 @@
     details {
       margin: 12px 0;
     }
+    .fire,
+    .middle,
     .trade,
     .scout,
     .aura,
@@ -108,6 +110,8 @@
     .walk {
       display: none;
     }
+    .show-fire .fire,
+    .show-middle .middle,
     .show-trade .trade,
     .show-scout .scout,
     .show-aura .aura,
@@ -241,11 +245,11 @@
       <details open>
         <summary>How to read the checks</summary>
         <p>
-          Each walk tests the whole group moving straight to footprint contact
-          with everyone else stationary. Confirm control and enemy positions.
-          Visibility samples winged models from points up to 10″ beyond the
-          enemy zone. Check actual gun positions, terrain heights and wings on
-          the table.
+          The central route tests each bend and the support bases. Other walks
+          test straight paths with other units stationary. Confirm control and
+          enemy positions. Visibility samples winged models from points up to
+          10″ beyond the enemy zone. Check actual gun positions, terrain heights
+          and wings on the table.
         </p>
       </details>
       <a id="download" download="planner.json"
@@ -317,7 +321,7 @@
     }
     if (b.checks?.reviewOverlay) {
       const bait = b.checks.bait;
-      if (bait?.stage) {
+      if (bait?.stage || bait?.heroic) {
         const layer = document.createElementNS(
           "http://www.w3.org/2000/svg",
           "g",
@@ -352,24 +356,89 @@
             layer.append(ellipse);
           }
         }
-        for (const { unit, at } of b.checks.exampleDrops) {
-          const m = b.assessment.rows.find((r) => r.id === unit).models[0];
-          const path = unit === bait.attacker ? [at, bait.contact] : [at];
-          trace([at, ...path], "#a42d1c", m.widthMm / 50.8, m.heightMm / 50.8);
-          const title = document.createElementNS(layer.namespaceURI, "title");
-          title.textContent = m.name;
-          layer.lastElementChild.append(title);
+        if (bait.heroic) {
+          for (const [x, y, mm] of bait.heroic.contacts) {
+            trace(
+              [
+                [x, y],
+                [x, y],
+              ],
+              "#a42d1c",
+              mm / 50.8,
+              mm / 50.8,
+            );
+          }
+          const t = b.groups.find((g) => g.id === bait.counter);
+          trace(
+            [t.centres[0], bait.heroic.land],
+            "#a84f09",
+            t.base[0] / 50.8,
+            t.base[1] / 50.8,
+          );
+        } else {
+          for (const { unit, at } of b.checks.exampleDrops) {
+            const m = b.assessment.rows.find((r) => r.id === unit).models[0];
+            const path = unit === bait.attacker ? [at, bait.contact] : [at];
+            trace(
+              [at, ...path],
+              "#a42d1c",
+              m.widthMm / 50.8,
+              m.heightMm / 50.8,
+            );
+            const title = document.createElementNS(layer.namespaceURI, "title");
+            title.textContent = m.name;
+            layer.lastElementChild.append(title);
+          }
+          const t = b.groups.find((g) => g.id === bait.counter);
+          trace(
+            [t.centres[0], bait.stage, bait.land],
+            "#007455",
+            t.base[0] / 50.8,
+            t.base[1] / 50.8,
+          );
         }
-        const t = b.groups.find((g) => g.id === bait.counter);
-        trace(
-          [t.centres[0], bait.stage, bait.land],
-          "#007455",
-          t.base[0] / 50.8,
-          t.base[1] / 50.8,
-        );
+        if (b.checks.middle) {
+          const cfg = b.checks.middle;
+          const g = b.groups.find((g) => g.id === cfg.unit);
+          const mid = document.createElementNS(layer.namespaceURI, "g");
+          mid.classList.add("middle");
+          mid.setAttribute("pointer-events", "none");
+          el("svg").append(mid);
+          const route = [g.centres[0], ...cfg.waypoints, cfg.finish];
+          const path = document.createElementNS(layer.namespaceURI, "polyline");
+          path.setAttribute("points", route.map((p) => p.join(",")).join(" "));
+          path.setAttribute("stroke", "#00664c");
+          path.setAttribute("stroke-width", ".16");
+          path.setAttribute("fill", "none");
+          mid.append(path);
+          for (const [x, y] of [cfg.waypoints.at(-1), cfg.finish]) {
+            const circle = document.createElementNS(
+              layer.namespaceURI,
+              "circle",
+            );
+            for (const [attr, val] of Object.entries({
+              cx: x,
+              cy: y,
+              r: g.base[0] / 50.8,
+              stroke: "#00664c",
+              fill: "#00664c",
+              "fill-opacity": 0.16,
+              "stroke-width": 0.14,
+            }))
+              circle.setAttribute(attr, val);
+            mid.append(circle);
+          }
+        }
       }
       for (const [key, label] of [
         ...(bait?.stage ? [["trade", "Countercharge"]] : []),
+        ...(bait?.heroic
+          ? [
+              ["trade", "Heroic Intervention"],
+              ["middle", "GUO route"],
+            ]
+          : []),
+        ...(b.checks.homeFire ? [["fire", "Forgefiend lane"]] : []),
         ["scout", "Scout denial"],
         ["aura", "6″ aura"],
         ["screen", "Rear screen"],
@@ -378,6 +447,16 @@
         btn.textContent = label;
         btn.setAttribute("aria-pressed", "false");
         btn.onclick = () => {
+          if (
+            key === "trade" &&
+            document.body.classList.contains("show-middle")
+          )
+            el("#layers button:nth-child(2)").click();
+          if (
+            key === "middle" &&
+            document.body.classList.contains("show-trade")
+          )
+            el("#layers button").click();
           if (key === "trade" && document.body.classList.contains("moves"))
             el("#moves").click();
           btn.setAttribute(
@@ -389,10 +468,17 @@
       }
       set(
         "figcaption",
-        "Red shows forbidden Witchseeker centres and a failed straight Scout. Purple measures 6″ from Be’lakor. Teal shows where the two Hound packs and Flamers deny 40 mm arrivals. " +
+        (b.checks.homeDiagonal
+          ? "The dashed diagonal passes through the inward corner of home. "
+          : "") +
+          "Red marks the " +
+          b.checks.scoutLane.unit +
+          " Scout example and excluded endpoints. Purple measures 6″ from Be’lakor. Teal shows where the screen denies 40 mm arrivals. " +
           (bait?.stage
             ? "Countercharge shows example enemy vehicles in red and the Bloodthirster’s return in green. Leave the GUO in place for that route."
-            : "Check the barricade before the green walk."),
+            : b.checks.homeDiagonal
+              ? "Orange shows the Heroic against the red charge finish. Green shows the GUO route if free."
+              : "Check the barricade before the green walk."),
       );
     }
     set("#opponent", b.opponent);
@@ -442,6 +528,9 @@
               g.gapToEnemyZone +
               "″",
       );
+      if (g && b.audit.diagonal?.[g.id] != null)
+        el("#metrics").textContent +=
+          " · " + b.audit.diagonal[g.id] + "″ behind home diagonal";
       if (g?.visibility) {
         const v = g.visibility;
         el("#metrics").textContent +=
@@ -490,15 +579,74 @@
     select.onchange = () => inspect(select.value);
     el("#reset").onclick = () => inspect("");
     units.forEach((u) => (u.onclick = () => inspect(u.dataset.unit)));
+    const routeLabel = b.checks?.homeDiagonal ? "Advance" : "walks";
+    el("#moves").textContent = "Show " + routeLabel;
     el("#moves").hidden = !el(".walk");
     el("#moves").onclick = (e) => {
       if (document.body.classList.contains("show-trade"))
         el("#layers button").click();
       const show = document.body.classList.toggle("moves");
       e.target.setAttribute("aria-pressed", show);
-      e.target.textContent = show ? "Hide walks" : "Show walks";
+      e.target.textContent = (show ? "Hide " : "Show ") + routeLabel;
     };
     const notes = [...b.audit.pending];
+    if (b.audit.diagonal) {
+      notes.push(
+        "Every deployed base except the Nurglings clears the home diagonal by at least " +
+          Math.min(...Object.values(b.audit.diagonal)).toFixed(2) +
+          "″. " +
+          (b.audit.protectedRear
+            ? "The area of our zone behind the line denies 40 mm arrivals. "
+            : "Recheck the protected area. ") +
+          "The front of our zone is open. Recheck the left edge if the Goremongers infiltrate there.",
+      );
+    }
+    if (b.audit.heroic) {
+      const h = b.audit.heroic;
+      notes.push(
+        "On the example charge finish, spend 1 CP for Leap to Defend. The gap is " +
+          h.gap +
+          "″ and the landing takes " +
+          h.travel +
+          "″. The route needs " +
+          h.charge +
+          "+ on 2D6 (" +
+          (100 * h.probability).toFixed(1) +
+          "%, or " +
+          (100 * h.withReroll).toFixed(1) +
+          "% with a legal reroll and another CP). They have the first pick. Recheck wings and all chargers.",
+      );
+      notes.push(
+        "Monster gaps in inches · " +
+          Object.entries(b.audit.monsterGaps)
+            .map(([k, v]) => k + " " + v)
+            .join(" · ") +
+          ". Both Hound packs touch home with every base. Check the open right flank beyond home before Exalted arrive.",
+      );
+    }
+    if (b.audit.middle) {
+      const m = b.audit.middle;
+      notes.push(
+        "GUO route to both centres if clear. Check support and actual enemies before moving.\n" +
+          m.stops
+            .map(
+              (s) =>
+                (s.advance ? "Advance " + s.advance + "+" : "Normal move") +
+                " · " +
+                s.travel +
+                "″ to touch " +
+                s.contacts +
+                " now, then " +
+                s.nextTravel +
+                "″ " +
+                (s.nextAdvance
+                  ? "(Advance " + s.nextAdvance + "+)"
+                  : "(normal move)") +
+                " for both.",
+            )
+            .join("\n"),
+      );
+    }
     if (b.audit.scoutLimit != null)
       notes.push(
         "Including sideways Scouts, the squad’s furthest forward gain is at most " +

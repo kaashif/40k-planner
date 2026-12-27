@@ -62,30 +62,93 @@ export function roster(input) {
   }
   if (input === "world-eaters") {
     // The specific 1,995-point study, distinct from Joe's list with Spawn.
-    const pregame = {
-      A: 0,
-      E1: 6,
-      E2: 6,
-      X1: 0,
-      X2: 0,
-      L1: 0,
-      L2: 0,
-      R: 0,
-      F1: 0,
-      F2: 0,
-      M: 0,
-      D: 0,
+    const profiles = {
+      A: ["Angron", 14],
+      E1: ["Eightbound", 10, 6],
+      E2: ["Eightbound", 10, 6],
+      X1: ["Exalted-Eightbound", 10],
+      X2: ["Exalted-Eightbound", 10],
+      L1: ["Slaughterbound", 10],
+      L2: ["Slaughterbound", 10],
+      R: ["Chaos-Rhino", 12],
+      F1: ["Forgefiend", 10],
+      F2: ["Forgefiend", 10],
+      M: ["Goremongers", 9],
+      D: ["Jakhals", 7],
     };
+    const url = "https://wahapedia.ru/wh40k11ed/factions/world-eaters/";
+    const shared = {
+      chargeBonus: 1,
+      advanceBonus: 0,
+      extraMove: 0,
+      rerollCharge: false,
+      rerollAdvance: false,
+      advanceCharge: false,
+      advanceCP: 0,
+      permission:
+        "Bloodlust active. No advance and charge or native charge reroll.",
+    };
+    const rows = units
+      .filter((u) => u.enemy)
+      .map((u) => {
+        if (!profiles[u.id]) return u;
+        const [slug, move, scout = 0] = profiles[u.id];
+        const models = [];
+        for (const [, , widthMm, heightMm] of u.b) {
+          const prev = models.at(-1);
+          if (prev?.widthMm === widthMm && prev.heightMm === heightMm)
+            prev.count++;
+          else
+            models.push({
+              name: u.name,
+              count: 1,
+              widthMm,
+              heightMm,
+              move,
+              scout,
+              ...(u.id === "R" ? { shape: "hull" } : {}),
+            });
+        }
+        return {
+          id: u.id,
+          name: u.name,
+          points: u.pts,
+          source: url + slug,
+          models,
+          note: u.note,
+          ...shared,
+          move,
+          scout,
+          infiltrates: u.id === "M",
+        };
+      });
+    // Use the same starting hull for a separate passenger threat. Their points
+    // and model count are already included in the roster's transport entry.
+    rows.push({
+      ...shared,
+      id: "passengers",
+      originUnit: "R",
+      name: "Khârn + ten Berzerkers",
+      move: 8,
+      scout: 0,
+      infiltrates: false,
+      extraMove: 3,
+      advanceCharge: true,
+      advanceCP: 1,
+      permission: "Apoplectic Frenzy only for the Berzerker unit.",
+      source: url + "Khorne-Berzerkers",
+      note: "Tactical disembark before Rhino moves. Do not add its move to the charge.",
+    });
     return {
       id: "world-eaters",
       name: "World Eaters · two Forgefiends",
-      units: units
-        .filter((u) => u.enemy)
-        .map((u) => ({
-          ...u,
-          scout: pregame[u.id],
-          infiltrates: Object.hasOwn(pregame, u.id) ? u.id === "M" : undefined,
-        })),
+      units: rows,
+      rulesReview: JSON.parse(
+        readFileSync(
+          new URL("../plans/opponents/world-eaters.json", import.meta.url),
+          "utf8",
+        ),
+      ),
     };
   }
   return JSON.parse(readFileSync(input, "utf8"));
@@ -300,7 +363,7 @@ export function threatReport(a, measurements, threshold = 0.5, availableCP) {
   const threats = [];
   for (const u of a.rows) {
     if (missingFields(u).length || u.manualReview) continue;
-    const key = a.id + ":" + u.id;
+    const key = a.id + ":" + (u.originUnit ?? u.id);
     if (measurements.enemyReserves.includes(key)) continue;
     const after = measurements.afterScout?.[key];
     const actual = after ?? measurements.enemyGaps[key];

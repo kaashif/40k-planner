@@ -1,6 +1,6 @@
 # Building a deployment from scratch
 
-Begin with the [current roster](../armies/daemons-2000.json) and [Kaashif’s priorities](../README.md#daemonic-incursion-deployment-preferences). Read the supplied opposing list before choosing reserves. The [Custodes](../plans/briefs/custodes.json) and [heavy-fire Votann](../plans/briefs/votann.json) briefs capture two different decisions. Custodes A and B include layout-specific placements from review. The other drafts use placement search. Remove inherited setups, routes, examples and checks before starting a new matchup. The generator uses the planner’s roster, wing profiles, coherency checks and import validator. It never reads a previous deployment.
+Begin with the [current roster](../armies/daemons-2000.json) and [Kaashif’s priorities](../README.md#daemonic-incursion-deployment-preferences). Read the supplied opposing list before choosing reserves. The [Custodes](../plans/briefs/custodes.json) and [heavy-fire Votann](../plans/briefs/votann.json) briefs capture two different decisions. Custodes A and B include layout-specific placements from review. World Eaters B uses the compact melee formation described below. The other drafts use placement search. Remove inherited setups, routes, examples and checks before starting a new matchup. The generator uses the planner’s roster, wing profiles, coherency checks and import validator. It never reads a previous deployment.
 
 ## Produce an opening
 
@@ -19,7 +19,7 @@ Use the [40K deployment skill](../.agents/skills/40k-deployment/SKILL.md) for li
 
 ## Turn an opposing list into checks
 
-Save the opponent export and a normalized JSON file under `plans/opponents/`. Put its repo-relative path in the brief’s `opposingList`. Named inputs also exist for the [Custodes study](../app/planner/custodes.ts) and [World Eaters two-Forgefiend study](../app/matchups/daemons-world-eaters/board.ts). The latter only supplies pregame decisions. The Votann brief is a conditional heavy-fire study with an unknown list. Both need rules work before use as complete opponents.
+Save the opponent export and a normalized JSON file under `plans/opponents/`. Put its repo-relative path in the brief’s `opposingList`. Named inputs also exist for the [Custodes study](../app/planner/custodes.ts) and [World Eaters two-Forgefiend study](../app/matchups/daemons-world-eaters/board.ts). The [World Eaters audit](../plans/opponents/world-eaters.json) assumes the two-Forgefiend list. Confirm the detachments before play. The Votann brief remains a conditional heavy-fire study with an unknown list.
 
 - Use `id`, `name`, `units` and `rulesReview`. Mark `complete` false for a partial list. Start with the fields in the [Custodes rules audit](../plans/opponents/custodes.json) under `rulesReview`. Save dates, direct sources, every relevant permission and explicit absences. Confirm the roster, detachments, attachments, wargear, transports, mission restrictions and currency of the rules before setting `confirmed` true. Model other possible packages separately.
 - Use a unique entry per unit, including every duplicate. For mixed units include the models with `count`, `widthMm`, `heightMm`, `move` and `scout`. Use a unit-level `scout` override only after checking all models and granted abilities. Otherwise the smallest model Scout distance applies. Verify the fastest possible leading edge can actually maintain coherency.
@@ -43,6 +43,23 @@ The draft command independently checks the exported positions. A geometry failur
 1. At 18.60″, the Telemon needs a 9+ after a normal move. The chance goes from 27.8% to 47.8% with the Dread Host charge reroll. With 1 CP for advance and charge, an Advance of 1 through 6 needs 8+, 7+, 6+, 5+, 4+ or 3+. The charge reroll raises the combined chance from 74.1% to 89.6%. With 2 CP for the permission and an optional Advance reroll, the chance reaches 94.6%. Check whether spending the spare CP on the other walker is better.
 2. If the GUO pins the Telemon in that spot, the Bloodthirster flies 9.85″ to the left. Check that other attackers have left the landing space open.
 3. The staged gap is 3.23″. Declaring Take to the Skies for the charge subtracts 2″, so the return needs 6+ on 2D6. This gives 72.2% or 92.3% with a legal full reroll. Check the tight landing after pile-ins and consolidation. If the Telemon declines, use the Plaguebearers’ 2+ Advance to contest the expansion and preserve the countercharge.
+
+## World Eaters on Search and Destroy
+
+[Review the annotated board](deployment-review/world-eaters-b.png). Use the [layout B brief](../plans/briefs/world-eaters.json) for Take and Hold into Purge the Foe. This is a conditional study of the saved 1,995-point list. Confirm the opponent’s actual rules and drops.
+
+```sh
+node scripts/draft.mjs plans/briefs/world-eaters.json B .cache/draft/world-eaters/B
+node scripts/check-deployment.mjs plans/briefs/world-eaters.json .cache/draft/world-eaters/B/planner.json --strict
+```
+
+Open the generated `index.html` and toggle **Heroic Intervention**, **GUO route** and **Forgefiend lane** separately. The formation computes the starting positions from the map and bases. This brief supplies the intended exits, orientations, sample contacts and scoring waypoints. Rebuild those assumptions for different terrain. The automatic route search samples round-base movement at ⅛″ resolution and rechecks straight segments. The reviewed routes also check support bases and the follow-up. Movement assumes an open lane. Check actual models, wings, heights, engagement, pile-ins and OC on the table.
+
+- The GUO’s front edge touches the inward diagonal. Keep Be’lakor and the Bloodthirster within 2″ of both other monsters in this example. Leave the GUO open. Contest the outside Scout route early if the Goremongers threaten it. Put every Hound base on the home footprint. The Flamers shelter inside home. The back 14″ from x = 19″ is covered against a 40 mm base, with a possible forward pocket on the far right. Recheck before enemy reserves arrive.
+- For the [World Eaters](https://wahapedia.ru/wh40k11ed/factions/world-eaters/) test, assume Bloodlust, a tactical disembark before the Rhino moves, Apoplectic Frenzy and a spare CP. At 22.99″ the Berzerkers need 10+, 9+, 8+, 7+, 6+ or 5+ for Advances 1–6. That gives 50.0% or 69.4% with a charge reroll. At just over 23″ the rerolled estimate drops to 55.9%. Use the actual hull, obstructions and approach. The full-Scout Eightbound and Angron can threaten the same target.
+- The example charge finish leaves the [Bloodthirster](https://wahapedia.ru/wh40k11ed/factions/chaos-daemons/Bloodthirster) free. Leap to Defend costs 1 CP. The 2.16″ gap and 3.34″ grounded route need a 4+, giving 91.7% or 99.3% with a legal second CP reroll. Both units gain Fights First and the active player picks first. Check who can swing into the Bloodthirster before committing to sweep. Recheck if the charger finishes on the far side. See [core rules 11.04, 12.04 and 15.11](https://wahapedia.ru/wh40k11ed/the-rules/core-rules/).
+- With [Wreathed](https://wahapedia.ru/wh40k11ed/factions/chaos-daemons/Be-lakor) active, a [Forgefiend](https://wahapedia.ru/wh40k11ed/factions/world-eaters/Forgefiend) ending within 6″ of its home footprint can only threaten the Nurglings at setup. This uses the entire 120 mm base length as a conservative reach bound. At (14.5, 20), a stationary gun 1.80″ off home has a clear ray and a 17.86″ base gap to the near landing. The red line shows sight, while range uses the nearest edges. Accept that shot into the GUO to score. If combined threats make the full push too costly, the 6.68″ short stop keeps that class of shooter at least 18.51″ away. Further moves still need a lane check. Advancing the Plaguebearers while Be’lakor follows the GUO breaks their aura link.
+- From the short stop a 2+ Advance next turn reaches both central footprints. On the preferred push now, a 1 leaves 7.47″ to both, 2–4 leaves 6.66″ and 5+ reaches one now with 3.94″ left to both. Check the small overlaps physically. This is contact, with scoring dependent on control and mission timing.
 
 ## Make the tactical decisions
 

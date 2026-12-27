@@ -10,7 +10,8 @@ from pathlib import Path
 
 import numpy as np
 import shapely as sh
-from shapely.affinity import scale, translate
+from deployment_formations import compact_deployment
+from shapely.affinity import rotate, scale, translate
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "plans/maps"
@@ -267,6 +268,76 @@ def scout_block(lane, g, enemy, walls, occupied):
     raise ValueError("No direct Scout block found. Recheck the file or screen deeper.")
 
 
+def home_fire(brief, home, enemy, walls, terrain, placed):
+    """Bound every nearby shot, then verify a specific clear ray on this layout."""
+    cfg = brief["checks"]
+    fire = cfg["homeFire"]
+    guns = [
+        next(u for u in brief["assessment"]["rows"] if u["id"] == k)
+        for k in fire["guns"]
+    ]
+    model = guns[0]["models"][0]
+    w, h = model["widthMm"], model["heightMm"]
+    if any(
+        (u["models"][0]["widthMm"], u["models"][0]["heightMm"]) != (w, h) for u in guns
+    ):
+        raise ValueError("Check each different shooting footprint separately")
+    span = max(w, h) / 25.4
+
+    # Even pointing the long axis directly at a target, a base with any part
+    # within R of home cannot get closer than distance(home,target) - R - span.
+    def bound(obj):
+        return round(max(0, home.distance(obj) - fire["radius"] - span), 3)
+
+    fire["bounds"] = {k: bound(obj) for k, obj in placed.items()}
+    fire["possible"] = [
+        k
+        for k, obj in placed.items()
+        if bound(obj)
+        <= (
+            cfg["targetLimit"]
+            if obj.distance(placed[cfg["aura"]]) <= cfg["radius"]
+            else fire["range"]
+        )
+    ]
+    mid = cfg["middle"]
+    unit = placed[mid["unit"]]
+
+    def stop(i):
+        x, y = mid["waypoints"][i]
+        return translate(unit, x - unit.centroid.x, y - unit.centroid.y)
+
+    gun = rotate(
+        bases({"base": [w, h], "centres": [fire["at"]]})[0],
+        fire["angle"],
+        origin=fire["at"],
+    )
+    target = stop(fire["stop"])
+    ray = sh.LineString(fire["ray"])
+    if (
+        not enemy.covers(gun)
+        or gun.intersects(walls)
+        or gun.distance(home) > fire["radius"]
+        or gun.distance(target) > min(cfg["targetLimit"], fire["range"])
+        or gun.distance(sh.Point(ray.coords[0])) > 0.01
+        or target.distance(sh.Point(ray.coords[-1])) > 0.01
+        or ray.intersects(walls)
+        or any(
+            ray.intersects(t) and not (gun.intersects(t) or target.intersects(t))
+            for t in terrain
+        )
+    ):
+        raise ValueError("Recheck the near-home shot against this deployment")
+    fire["gunBase"] = [w, h]
+    fire["gap"] = round(gun.distance(target), 2)
+    fire["fallbackMinimum"] = bound(stop(fire["fallback"]))
+    fire["homeGap"] = round(gun.distance(home), 2)
+    cfg["summary"].insert(
+        0,
+        f"Forgefiend {fire['homeGap']}″ from its home edge · {fire['gap']}″ to the near landing. With Wreathed the short stop keeps a gun ending within {fire['radius']}″ of home at least {fire['fallbackMinimum']:.2f}″ away. Check guns that move further up. Starting units potentially in range near home · {', '.join(fire['possible']) or 'none'}.",
+    )
+
+
 def audit_position(brief, targets, zone, walls, placed, terrain, enemy):
     cfg = brief["checks"]
     aura = placed[cfg["aura"]]
@@ -349,10 +420,15 @@ def audit_position(brief, targets, zone, walls, placed, terrain, enemy):
     cfg["zoneCovered"] = covered(zone, placed)
     rear = sh.box(cfg.get("rearLeft", 0), 60 - cfg["rearDepth"], 44, 60)
     cfg["rearCovered"] = covered(rear, cfg["anchors"])
+    if cfg.get("homeDiagonal"):
+        cfg["corner"] = min(
+            targets["home"].exterior.coords,
+            key=lambda p: np.hypot(p[0] - 22, p[1] - 30),
+        )
     lane = cfg["scoutLane"]
     cfg["summary"] = [
         f"Example Scout file at x = {lane['x']}″. A straight {lane['move']}″ Scout fails. The first excluded endpoint is about {lane['forwardLimit']:.2f}″ ahead. Check other angles.",
-        f"{cfg['arrivalMm']} mm arrivals · deployment zone {'closed' if cfg['zoneCovered'] else 'has gaps'} at setup. With only the two packs and Flamers, the rear {cfg['rearDepth']}″ from x = {cfg.get('rearLeft', 0)}″ to the right edge {'is covered' if cfg['rearCovered'] else 'has gaps'}. Recheck after losses or pickups.",
+        f"{cfg['arrivalMm']} mm arrivals · deployment zone {'closed' if cfg['zoneCovered'] else 'has gaps'} at setup. With {', '.join(cfg['anchors'])} in place, the rear {cfg['rearDepth']}″ from x = {cfg.get('rearLeft', 0)}″ to the right edge {'is covered' if cfg['rearCovered'] else 'has gaps'}. Recheck after losses or pickups.",
         (
             "The GUO walk depends on the short barricade. Verify height and contact. "
             if any(g.get("conditional") for g in brief["groups"])
@@ -397,6 +473,8 @@ def generate(brief, layout, revision):
     checks = sight_checks(enemy, walls, terrain)
     cover = sh.union_all(terrain)
     occupied, placed = [], {}
+    if brief.get("formation") == "compactMelee":
+        compact_deployment(brief, targets, zone, enemy, walls, BOARD)
     for g in groups:
         if g.get("reserve"):
             continue
@@ -407,7 +485,7 @@ def generate(brief, layout, revision):
             g["centres"] = scout_block(
                 brief["checks"]["scoutLane"], g, enemy, walls, occupied
             )
-        else:
+        elif not g.get("centres"):
             g["centres"] = place(
                 g, zone, enemy, walls, occupied, goal, placed, checks, cover
             )
@@ -433,7 +511,9 @@ def generate(brief, layout, revision):
                 if enemy.distance(base) <= g["infiltrate"]:
                     raise ValueError("Infiltration gap failed")
             elif not zone.contains(base):
-                raise ValueError("Deployment zone failed")
+                raise ValueError(
+                    f"Deployment zone failed for {g['id']} {base.centroid}"
+                )
             occupied.append(base)
         prior = occupied[: -len(shapes)]
         for wing in g.get("wings", []):
@@ -456,6 +536,11 @@ def generate(brief, layout, revision):
             g["translation"] = opening(g, targets[g["goal"]], blockers.buffer(0.06))
     if brief.get("checks", {}).get("reviewOverlay"):
         audit_position(brief, targets, zone, walls, placed, terrain, enemy)
+        if brief["checks"].get("homeFire"):
+            their_home = next(
+                p for o, p in objectives if o["type"] == "home" and p != targets["home"]
+            )
+            home_fire(brief, their_home, enemy, walls, terrain, placed)
     brief.update(
         layout=layout["id"],
         primary=layout["missions"][brief["mission"]],
@@ -490,13 +575,46 @@ def audit_layers(svg, brief):
     )
     n = sh.union_all(bases(by_id["N"]))
     boundary("scout", n.buffer(8 + lane["baseMm"] / 50.8), "#b33b29")
+    if cfg.get("homeDiagonal"):
+        x, y = cfg["corner"]
+        sign = 1 if (x - 22) * (y - 30) > 0 else -1
+        svg.append(
+            f'<g pointer-events="none"><path d="M0 {y + sign * x}L44 {y - sign * (44 - x)}" stroke="#883982" stroke-dasharray=".5 .22" stroke-width=".17"/><circle cx="{x}" cy="{y}" r=".3" stroke="#fff" stroke-width=".09" fill="#883982"/></g>'
+        )
+    if fire := cfg.get("homeFire"):
+        x, y = fire["at"]
+        w, h = fire["gunBase"]
+        a, b = fire["ray"]
+        mid = cfg["middle"]
+        r = by_id[mid["unit"]]["base"][0] / 50.8
+        svg.append(
+            f'<g class="fire" pointer-events="none"><ellipse cx="{x}" cy="{y}" rx="{w / 50.8}" ry="{h / 50.8}" transform="rotate({fire["angle"]} {x} {y})" fill="#94231b"/><text x="{x}" y="{y + 0.29}" fill="white">F</text>'
+        )
+        for index, color in [(fire["stop"], "#b43625"), (fire["fallback"], "#00694f")]:
+            u, v = mid["waypoints"][index]
+            svg.append(
+                f'<circle cx="{u}" cy="{v}" r="{r}" fill="{color}" fill-opacity=".18" stroke="{color}" stroke-width=".16"/>'
+            )
+        svg.append(
+            f'<path d="M{a[0]} {a[1]}L{b[0]} {b[1]}" stroke="#b43625" stroke-width=".18"/></g>'
+        )
+    for drop in cfg.get("exampleDrops", []):
+        if "centres" not in drop:
+            continue
+        unit = next(u for u in brief["assessment"]["rows"] if u["id"] == drop["unit"])
+        for (x, y), model in zip(
+            drop["centres"], [m for m in unit["models"] for _ in range(m["count"])]
+        ):
+            svg.append(
+                f'<ellipse class="scout" cx="{x}" cy="{y}" rx="{model["widthMm"] / 50.8}" ry="{model["heightMm"] / 50.8}" fill="#a43529"/>'
+            )
     x, y = lane["example"]
     for dx, dy in lane.get("offsets", [])[1:]:
         svg.append(
             f'<circle class="scout" cx="{x + dx}" cy="{y + dy}" r="{lane["baseMm"] / 50.8}" fill="#ad5043" pointer-events="none"/>'
         )
     svg.append(
-        f'<g class="scout" pointer-events="none"><path d="M{x} {y}v{lane["move"]}" stroke="#b33b29" stroke-width=".16" stroke-dasharray=".3 .2"/><circle cx="{x}" cy="{y}" r="{lane["baseMm"] / 50.8}" fill="#a43529"/><text x="{x}" y="{y + 0.29}" fill="white">W</text><text x="{x}" y="{y + lane["move"] + 0.35}" fill="#a43529" font-size="1.6">×</text></g>'
+        f'<g class="scout" pointer-events="none"><path d="M{x} {y}v{lane["move"]}" stroke="#b33b29" stroke-width=".16" stroke-dasharray=".3 .2"/><circle cx="{x}" cy="{y}" r="{lane["baseMm"] / 50.8}" fill="#a43529"/><text x="{x}" y="{y + 0.29}" fill="white">{escape(lane["unit"][0])}</text><text x="{x}" y="{y + lane["move"] + 0.35}" fill="#a43529" font-size="1.6">×</text></g>'
     )
 
 
@@ -530,14 +648,18 @@ def diagram(brief, zones, walls, objectives, cover):
         svg.append(
             f'<g data-unit="{escape(g["id"])}"><title>{escape(g["name"])}</title>'
         )
-        for x, y in g["centres"]:
+        for i, (x, y) in enumerate(g["centres"]):
             for wing in g.get("wings", []):
                 coords = " ".join(f"{x + a:.2f},{y + b:.2f}" for a, b in wing)
                 svg.append(
                     f'<polygon points="{coords}" fill="#316583" fill-opacity=".38" stroke="#084967" stroke-width=".08"/>'
                 )
-            if g.get("translation"):
-                dx, dy = g["translation"]
+            if g.get("translation") or g.get("advanceBy") or g.get("advanceTo"):
+                if g.get("advanceTo"):
+                    a, b = g["advanceTo"][i]
+                    dx, dy = a - x, b - y
+                else:
+                    dx, dy = g.get("advanceBy") or g["translation"]
                 svg.append(
                     f'<g class="walk"><path d="M{x} {y}l{dx} {dy}" stroke="#008261" stroke-width=".17"/><ellipse cx="{x + dx}" cy="{y + dy}" rx="{w / 50.8}" ry="{h / 50.8}" fill="#009970" fill-opacity=".25" stroke="#008261" stroke-width=".1"/></g>'
                 )

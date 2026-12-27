@@ -1,0 +1,20 @@
+{
+  "reviewed": "2026-12-27",
+  "confirmed": false,
+  "scope": "Saved 1,995-point two-Forgefiend list. Confirm Berzerker Warband plus Vessels of Wrath, Glaive, passengers, hull size and actual reserves. Assume Unbridled Bloodlust active and two unspent CP for their opening turn.",
+  "sources": [
+    "https://wahapedia.ru/wh40k11ed/factions/world-eaters/",
+    "https://wahapedia.ru/wh40k11ed/the-rules/core-rules/",
+    "https://wahapedia.ru/wh40k11ed/factions/world-eaters/Kh-rn-The-Betrayer",
+    "https://wahapedia.ru/wh40k11ed/factions/world-eaters/Slaughterbound"
+  ],
+  "army": "Angron as Warlord adds 1 CP at round start. His Blessings rerolls require him on the board. Test Unbridled Bloodlust for +1 charge. Remove it if inactive. Rage-fuelled Invigoration can extend pile-in and consolidation to 6″, so avoid feeding them a bridge. Other blessings can improve melee or allow fighting on death.",
+  "detachments": "Berzerker Warband adds melee attacks. Vessels of Wrath improves eligible characters in the fight. Neither gives a universal Scout, advance and charge or charge reroll.",
+  "enhancements": "Berzerker Glaive on the attached Slaughterbound adds attacks and damage. No Battle-lust on this list. Do not import its extra bonus or reroll from Joe’s list.",
+  "attachments": "Khârn leads ten Berzerkers. His hit and wound rerolls are separate from charges. One Slaughterbound joins Exalted. They can Deep Strike but cannot Scout together. Two solo Slaughterbound have no Scout.",
+  "transports": "Tactical disembark before moving the Rhino gives the passengers up to 3″ of reach. Add their own M8. Never add Rhino movement as well. Rapid disembark after moving cannot charge. Meet Any Challenge can disembark passengers when we finish a move within 8″. Check actual hull and room for eleven models.",
+  "stratagems": "Only the Berzerkers can use 1 CP Apoplectic Frenzy just after selection to Advance. A further CP can reroll that Advance or their later charge. Budget once per phase. Berzerker’s Wrath can fix Blood Surge at 8″ after losses to our shooting. Check Blood Offering for control, Frenzied Resilience, Hack and Slash, Skulls for the Skull Throne, Scorn the Witch, Aspire to Infamy and Punish the Craven before resolving the trade.",
+  "movement": "Both regular Eightbound units Scout 6″. Goremongers infiltrate and may react D6″ when we finish within 8″ while they are unengaged. Check Angron’s 100 mm landing and subtract 2″ for each move using Take to the Skies. His fallback denial and Punish the Craven can trap an exposed screen.",
+  "reserves": "Angron and both Exalted groups can start off board. Check actual declarations, Ingress timing, 40 mm arrival denial and a 50 mm leader with the led group. Recheck Angron’s return if destroyed.",
+  "shooting": "Check both moved Forgefiends, including their 36″ Hades guns, closest eligible target rerolls within 18″ and ectoplasma. Recheck Wreathed after movement. Do not trigger a Berzerker surge without a plan."
+}

@@ -84,3 +84,70 @@ test("validate the exported markers again after an edit", (t) => {
     !changed.threats.some((t) => t.id === "telemon" && t.target === "G"),
   );
 });
+
+test("World Eaters B keeps a melee landing, a guarded home and a two-centre route", (t) => {
+  const out = mkdtempSync(join(tmpdir(), "40k-melee-"));
+  t.after(() => rmSync(out, { recursive: true, force: true }));
+  const brief = "plans/briefs/world-eaters.json";
+  execFileSync(process.execPath, [
+    "--no-warnings",
+    "scripts/draft.mjs",
+    brief,
+    "B",
+    out,
+  ]);
+  const read = (name) => JSON.parse(readFileSync(join(out, name), "utf8"));
+  const { errors, measurements: m, threats } = read("checks.json");
+  assert.deepEqual(errors, []);
+  assert.equal(m.diagonalClearance.G, 0);
+  assert.deepEqual(m.homeContacts, { H: 5, R: 5 });
+  assert.ok(Object.values(m.monsterGaps).every((g) => g < 2));
+  assert.ok(
+    m.rearCovered && Object.values(m.rearAfterMove).every((v) => v === null),
+  );
+  assert.equal(m.heroic.models, 11);
+  assert.equal(m.heroic.charge, 4);
+  assert.equal(m.heroic.probability, 33 / 36);
+  assert.equal(m.middle.finishContacts, 2);
+  assert.deepEqual(m.objectiveSearch.byRoll, [0, 0, 0, 0, 0, 1, 1]);
+  assert.deepEqual(
+    m.middle.stops.map((s) => s.nextAdvance),
+    [2, 1, 0, 0],
+  );
+  const d = read("deployment.json");
+  assert.equal(d.groups.find((g) => g.id === "F").visibility.inRange, 0);
+  assert.deepEqual(d.checks.homeFire.possible, ["N"]);
+  assert.ok(
+    d.checks.homeFire.fallbackMinimum > 18 && d.checks.homeFire.gap < 18,
+  );
+  const rush = threats.find(
+    (t) =>
+      t.id === "passengers" &&
+      t.target === "G" &&
+      t.mode === "Advance + charge reroll",
+  );
+  assert.ok(rush.deliberate && rush.likely && rush.cp === 2);
+  assert.deepEqual(rush.dice, [10, 9, 8, 7, 6, 5]);
+  assert.ok(
+    !threats.some(
+      (t) => ["B", "T", "P", "F", "H", "R"].includes(t.target) && t.likely,
+    ),
+  );
+  const plan = read("planner.json");
+  const unit = (id) => plan.markers.find((m) => m.rosterUnitId === id);
+  unit("cd-g").y -= 0.4;
+  unit("cd-h").x += 3;
+  unit("cd-t").x += 6;
+  const file = join(out, "edited.json");
+  writeFileSync(file, JSON.stringify(plan));
+  const bad = check(brief, file);
+  const issues = bad.errors.join(" ");
+  for (const pattern of [
+    /crosses home diagonal/,
+    /bases on the home edge/,
+    /Monster support gap/,
+    /Heroic/,
+  ])
+    assert.match(issues, pattern);
+  assert.ok(!bad.threats.some((r) => r.deliberate));
+});
