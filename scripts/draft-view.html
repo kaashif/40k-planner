@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Deployment study</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f6f6f1;
+      color: #152e3d;
+      font: 16px/1.45 system-ui;
+    }
+    main {
+      display: grid;
+      grid-template-columns: minmax(330px, 1fr) 440px;
+      gap: 32px;
+      max-width: 1220px;
+      padding: 24px;
+      margin: auto;
+    }
+    figure {
+      position: sticky;
+      top: 12px;
+      margin: 0;
+      align-self: start;
+    }
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 83vh;
+    }
+    figcaption {
+      text-align: center;
+      color: #465863;
+      font-size: 13px;
+      margin: 10px auto;
+      max-width: 520px;
+    }
+    h1 {
+      font: 600 33px/1.1 Georgia;
+      margin: 9px 0;
+    }
+    h2 {
+      font-size: 18px;
+      margin: 22px 0 6px;
+    }
+    small {
+      color: #18665d;
+      text-transform: uppercase;
+      letter-spacing: 1.3px;
+      font-weight: 700;
+    }
+    p {
+      margin: 8px 0 14px;
+    }
+    a {
+      color: #075b72;
+    }
+    button,
+    select {
+      font: inherit;
+      font-weight: 600;
+      color: inherit;
+      background: white;
+      border: 1px solid #b5c4c5;
+      padding: 9px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button[aria-pressed="true"] {
+      background: #104b60;
+      color: white;
+    }
+    select {
+      width: 100%;
+      margin: 8px 0;
+    }
+    section {
+      border-top: 1px solid #ccd5d4;
+      padding: 13px 0;
+    }
+    #notes {
+      border-left: 4px solid #b16828;
+      padding-left: 12px;
+      font-size: 14px;
+    }
+    #metrics,
+    details {
+      font-size: 14px;
+      color: #465863;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: bold;
+    }
+    details {
+      margin: 12px 0;
+    }
+    .walk {
+      display: none;
+    }
+    .moves .walk {
+      display: inline;
+    }
+    g[data-unit] {
+      cursor: pointer;
+    }
+    .dim {
+      opacity: 0.26;
+    }
+    #key {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      margin: 10px 0;
+    }
+    #key button {
+      font-size: 13px;
+      padding: 6px;
+      text-align: left;
+    }
+    #key b {
+      display: inline-block;
+      text-align: center;
+      min-width: 20px;
+      background: #084967;
+      color: white;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+    header {
+      grid-column: 1/-1;
+    }
+    header p {
+      margin: 0;
+    }
+    #action {
+      color: #126044;
+      font-weight: 600;
+    }
+    @media (max-width: 820px) {
+      main {
+        display: block;
+        padding: 16px;
+      }
+      figure {
+        position: static;
+        margin: 16px 0;
+      }
+      svg {
+        max-height: 65vh;
+      }
+      h1 {
+        font-size: 26px;
+      }
+      select {
+        font-size: 16px;
+      }
+    }
+    @media print {
+      figure {
+        position: static;
+      }
+      main {
+        padding: 0;
+        grid-template-columns: 1fr 40%;
+      }
+      button {
+        display: none;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <small id="meta"></small>
+      <h1></h1>
+      <p id="intent"></p>
+    </header>
+    <figure>
+      BOARD_SVG
+      <figcaption>
+        Gold objectives · Grey terrain · Blue deployment · Red firing lines<br />Tap
+        a unit or select it below. Green outlines show tested walks.
+      </figcaption>
+    </figure>
+    <article>
+      <section>
+        <button id="moves" aria-pressed="false">Show walks</button>
+        <button id="reset">All units</button>
+        <div id="key"></div>
+        <select aria-label="Inspect unit"></select>
+        <div id="job"></div>
+        <div id="metrics"></div>
+        <details id="positions" hidden>
+          <summary>Base centres in inches from top left</summary>
+          <p id="coords"></p>
+        </details>
+        <div id="action"></div>
+      </section>
+      <section id="notes"></section>
+      <h2>Opening decision</h2>
+      <div id="order"></div>
+      <p id="choice"></p>
+      <div id="later"></div>
+      <details>
+        <summary>Opponent and film evidence</summary>
+        <p id="opponent"></p>
+        <a id="source"></a>
+        <p id="note"></p>
+      </details>
+      <details open>
+        <summary>How to read the checks</summary>
+        <p>
+          Each walk tests the whole group moving straight to footprint contact
+          with everyone else stationary. Confirm control and enemy positions.
+          Visibility samples winged models from points up to 10″ beyond the
+          enemy zone. Check actual gun positions, terrain heights and wings on
+          the table.
+        </p>
+      </details>
+      <a id="download" download="planner.json"
+        >Download editable planner file</a
+      >
+    </article>
+  </main>
+  <script>
+    const b = DRAFT_DATA;
+    document.querySelector("#download").href = URL.createObjectURL(
+      new Blob([JSON.stringify(PLAN_DATA)], { type: "application/json" }),
+    );
+    const el = (s) => document.querySelector(s),
+      set = (s, v) => (el(s).textContent = v);
+    document.title = b.name + " · " + b.layout;
+    set("h1", b.name);
+    set(
+      "#meta",
+      b.layout +
+        " · " +
+        b.primary +
+        " · " +
+        b.reservePoints +
+        " pts in reserve",
+    );
+    set("#intent", b.intent);
+    set("#opponent", b.opponent);
+    set("#source", b.evidence.title);
+    el("#source").href = b.evidence.url;
+    set("#note", b.evidence.note);
+    const select = el("select"),
+      units = [...document.querySelectorAll("[data-unit]")];
+    select.add(new Option("Select a unit for measurements", ""));
+    function inspect(id) {
+      select.value = id;
+      const g = b.groups.find((g) => g.id === id);
+      el("#positions").hidden = !g?.centres;
+      set(
+        "#coords",
+        g?.centres?.map(([x, y]) => "(" + x + ", " + y + ")").join(" · ") || "",
+      );
+      units.forEach((u) =>
+        u.classList.toggle("dim", !!g && !g.reserve && u.dataset.unit !== id),
+      );
+      for (const btn of el("#key").children)
+        btn.setAttribute("aria-pressed", btn.firstChild.textContent === id);
+      set(
+        "#job",
+        g?.job ||
+          "Reserve · " +
+            b.groups
+              .filter((g) => g.reserve)
+              .map((g) => g.name)
+              .join(", "),
+      );
+      set(
+        "#metrics",
+        !g
+          ? ""
+          : g.reserve
+            ? g.reserve + " · " + g.points + " pts"
+            : g.models +
+              (g.models === 1 ? " model" : " models") +
+              " · Move " +
+              g.move +
+              "″ · " +
+              g.goal +
+              " gap " +
+              g.gapToGoal +
+              "″ · enemy zone " +
+              g.gapToEnemyZone +
+              "″",
+      );
+      set(
+        "#action",
+        g?.translation
+          ? "Shift every base " +
+              g.translation
+                .map(
+                  (v, i) =>
+                    Math.abs(v).toFixed(2) +
+                    "″ " +
+                    (i ? (v > 0 ? "down" : "up") : v > 0 ? "right" : "left"),
+                )
+                .join(" and ")
+          : "",
+      );
+    }
+    for (const g of b.groups)
+      select.add(
+        new Option(
+          g.id + " · " + g.name + (g.reserve ? " (reserve)" : ""),
+          g.id,
+        ),
+      );
+    for (const g of b.groups.filter((g) => !g.reserve)) {
+      const btn = document.createElement("button"),
+        badge = document.createElement("b");
+      badge.textContent = g.id;
+      btn.append(badge, g.name.replace(/ · (A’rgath|Endless Gift)/, ""));
+      btn.onclick = () => inspect(g.id);
+      el("#key").append(btn);
+    }
+    inspect("");
+    select.onchange = () => inspect(select.value);
+    el("#reset").onclick = () => inspect("");
+    units.forEach((u) => (u.onclick = () => inspect(u.dataset.unit)));
+    el("#moves").hidden = !el(".walk");
+    el("#moves").onclick = (e) => {
+      const show = document.body.classList.toggle("moves");
+      e.target.setAttribute("aria-pressed", show);
+      e.target.textContent = show ? "Hide walks" : "Show walks";
+    };
+    const notes = [];
+    for (const g of b.groups) {
+      if (g.exposedFrom?.length)
+        notes.push(
+          g.name +
+            " has " +
+            g.exposedFrom.length +
+            " exposed angles. Check the red lines before committing.",
+        );
+      if (g.walk && !g.translation)
+        notes.push(
+          g.name +
+            " has no verified straight walk to the " +
+            (g.goal === "central" ? "centre" : g.goal) +
+            ". Check an Advance or stage short.",
+        );
+    }
+    set(
+      "#notes",
+      notes.join(" ") ||
+        "No clear ray found to the winged models from the sampled positions. Recheck after enemy movement.",
+    );
+    for (const [title, copy] of Object.entries(b.branches)) {
+      if (title.startsWith("Going")) {
+        const button = document.createElement("button");
+        button.textContent = title;
+        el("#order").append(button);
+        button.onclick = () => {
+          for (const other of el("#order").children)
+            other.setAttribute("aria-pressed", other === button);
+          set("#choice", copy);
+        };
+      } else {
+        const h = document.createElement("h2"),
+          p = document.createElement("p");
+        h.textContent = title;
+        p.textContent = copy;
+        el("#later").append(h, p);
+      }
+    }
+    el("#order button").click();
+  </script>
+</html>

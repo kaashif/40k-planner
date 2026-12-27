@@ -8,6 +8,8 @@ The original mission matrix is now at `/missions/`; `/planner/`, `/plans/` and `
 
 ## Daemonic Incursion deployment preferences
 
+[Generate a fresh deployment](docs/deployment-generation.md) from the roster, matchup priorities and December terrain. The offline board includes unit measurements, tested walks, both turn orders and a downloadable planner file.
+
 Use these starting priorities when adding a matchup for the [2,000-point army](armies/daemons-2000.json). Adapt them to terrain and the opponent’s actual threats. The [shared guide notes](app/matchups/DaemonPriorities.tsx) show the choices on the site.
 
 - Hide first. Test lines from plausible gun positions after movement, including Be’lakor’s, the Bloodthirster’s and Skarbrand’s wings.

@@ -1,0 +1,109 @@
+{
+  "name": "Daemonic Incursion vs Custodes",
+  "matchup": "PF-TH",
+  "mission": "TH",
+  "points": 2000,
+  "reserveCap": 1000,
+  "sources": [
+    "armies/daemons-2000.json",
+    "app/planner/custodes.ts",
+    "app/matchups/daemons-custodes",
+    "app/matchups/custodes-purge/Playbook.tsx"
+  ],
+  "opponent": "Trajann with three Allarus, two further Allarus squads (2/3), Achillus, Telemon, Caladius Annihilator, Witchseekers and two Prosecutor squads. Watch Scouts 7, advance and charge, and Allarus arrivals behind the line.",
+  "intent": "Immovable Object rewards holding the expansion into your Command phase. Add the near centre if you can keep it. Avoid giving Purge a kill and a new objective together.",
+  "groups": [
+    {
+      "id": "G",
+      "walk": true,
+      "goal": "central",
+      "job": "Walk toward the near centre. Stop short if both dreadnoughts can charge."
+    },
+    {
+      "id": "H",
+      "goal": "home",
+      "job": "Hold home and deny rear arrivals. Lift only if another unit covers the gap."
+    },
+    {
+      "id": "P",
+      "walk": true,
+      "goal": "expansion",
+      "job": "Take the expansion. Keep bodies on it until control sticks at the end of your Command phase."
+    },
+    {
+      "id": "B",
+      "goal": "central",
+      "standoff": 22,
+      "job": "Use Wreathed against shooting. Recheck the 18-inch distance after the tank moves."
+    },
+    {
+      "id": "T",
+      "goal": "central",
+      "link": [
+        "B",
+        6
+      ],
+      "standoff": 22,
+      "job": "Stage the Bloodthirster behind the first wave. Protect the countercharge lane."
+    },
+    {
+      "id": "F",
+      "goal": "expansion",
+      "job": "Cover the Plaguebearers and clear cheap contesting bodies."
+    },
+    {
+      "id": "R",
+      "goal": "central",
+      "job": "Keep a second screen between enemy melee and the monsters. Cover the rear if Allarus stay off board."
+    },
+    {
+      "id": "N",
+      "goal": "central",
+      "infiltrate": 8,
+      "job": "Screen the charge lane first. Avoid a consolidation bridge. OC 0. Adjust for enemy infiltrators."
+    },
+    {
+      "id": "K",
+      "reserve": "Deep Strike",
+      "job": "Countercharge the first exposed dreadnought."
+    },
+    {
+      "id": "J",
+      "reserve": "Deep Strike",
+      "job": "Check all seven ovals fit on the second lane before dropping Skarbrand."
+    }
+  ],
+  "branches": {
+    "Going first": "Secure the expansion with Plaguebearers and Flamers. Take centre with the Great Unclean One only if the return charge is manageable. Otherwise stage behind cover.",
+    "Going second": "If the dreadnoughts rush, screen with the mobile Hounds and keep home covered. Countercharge one exposed walker. If they hang back, take the free centre.",
+    "Round two": "Check control before moving. A held expansion plus a newly taken centre can score 5 + 3. Starting with both and retaining a centre can score 13. Preserve a countercharge if ahead.",
+    "If screened": "From round two consider Rapid Ingress for Skarbrand after enemy movement. If the centre is closed, use a safe flank and keep the Bloodcrushers offset. Measure from every enemy and check existing Shadow before relying on a shorter drop. Resolve starting reserves by round three.",
+    "Closing turns": "Trade the mobile pack for a scoring swing, keep the home pack back while Allarus can arrive and prioritise removing enemy OC over chasing the Caladius."
+  },
+  "army": "armies/daemons-2000.json",
+  "layoutPrefix": "take-and-hold-vs-purge-the-foe-",
+  "evidence": {
+    "title": "Art of War 40k · Know Thy Enemy · Adeptus Custodes · 11:54",
+    "url": "https://www.youtube.com/watch?v=7xpsXo9Je58&t=714s",
+    "note": "Sisters shelter while walkers stage in gaps. The demonstration has more walkers. Measure whether the Achillus can punish an attack on the Sisters here."
+  },
+  "adjustments": {
+    "C": {
+      "reason": "Stage both winged monsters deeper to close the firing angles on the Bloodthirster. Leave a clear lane for the Great Unclean One.",
+      "units": {
+        "B": {
+          "standoff": 28
+        },
+        "T": {
+          "standoff": 28
+        }
+      }
+    },
+    "B": {
+      "reason": "The expansion is beyond a normal Plaguebearer move. Plan for an Advance and use Flamers to cover a short roll."
+    },
+    "A": {
+      "reason": "Check the height of the light barricade before committing the Great Unclean One. Keep a staging position if it cannot cross."
+    }
+  }
+}

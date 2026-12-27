@@ -1,0 +1,101 @@
+{
+  "name": "Daemonic Incursion vs Votann · Heavy fire",
+  "matchup": "PA-TH",
+  "mission": "TH",
+  "points": 2000,
+  "reserveCap": 1000,
+  "sources": [
+    "armies/daemons-2000.json",
+    "app/matchups/daemons-votann/page.tsx",
+    "https://listhammer.info/list/12a7419dbfb307d0c2"
+  ],
+  "opponent": "List unknown. Model the published McCready example with 30 Yaegirs, three Carriers, six Pioneers, 15 Hearthguard, 12 Thunderkyn and a Hekaton. Recheck the actual Scout and teleport threats.",
+  "intent": "Keep home and secure the expansion. Threaten a third objective without exposing both winged monsters to the same firing lane.",
+  "groups": [
+    {
+      "id": "G",
+      "job": "Land on a sheltered scoring lane once the guns commit.",
+      "reserve": "Deep Strike"
+    },
+    {
+      "id": "H",
+      "goal": "home",
+      "job": "Hold home and deny rear arrivals. Lift only if another unit covers the gap."
+    },
+    {
+      "id": "P",
+      "walk": true,
+      "goal": "expansion",
+      "job": "Take the expansion. Keep bodies on it until control sticks at the end of your Command phase."
+    },
+    {
+      "id": "B",
+      "goal": "central",
+      "standoff": 22,
+      "job": "Use Wreathed against shooting. Recheck the 18-inch distance after the tank moves."
+    },
+    {
+      "id": "T",
+      "goal": "central",
+      "link": [
+        "B",
+        6
+      ],
+      "standoff": 22,
+      "job": "Stage the Bloodthirster behind the first wave. Protect the countercharge lane."
+    },
+    {
+      "id": "F",
+      "goal": "expansion",
+      "job": "Cover the Plaguebearers and clear cheap contesting bodies."
+    },
+    {
+      "id": "R",
+      "goal": "central",
+      "job": "Keep a second screen for Teleport Crests. Leave a route to the far flank."
+    },
+    {
+      "id": "N",
+      "goal": "central",
+      "infiltrate": 8,
+      "job": "Block the most valuable Scout lane. Move back if enemy infiltrators close it. OC 0."
+    },
+    {
+      "id": "K",
+      "reserve": "Deep Strike",
+      "job": "Look for a hidden Rapid Ingress with a clear exit toward the guns."
+    },
+    {
+      "id": "J",
+      "reserve": "Deep Strike",
+      "job": "Check all seven ovals fit on the second lane before dropping Skarbrand."
+    }
+  ],
+  "branches": {
+    "Going first": "Send Plaguebearers toward the expansion under Flamer cover. Leave the winged threats hidden if the Hekaton can move to shoot them.",
+    "Going second": "Let the Yaegirs commit. Clear the nearest screen with Flamers and keep the Hounds between arrivals and home. Do not chase a transport into open fire.",
+    "Round two": "Check CP and the enemy movement phase for a hidden Skarbrand Ingress. Bring the Great Unclean One onto a safe scoring lane. Measure all seven cavalry bases before spending the last pocket.",
+    "If screened": "Clear the blocking squad first or use a sheltered flank. Avoid relying on a charge from arrival. Account for remaining starting reserves by round three.",
+    "Closing turns": "Release the mobile Hounds when teleport pressure has passed. Fight for the objective that changes the score."
+  },
+  "army": "armies/daemons-2000.json",
+  "layoutPrefix": "take-and-hold-vs-priority-assets-",
+  "evidence": {
+    "title": "Art of War 40k · Chaos Daemons vs Leagues of Votann · 5:27",
+    "url": "https://www.youtube.com/watch?v=e-1qM2K3Bkg&t=327s",
+    "note": "Nanavati stages cavalry behind the central blocker and spreads Hounds. Different detachment and mission. Keep our single cavalry brick in reserve and preserve a mobile screen."
+  },
+  "adjustments": {
+    "C": {
+      "reason": "Split the monsters to avoid exposing the Bloodthirster. It starts outside Be’lakor’s protection. Keep it behind terrain until the guns move.",
+      "units": {
+        "T": {
+          "link": null
+        }
+      }
+    },
+    "A": {
+      "reason": "Check a flexible Plaguebearer formation around the expansion wall. Send Flamers first if the block cannot fit."
+    }
+  }
+}
