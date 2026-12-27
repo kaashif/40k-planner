@@ -1,0 +1,514 @@
+<!doctype html>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Wide C · Turn two against Custodes</title>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font:
+      16px/1.42 -apple-system,
+      BlinkMacSystemFont,
+      Arial,
+      sans-serif;
+    margin: 0;
+    background: #e9e6dd;
+    color: #142e43;
+  }
+  main {
+    max-width: 1420px;
+    margin: auto;
+    background: #fcfbf6;
+  }
+  nav,
+  header,
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 22px;
+  }
+  header {
+    background: #102f44;
+    color: white;
+    justify-content: space-between;
+  }
+  h1 {
+    margin: 0;
+    font-size: 24px;
+  }
+  select,
+  button {
+    background: white;
+    color: #153e55;
+    font: inherit;
+    font-weight: 600;
+    border: 1px solid #b7bdbd;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  select {
+    background: #17435a;
+    color: white;
+    border: 1px solid #799aab;
+  }
+  nav {
+    border-bottom: 1px solid #d1d5ce;
+  }
+  button[aria-pressed="true"] {
+    background: #075b61;
+    color: white;
+  }
+  section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 342px;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 500px;
+    max-height: 850px;
+    background: #f7f5ed;
+  }
+  aside {
+    padding: 18px 22px;
+    border-left: 1px solid #d1d5ce;
+  }
+  h2,
+  h3,
+  p {
+    margin: 0;
+  }
+  h2 {
+    font-size: 23px;
+    margin-bottom: 6px;
+  }
+  h3 {
+    font-size: 17px;
+  }
+  small,
+  footer {
+    font-size: 14px;
+    color: #496177;
+  }
+  .kicker {
+    font-size: 13px;
+    font-weight: 750;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #9a3a1b;
+  }
+  article {
+    padding: 13px 0;
+    border-top: 1px solid #ccd2cf;
+    margin-top: 14px;
+  }
+  article + article {
+    margin-top: 0;
+  }
+  b {
+    color: #006347;
+  }
+  strong {
+    float: right;
+    font-size: 20px;
+    color: #015e4e;
+  }
+  article p {
+    font-variant-numeric: tabular-nums;
+    font-size: 15px;
+  }
+  footer {
+    border-top: 1px solid #d1d5ce;
+    justify-content: space-between;
+  }
+  #coords {
+    font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 830px) {
+    section {
+      grid-template-columns: auto;
+    }
+    svg {
+      min-height: 0;
+    }
+    aside {
+      border-top: 1px solid #ccc;
+    }
+    button,
+    select {
+      font-size: 14px;
+    }
+    header,
+    nav {
+      padding: 10px;
+    }
+  }
+</style>
+<main>
+  <header>
+    <h1>Wide C &nbsp; / &nbsp; Daemons into Custodes</h1>
+    <select aria-label="Custodes reply" id="choice"></select>
+  </header>
+  <nav>
+    <button>Deployment</button><button>Custodes push</button
+    ><button>Our move</button><button>Our charges</button
+    ><button>Reserve option</button><button id="zoom">Full board</button>
+  </nav>
+  <section>
+    <svg
+      role="img"
+      aria-label="Map of deployment, walls and charge routes"
+      id="map"
+    ></svg>
+    <aside id="notes"></aside>
+  </section>
+  <footer>
+    <span
+      >1″ grid &nbsp; · &nbsp; Gold objectives &nbsp; · &nbsp; Grey walls &nbsp;
+      · &nbsp; Red Custodes &nbsp; · &nbsp; Dashed bases before moving</span
+    ><span id="coords">Measure from top left</span>
+  </footer>
+</main>
+<script>
+  const d = REPLAY_PLACEHOLDER;
+  const get = (id) => document.getElementById(id),
+    svg = get("map"),
+    buttons = [...document.querySelectorAll("button")];
+  let index = 3,
+    step = 3,
+    zoom = true;
+  const names = {
+    T: "Bloodthirster",
+    B: "Be’lakor",
+    G: "Great Unclean One",
+    K: "Skarbrand",
+    V: "Trajann + 3",
+    A: "Achillus",
+    D: "Telemon",
+    L: "3 Allarus",
+    R2: "2 Allarus",
+    C: "Caladius",
+    P: "Plaguebearers",
+    S: "Witchseekers",
+    J: "Bloodcrushers",
+  };
+  const ink = "#143a51",
+    red = "#a23420",
+    green = "#006650",
+    blue = "#13506d";
+  const pct = (n, rr = false) => {
+    let fails = 0;
+    for (let i = 1; i <= 6; i++)
+      for (let j = 1; j <= 6; j++) fails += i + j < n;
+    return (100 * (1 - (fails / 36) ** (rr ? 2 : 1))).toFixed(1) + "%";
+  };
+  const xy = (p) =>
+    p
+      .slice(0, 2)
+      .map((x) => +x.toFixed(2))
+      .join(", ");
+  const line = (p, c, w = 0.145, dash = "", arrow = true) =>
+    '<polyline points="' +
+    p.map((q) => q.slice(0, 2)).join(" ") +
+    '" fill="none" stroke="' +
+    c +
+    '" stroke-width="' +
+    w +
+    '" stroke-linejoin="round" stroke-dasharray="' +
+    dash +
+    '" ' +
+    (arrow ? 'marker-end="url(#arrow)"' : "") +
+    "/>";
+  const poly = (pts, c, s = "none", width = 0.07, opacity = 1, dash = "") =>
+    '<polygon points="' +
+    pts.join(" ") +
+    '" fill="' +
+    c +
+    '" stroke="' +
+    s +
+    '" stroke-width="' +
+    width +
+    '" fill-opacity="' +
+    opacity +
+    '" stroke-dasharray="' +
+    dash +
+    '"/>';
+  const tag = (x, y, t, c = ink, size = 0.67, bg = "#fcfbf5") =>
+    '<text x="' +
+    x +
+    '" y="' +
+    y +
+    '" text-anchor="middle" dominant-baseline="central" fill="' +
+    c +
+    '" font-weight="700" font-size="' +
+    size +
+    '" style="paint-order:stroke;stroke:' +
+    bg +
+    ';stroke-width:.18;stroke-linejoin:round">' +
+    t +
+    "</text>";
+  function piece(k, p, c, label = "", ghost = false) {
+    const shape = d.shapes[k];
+    let out =
+      '<g transform="translate(' +
+      p.slice(0, 2).join(" ") +
+      ") rotate(" +
+      (p[2] || 0) +
+      ')">';
+    if (!ghost && "BTK".includes(k))
+      out += poly(shape.outline, c, c, 0.055, 0.13);
+    out +=
+      poly(
+        shape.base,
+        c,
+        c,
+        ghost ? 0.07 : 0.085,
+        ghost ? 0.075 : 0.91,
+        ghost ? ".19 .13" : "",
+      ) + "</g>";
+    return (
+      out +
+      (label
+        ? tag(
+            ...p.slice(0, 2),
+            label,
+            "white",
+            label.length > 3 ? 0.56 : 0.69,
+            "transparent",
+          )
+        : "")
+    );
+  }
+  function render() {
+    const r = d.cases[index],
+      [title, mode, note] = r.label,
+      full = !zoom || step === 0 || step === 4;
+    const enemy = step === 0 ? d.red : r.red,
+      units = [d.start, r.stage, r.after, r.final, r.stage][step];
+    svg.setAttribute("viewBox", full ? "0 0 60 44" : "15 13 31 30.99");
+    buttons.forEach((b, i) => b.setAttribute("aria-pressed", i === step));
+    get("zoom").innerText = full ? "Zoom in" : "Full board";
+    let s =
+      '<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="context-stroke"/></marker><pattern id="grid" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M0 1V0H1" fill="none" stroke="#69808b" stroke-width=".026" opacity=".42"/></pattern></defs>';
+    d.zones.forEach((p, i) => (s += poly(p, i ? "#dcebf3" : "#f8e2dc")));
+    s += '<rect width="60" height="44" fill="url(#grid)"/>';
+    for (let i = 5; i < 60; i += 5)
+      if (full || i > 15) s += tag(i, full ? 43.5 : 43.55, i, "#587289", 0.53);
+    for (let i = 5; i < 44; i += 5)
+      s += tag(full ? 0.5 : 15.55, i, i, "#587289", 0.53);
+    for (let p of d.cover) s += poly(p, "#919fa1", "none", 0, 0.23);
+    for (let p of d.obj) s += poly(p, "#eacd7b", "#d4b45e", 0.04, 0.89);
+    for (let p of d.walls) s += poly(p, "#495567");
+    for (let [k, ps] of Object.entries(d.support))
+      for (let p of ps)
+        s += piece(
+          k,
+          step === 0 && k === "P" ? [p[0] - 0.8, p[1] + 2.45] : p,
+          blue,
+          k,
+        );
+    if (step === 1)
+      for (let k of ["V", "L", "R2", "A", "D"]) {
+        r.first[k].forEach(
+          (p, j) =>
+            (s +=
+              piece(k, p, red, "", true) +
+              line(
+                [p, ...(k === "D" && r.via ? [r.via] : []), enemy[k][j]],
+                red,
+                0.08,
+                ".26 .17",
+              )),
+        );
+      }
+    for (let [k, ps] of Object.entries(enemy))
+      ps.forEach(
+        (p, i) =>
+          (s += piece(
+            k,
+            p,
+            red,
+            ["D", "A", "C"].includes(k) ? names[k] : k === "V" && !i ? "V" : "",
+          )),
+      );
+    for (let k of ["V", "R2", "L"]) {
+      const ps = enemy[k],
+        x = ps.reduce((v, p) => v + p[0], 0) / ps.length,
+        y = Math.min(...ps.map((p) => p[1])) - 1.38;
+      s += tag(x, y, names[k], red, full ? 0.82 : 0.64);
+    }
+    if (step === 4) {
+      for (let j = 0; j < 7; j++)
+        s += piece(
+          "J",
+          d.arrival[j],
+          blue,
+          index === 7 ? "" : "J",
+          index === 7,
+        );
+      if (index === 7)
+        for (let j = 0; j < 7; j++)
+          s +=
+            line([d.arrival[j], d.exit[j]], green, 0.08, ".2 .13") +
+            piece("J", d.exit[j], green, "J");
+      s += tag(7, 24.95, "6 + Skullmaster", blue, 0.83);
+    }
+    for (let [k, p] of Object.entries(units)) {
+      const a = r.result[k],
+        has = a && step >= 2 && step <= 3,
+        charging = has && step === 3 && a.roll;
+      if (step === 1 || has) {
+        const prev = step === 1 ? d.start[k] : r.stage[k];
+        if (xy(prev) !== xy(p)) {
+          s += piece(k, prev, blue, "", true);
+          if (!(index === 9 && k === "K" && has))
+            s += line(
+              [
+                prev,
+                ...(step === 1 && k === "K" && index === 10 ? d.west : []),
+                has ? r.after[k] : p,
+              ],
+              blue,
+              0.1,
+              ".25 .13",
+            );
+        }
+        if (charging) s += piece(k, r.after[k], green, "", true);
+      }
+    }
+    for (let [k, p] of Object.entries(units)) {
+      const a = r.result[k],
+        charging = step === 3 && a?.roll;
+      s += piece(
+        k,
+        p,
+        charging ? green : blue,
+        charging ? k + "  " + a.roll + "+" : k,
+      );
+      if (charging) {
+        let m = r.after[k];
+        s += line([m, ...a.via, [p[0], p[1] + 0.62]], green, 0.14);
+      }
+    }
+    if (step === 3 || step === 2)
+      for (let [k, a] of Object.entries(r.result)) {
+        const p = r.stage[k];
+        s += tag(
+          p[0],
+          p[1] + 0.15,
+          a.move == null ? "Lift" : a.move.toFixed(2) + "″",
+          blue,
+          full ? 0.84 : 0.68,
+        );
+      }
+    if (full) {
+      s +=
+        tag(10.5, 41.5, "Ten Hounds on home", blue, 0.9) +
+        tag(50, 39.8, "Plaguebearers", blue, 0.9);
+    }
+    svg.innerHTML = s;
+    let aside =
+      '<div class="kicker">' +
+      (r.second ? "We go second" : "We go first") +
+      " &nbsp; / &nbsp; " +
+      mode +
+      "</div><h2>" +
+      title +
+      "</h2><p>" +
+      note +
+      "</p>";
+    if (step === 4)
+      aside +=
+        "<article><h3>Seven bases together</h3>Nearest enemy at arrival <b>" +
+        r.reserve.toFixed(2) +
+        "″</b>. " +
+        (index === 7
+          ? "Green shows a checked next move. Replace the Bloodthirster’s left route. Recheck the screen after shooting."
+          : "Select Screen both sides for a checked exit. Do not count this pocket as a guaranteed charge.") +
+        "</article>";
+    else if (step < 2)
+      aside +=
+        "<article><h3>Turn one</h3>" +
+        (r.second
+          ? "He has two moves before the counterattack. Dashed red bases show the first stop."
+          : "He has one move before our second turn. Dashed red bases show his deployment.") +
+        "<p>Use Wreathed. Take the right expansion with Plaguebearers.</p></article>";
+    for (const [k, p] of Object.entries(units)) {
+      const a = r.result[k];
+      if (step >= 2 && step <= 3 && (!a || (k === "K" && !a.roll))) continue;
+      aside +=
+        "<article><h3>" +
+        (step === 3 && a?.roll ? "<strong>" + a.roll + "+</strong>" : "") +
+        names[k] +
+        "</h3>";
+      if (step >= 2 && step <= 3 && a) {
+        aside +=
+          "<p>" +
+          (a.move == null ? "Deep Strike" : a.move.toFixed(2) + "″ move") +
+          " &nbsp; · &nbsp; " +
+          xy(r.after[k]) +
+          "</p>";
+        if (a.roll)
+          aside +=
+            "<p>Into " +
+            [...a.targets].map((v) => names[v]).join(" and ") +
+            "</p><p>" +
+            a.gap.toFixed(2) +
+            "″ gap &nbsp; · &nbsp; " +
+            a.travel.toFixed(2) +
+            "″ path" +
+            (a.fly ? " · Fly" : "") +
+            "</p><p><b>" +
+            pct(a.roll) +
+            "</b> &nbsp; " +
+            (index === 11 && k === "B"
+              ? "Surge, no CP reroll"
+              : pct(a.roll, true) + " with reroll") +
+            "</p><small>Finish at " +
+            xy(r.final[k]) +
+            "</small>";
+      } else aside += "<p>" + xy(p) + "</p>";
+      aside += "</article>";
+    }
+    if (step === 3 && r.result.K && !r.result.K.roll)
+      aside +=
+        "<p><b>Skarbrand</b> moves 9.25″ across the back to close the Allarus gap.</p>";
+    if (step === 3)
+      aside +=
+        "<small>One Command Re-roll per phase. Check wings and actual ruins before rolling.</small>";
+    get("notes").innerHTML = aside;
+  }
+  d.cases.forEach((r, i) =>
+    get("choice").add(new Option(r.label[0] + "  ·  " + r.label[1], i)),
+  );
+  get("choice").value = index;
+  get("choice").onchange = (e) => {
+    index = +e.target.value;
+    render();
+  };
+  buttons.forEach(
+    (b, i) =>
+      (b.onclick = () => {
+        if (i === 5) {
+          if (step === 0 || step === 4) {
+            step = 1;
+            zoom = true;
+          } else zoom = !zoom;
+        } else step = i;
+        render();
+      }),
+  );
+  svg.onpointermove = (e) => {
+    let p = new DOMPoint(e.clientX, e.clientY).matrixTransform(
+      svg.getScreenCTM().inverse(),
+    );
+    get("coords").innerText =
+      p.x.toFixed(2) + "″ across, " + p.y.toFixed(2) + "″ down";
+  };
+  render();
+</script>

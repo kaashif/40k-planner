@@ -1,5 +1,7 @@
 # Daemons into Custodes on the wide map and Search and Destroy
 
+**For a Custodes push towards the middle on wide C, use the [turn-two countercharge review](custodes-wide.md).** The original flights below assume empty landing spots. The new study tests both turn orders and shows the routes using the wide view.
+
 [Wide C, Daemons along the bottom](custodes-wide-c.png) · [Search and Destroy B](custodes-centre-b.png) · [C in editor orientation](custodes-centre-c.png) · [Deployment brief](../../plans/briefs/custodes-centre.json) · [Opposing rules audit](../../plans/opponents/custodes.json)
 
 For this game, review only the wide map (C) and Search and Destroy (B). [Layout A](custodes-centre-a.png) remains available for reference. The wide preview rotates the editor view clockwise so our home is on the left and the expansion is on the right. All written coordinates and directions below use the original editor orientation.
