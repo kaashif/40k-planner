@@ -88,7 +88,6 @@ test("use actual markers before zone and exclude reserves. Never charge twice fo
     [
       [0, false],
       [1, true],
-      [2, true],
     ],
   );
   assert.ok(t.filter((x) => x.id === "telemon").every((x) => x.gap === 18.6));

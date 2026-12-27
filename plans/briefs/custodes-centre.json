@@ -1,0 +1,682 @@
+{
+  "name": "Daemons vs Custodes · Centre push",
+  "matchup": "PF-TH",
+  "mission": "TH",
+  "points": 2000,
+  "reserveCap": 1000,
+  "army": "armies/daemons-2000.json",
+  "layoutPrefix": "take-and-hold-vs-purge-the-foe-",
+  "opposingList": "custodes",
+  "availableCP": 2,
+  "sources": [
+    "armies/daemons-2000.json",
+    "app/planner/custodes.ts",
+    "app/matchups/custodes-purge/Game.tsx",
+    "plans/opponents/custodes.json",
+    "plans/maps/PF-TH.json",
+    "https://wahapedia.ru/wh40k11ed/the-rules/core-rules/",
+    "https://wahapedia.ru/wh40k11ed/factions/chaos-daemons/",
+    "https://wahapedia.ru/wh40k11ed/factions/chaos-daemons/Be-lakor",
+    "https://wahapedia.ru/wh40k11ed/factions/chaos-daemons/Great-Unclean-One",
+    "https://wahapedia.ru/wh40k11ed/factions/chaos-daemons/Bloodthirster",
+    "https://wahapedia.ru/wh40k11ed/factions/chaos-daemons/Nurglings",
+    "https://wahapedia.ru/wh40k11ed/the-rules/warhammer-event-companion/",
+    "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/",
+    "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/Trajann-Valoris",
+    "https://www.warhammer-community.com/en-gb/articles/xtb6voup/warhammer-40000-december-update-forces-of-the-imperium/",
+    "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/Allarus-Custodians",
+    "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/Telemon-Heavy-Dreadnought",
+    "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/Contemptor-Achillus-Dreadnought",
+    "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/Caladius-Annihilator-Grav-Tank",
+    "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/Witchseeker-Squad",
+    "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/Prosecutor-Squad"
+  ],
+  "opponent": "Trajann leads three of eight Allarus. Two and three more, Achillus, Telemon with Augury Uplink, Caladius Annihilator, five Witchseekers and two fives of Prosecutors. Test Dread Host, Might of the Moritoi and Lions of the Emperor with two CP. Verify detachments, guns and reserves. Red bases are examples. The tank uses a 95 × 150 mm proxy. Measure the actual Frame. The illustrated lines are independent examples. Check walls, model order and fighting ranks before combining them.",
+  "intent": "Keep the GUO between the Bloodthirster and Be’lakor. Stage for a coordinated turn-two fight across the middle. Take the expansion for the round-two Command check. Either centre is worth 3 VP at turn end if controlled.",
+  "groups": [
+    {
+      "id": "G",
+      "goal": "central",
+      "job": "Take the first contact. Give the walkers one target while the winged monsters cover the shoulders. Stage short of a combined charge with Trajann."
+    },
+    {
+      "id": "B",
+      "goal": "central",
+      "angle": -70,
+      "job": "Declare Wreathed at round start. Measure 6″ to each protected unit after each move and check shooters inside 18″."
+    },
+    {
+      "id": "T",
+      "goal": "central",
+      "angle": -90,
+      "link": ["B", 6],
+      "job": "Stay free to strike a walker or sweep infantry. Check the actual landing, wings, CP and first activation before a Heroic. Keep the countercharge if the route is blocked."
+    },
+    {
+      "id": "H",
+      "goal": "home",
+      "angle": 90,
+      "job": "Keep all five on the flank edge of home. Check the open side before Allarus arrive or split."
+    },
+    {
+      "id": "R",
+      "goal": "home",
+      "job": "Turn the corner onto the rear edge of home. Hold until the Allarus pickups are accounted for. Only then move to flip a point."
+    },
+    {
+      "id": "F",
+      "goal": "home",
+      "formation": "sheltered",
+      "job": "Shelter behind the home ruin. Cover the right approach and burn Sisters contesting home. Check for a lone Allarus before leaving."
+    },
+    {
+      "id": "P",
+      "goal": "expansion",
+      "job": "Secure the expansion. Keep one model within 6″ of Be’lakor where possible. If exposed, stage in cover for the next turn."
+    },
+    {
+      "id": "N",
+      "goal": "expansion",
+      "infiltrate": 8,
+      "job": "Last drop. Match the Witchseekers. Deny the Scout toward the expansion without screening the GUO. The Sisters can still move and flame them. If the lane is harmless, hide them and deny Purge."
+    },
+    {
+      "id": "K",
+      "goal": "central",
+      "link": ["T", 6],
+      "job": "Deploy on the board behind the front three. Follow the Bloodthirster, then attack the same part of the middle in round two."
+    },
+    {
+      "id": "J",
+      "reserve": "Deep Strike",
+      "job": "Fit the Skullmaster and all six Bloodcrushers together. Use the opposite lane to hit the Sisters or an isolated scoring unit. Check Shadow before counting on a shorter drop."
+    }
+  ],
+  "branches": {
+    "Before the roll": "Deploy Skarbrand on the board. Hide Flamers by the threatened scoring lane. Put all ten Hounds on its edge. Place Nurglings last opposite the actual Witchseekers if they threaten scoring. Otherwise hide them to deny Purge. Select Wreathed at the start of the round.",
+    "Going first": "",
+    "Going second": "",
+    "Round two": "Score the expansion before moving off it. Commit the monster pack together to the middle. Strike into walkers. Account for extra OC on undamaged walkers and a Trajann follow-up. Leave home covered against Lions pickups, including single Allarus. Recheck after every move.",
+    "If screened": "The Skullmaster and six Bloodcrushers need room together. Clear Sisters first and keep a fallback. Check every enemy at arrival and stay more than 8″ away unless the entire unit qualifies for Warp Rifts. Resolve starting reserves by the end of round three.",
+    "Closing turns": "Trade for control over a scoring check. Deny a kill plus objective swing to Purge. Release Hounds only after rechecking the gaps against a single 40 mm base."
+  },
+  "evidence": {
+    "title": "Art of War 40k · Know Thy Enemy · Adeptus Custodes · 11:54",
+    "url": "https://www.youtube.com/watch?v=7xpsXo9Je58&t=714s",
+    "note": "Sisters shelter while smaller walkers threaten centre through gaps. The demonstration uses more walkers against Chaos Space Marines. Here check the Achillus route separately from the wider Telemon."
+  },
+  "checks": {
+    "reviewForwardFlank": true,
+    "reviewOverlay": true,
+    "homeEdge": ["H", "R"],
+    "aura": "B",
+    "radius": 6,
+    "targetLimit": 18,
+    "protect": ["G", "B", "T", "K"],
+    "arrivalMm": 40,
+    "exclusion": 8,
+    "anchors": ["H", "R", "F", "T", "K", "P", "B"],
+    "monsterCluster": {
+      "units": ["G", "B", "T"],
+      "maxGap": 2
+    },
+    "bait": {
+      "unit": "G",
+      "counter": "T",
+      "attacker": "achillus"
+    }
+  },
+  "adjustments": {
+    "A": {
+      "reason": "The long front. Use the left exit and keep a second holder for the expansion. The barricade height decides the GUO route.",
+      "units": {
+        "G": {
+          "setup": [[16.95, 46.12]],
+          "angle": 0,
+          "walkTo": [15.85, 39.55],
+          "job": "Walk 6.66″ over the low barricade only if its height permits. Check the two small overlaps with expansion and near centre. If it blocks the route, use the Plaguebearers to score left and the flyers to take centre."
+        },
+        "B": {
+          "setup": [[11.8, 51.45]],
+          "angle": -145,
+          "job": "If the GUO clears the barricade, fly to (16.9, 46.13) in the vacated space and turn to fit. The 8.04″ gap drops to 2.14″. Check wings before committing."
+        },
+        "T": {
+          "setup": [[21.5, 48.35]],
+          "angle": 180
+        },
+        "K": {
+          "setup": [[17.7, 52.5]],
+          "angle": -120
+        },
+        "H": {
+          "setup": [
+            [39.42, 45.67],
+            [39.54, 48.96],
+            [39.54, 50.5],
+            [39.54, 52.04],
+            [37.78, 53.33]
+          ]
+        },
+        "R": {
+          "setup": [
+            [35.8, 53.9],
+            [34.279999999999994, 53.9],
+            [32.76, 53.9],
+            [31.239999999999995, 53.9],
+            [29.72, 53.9]
+          ]
+        },
+        "F": {
+          "setup": [
+            [5.4, 52.34],
+            [6.8, 52.34],
+            [6.1, 53.65]
+          ],
+          "goal": "expansion",
+          "job": "Hide behind the left ruin. Stop a rear arrival and threaten Sisters approaching the expansion."
+        },
+        "P": {
+          "setup": [
+            [6.7, 42.8],
+            [8.06, 42.8],
+            [9.42, 42.8],
+            [10.78, 42.8],
+            [12.14, 42.8],
+            [6.7, 44.18],
+            [8.06, 44.18],
+            [9.42, 44.18],
+            [10.78, 44.18],
+            [12.14, 44.18]
+          ],
+          "advanceBy": [0, -1.9]
+        }
+      },
+      "checks": {
+        "rearLeft": 1,
+        "rearDepth": 12,
+        "protect": ["G", "B", "T", "K", "P"],
+        "monsterCluster": {
+          "units": ["G", "B", "T"],
+          "maxGap": 6
+        },
+        "searchMiddle": "G",
+        "scoutLane": {
+          "id": "witchseekers",
+          "unit": "Witchseekers",
+          "baseMm": 32,
+          "move": 7,
+          "x": 4.16,
+          "y": 17.28,
+          "offsets": [
+            [0, 0.0],
+            [0, -1.5],
+            [0, -3.0],
+            [0, -4.5],
+            [0, -6.0]
+          ]
+        },
+        "exampleDrops": [
+          {
+            "unit": "telemon",
+            "centres": [[29.06, 15.92]]
+          },
+          {
+            "unit": "achillus",
+            "centres": [[15.58, 16.78]]
+          },
+          {
+            "unit": "allarus-2",
+            "centres": [
+              [13.47, 17.15],
+              [13.34, 15.45],
+              [11.65, 15.33],
+              [11.72, 17.03]
+            ]
+          },
+          {
+            "unit": "allarus-1",
+            "centres": [
+              [32.24, 17.08],
+              [33.95, 17.08]
+            ]
+          },
+          {
+            "unit": "allarus-3",
+            "centres": [
+              [22.0, 15.0],
+              [20.3, 15.0],
+              [18.6, 15.0]
+            ]
+          },
+          {
+            "unit": "caladius",
+            "centres": [[21.49, 11.23]]
+          },
+          {
+            "unit": "prosecutors-1",
+            "centres": [
+              [10.0, 8.0],
+              [11.45, 8.0],
+              [12.9, 8.0],
+              [10.0, 9.45],
+              [11.45, 9.45]
+            ]
+          },
+          {
+            "unit": "prosecutors-2",
+            "centres": [
+              [34.0, 8.0],
+              [35.45, 8.0],
+              [36.9, 8.0],
+              [34.0, 9.45],
+              [35.45, 9.45]
+            ]
+          }
+        ],
+        "enemyMoves": [
+          {
+            "unit": "achillus",
+            "stops": [
+              [14.13, 25.63],
+              [13.64, 28.59]
+            ]
+          },
+          {
+            "unit": "telemon",
+            "stops": [
+              [28.34, 25.75],
+              [28.14, 28.5]
+            ]
+          }
+        ]
+      },
+      "branches": {
+        "Going first": "Move Plaguebearers 1.9″ forward. If the barricade permits, walk the GUO 6.66″ onto the expansion and near centre. Fly Be’lakor into the vacated space at (16.9, 46.13) to keep Wreathed. Keep the Bloodthirster ready on the right. If blocked, hold behind the barricade and fly over with both winged monsters on turn two.",
+        "Going second": "Watch which side the Telemon takes around the central walls. The Achillus can walk 8.97″ to the left of centre or Advance another 3″ there. Let it separate from Trajann. Fight the closer threat first. A 3+ Advance brings the Telemon onto centre if the 100 mm base clears the gap. The margin is under 0.05″, so check the physical model. The rear Hounds can take a long shot if the Caladius shifts right.",
+        "Sight lines": "A tank moving 3″ right can see the rear Hounds from (24.49, 11.23), outside bolt cannon range. Preserve the expansion holder. Wreathed covers the Plaguebearers at setup. Without Be’lakor following the GUO they can lose it on their short move.",
+        "If screened": "Seven mounted bases fit on the static board from (29, 42). Use two rows of three on 3.72″ centres across and 2.25″ down, then one under the middle. This is a fallback. Recheck enemy arrivals, the 8″ exclusion, and space for the exit. Resolve starting reserves by the end of round three.",
+        "Round two": "Score the expansion first. If Be’lakor made the follow move, fly the Bloodthirster 9.22″ to (22.65, 39.2) when clear. Keep Be’lakor supporting from the safe side of the barricade if his wings cannot land. Skarbrand needs a real exit or a low crossing. Do not promise all four contacts through a solid wall."
+      }
+    },
+    "B": {
+      "reason": "Search and Destroy. Move the GUO 4.45″ up from the previous diagonal. It can now walk to one centre instead of needing a 5+ Advance.",
+      "units": {
+        "G": {
+          "setup": [[29.66, 45.05]],
+          "angle": 0
+        },
+        "B": {
+          "setup": [[30.3, 51.2]],
+          "angle": 110
+        },
+        "T": {
+          "setup": [[25.05, 49.2]],
+          "angle": 150
+        },
+        "K": {
+          "setup": [[27.4, 56.6]],
+          "angle": -40
+        },
+        "H": {
+          "setup": [
+            [37.55, 44.3],
+            [37.55, 45.89],
+            [37.55, 47.47],
+            [37.55, 49.06],
+            [37.55, 50.65]
+          ]
+        },
+        "R": {
+          "setup": [
+            [38.35, 52.68],
+            [38.35, 55.18],
+            [36.71, 55.18],
+            [35.07, 55.18],
+            [33.44, 55.88]
+          ]
+        },
+        "F": {
+          "setup": [
+            [34.58, 51.96],
+            [35.96, 51.96],
+            [34.58, 53.34]
+          ]
+        },
+        "P": {
+          "setup": [
+            [22.76, 52.45],
+            [24.12, 52.45],
+            [22.76, 53.84],
+            [24.12, 53.84],
+            [22.76, 55.230000000000004],
+            [24.12, 55.230000000000004],
+            [22.76, 56.620000000000005],
+            [24.12, 56.620000000000005],
+            [22.76, 58.010000000000005],
+            [24.12, 58.010000000000005]
+          ],
+          "advanceAfterMiddle": true,
+          "advanceTo": [
+            [15.94, 53.12],
+            [18.35, 53.9],
+            [15.9, 54.63],
+            [18.21, 55.61],
+            [16.51, 56.27],
+            [20.53, 54.44],
+            [18.32, 57.22],
+            [22.5, 53.53],
+            [20.54, 55.95],
+            [25.36, 52.33]
+          ],
+          "job": "Advance left on 2+ after the monsters shift. Keep one model at (25.36, 52.33) to retain Wreathed. If the front holds, put the tail at (24.15, 54.16) and move the lead files. If you roll a 1 stay behind the ruin."
+        }
+      },
+      "checks": {
+        "rearLeft": 19,
+        "rearDepth": 14,
+        "protect": ["G", "T", "B", "K", "H", "R", "F", "P"],
+        "scoutLane": {
+          "id": "witchseekers",
+          "unit": "Witchseekers",
+          "baseMm": 32,
+          "move": 7,
+          "x": 7.15,
+          "y": 29.25,
+          "offsets": [
+            [0, 0.0],
+            [0, -1.5],
+            [0, -3.0],
+            [0, -4.5],
+            [0, -6.0]
+          ]
+        },
+        "exampleDrops": [
+          {
+            "unit": "telemon",
+            "centres": [[15.62, 21.25]]
+          },
+          {
+            "unit": "achillus",
+            "centres": [[12, 28.75]]
+          },
+          {
+            "unit": "allarus-2",
+            "centres": [
+              [12.84, 26.37],
+              [13.68, 24.9],
+              [12.97, 23.34],
+              [12.78, 21.63]
+            ]
+          },
+          {
+            "unit": "allarus-1",
+            "centres": [
+              [21.17, 20.18],
+              [19.45, 20.38]
+            ]
+          },
+          {
+            "unit": "allarus-3",
+            "centres": [
+              [8.9, 24.45],
+              [8.98, 22.66],
+              [8.98, 20.88]
+            ]
+          },
+          {
+            "unit": "caladius",
+            "centres": [[14.15, 16.44]]
+          },
+          {
+            "unit": "prosecutors-1",
+            "centres": [
+              [7.0, 9.0],
+              [8.45, 9.0],
+              [9.9, 9.0],
+              [7.0, 10.45],
+              [8.45, 10.45]
+            ]
+          },
+          {
+            "unit": "prosecutors-2",
+            "centres": [
+              [4.0, 20.0],
+              [5.45, 20.0],
+              [6.9, 20.0],
+              [4.0, 21.45],
+              [5.45, 21.45]
+            ]
+          }
+        ],
+        "enemyMoves": [
+          {
+            "unit": "telemon",
+            "stops": [
+              [20.67, 29.87],
+              [22.22, 32.44]
+            ]
+          },
+          {
+            "unit": "achillus",
+            "stops": [
+              [19.59, 33.55],
+              [22.28, 34.91]
+            ]
+          }
+        ],
+        "middle": {
+          "unit": "G",
+          "waypoints": [
+            [29.61, 43.25],
+            [29.26, 42],
+            [28.65, 40.8],
+            [27.08, 39.02],
+            [27.29, 35]
+          ],
+          "stops": [3, 4],
+          "finish": [27.29, 35],
+          "support": {
+            "B": [29.7, 45.08],
+            "T": [24.05, 47.05],
+            "K": [29.75, 50.45]
+          },
+          "supportTurns": {
+            "B": 10,
+            "T": 0,
+            "K": -60
+          },
+          "supportTarget": {
+            "T": "B",
+            "K": "T"
+          },
+          "flyTo": {
+            "B": [29.77, 39.8],
+            "T": [22.6, 39.75]
+          }
+        },
+        "movedGun": {
+          "unit": "caladius",
+          "to": [18.45, 25.4],
+          "ray": [
+            [20.32, 25.4],
+            [32.21, 45.05]
+          ],
+          "target": "G"
+        }
+      },
+      "branches": {
+        "Going first": "Walk 6.82″ to the near centre if the trade is good. A 4+ Advance can touch both. Only push that far if Trajann and the walkers cannot combine. Follow with Be’lakor, then Bloodthirster, then Skarbrand. Advance Plaguebearers last on 2+ with the tail within 6″ of Be’lakor. If all three threats are on the line, hold the GUO and take the expansion first. A centre walk gives Trajann a 95% open-ground charge with the Advance permission.",
+        "Going second": "The Telemon walks onto centre in 9.99″. Once it moves the tank can follow 9.94″ to fire at 17.35″. The Achillus walks to (19.59, 33.55) or Advances 3″ to (22.28, 34.91). Trajann can lead 7.99″ to (18.26, 32.24) if the squad fits. These moves compete for space. Save 1 CP for Daemonic Invulnerability under combined fire. The ruin can block the Bloodthirster’s Heroic.",
+        "Sight lines": "The tank is 27.25″ away at deployment, 20.75″ from the short walk and 17.56″ from the double touch. After the Telemon moves a 3.40″ tank move to (15.4, 19.6) opens the near shot. Plaguebearers start 33.49″ from the tank. An advancing Achillus at (14, 37.75) can see them within 18″ with Assault.",
+        "Round two": "If the lane is open, move the GUO 4.03″ from the first centre onto both. Fly Be’lakor to (29.77, 39.8) and the Bloodthirster to (22.6, 39.75), turning 60° at landing. Bring Skarbrand up to (29.75, 45.95). If they occupy the gap, charge together instead. Watch the open right flank for Allarus.",
+        "Damage into the GUO": "If the tank and one walker both fire and the walker connects, the full-health GUO dies about 6.3% against the Achillus or 14.1% against dual fists. For 1 CP in Shooting those become 4.2% or 10.1%. Trajann with three spear Allarus shooting and all fighting with Moment Shackle raises it to 68.2% before defence. Check loadouts and eligible models.",
+        "If screened": "Seven mounted bases fit on the static board from (10, 53). Use two rows of three on 3.72″ centres across and 2.25″ down, then one under the middle. This is a fallback. Recheck enemy arrivals, the 8″ exclusion, and space for the exit. Resolve starting reserves by the end of round three."
+      }
+    },
+    "C": {
+      "reason": "The narrow right zone requires a column. The wall stops a side-by-side front. Be’lakor links the GUO to the Bloodthirster and they fan out on the move.",
+      "units": {
+        "G": {
+          "setup": [[38.75, 21.75]],
+          "angle": 0,
+          "walkTo": [32.3, 23.1],
+          "walkGoals": ["central"],
+          "job": "Walk to the tip of the near centre only after checking Trajann and the gun lane. The tip is tight. If it is blocked, stage back and push the flying monsters through on turn two."
+        },
+        "B": {
+          "setup": [[41.05, 26.85]],
+          "angle": 125
+        },
+        "T": {
+          "setup": [[40.75, 32.5]],
+          "angle": -120
+        },
+        "K": {
+          "setup": [[40.5, 36.75]],
+          "angle": -75
+        },
+        "H": {
+          "setup": [
+            [37.62, 44.21],
+            [37.62, 45.8],
+            [37.62, 47.38],
+            [37.62, 48.97],
+            [37.62, 50.56]
+          ]
+        },
+        "R": {
+          "setup": [
+            [38.42, 52.62],
+            [38.42, 55.12],
+            [36.78, 55.12],
+            [35.14, 55.12],
+            [33.51, 55.72]
+          ]
+        },
+        "F": {
+          "setup": [
+            [35.11, 50.95],
+            [36.1, 52.14],
+            [35.03, 53.11]
+          ],
+          "job": "Hide behind the home ruin and cover the corner. The Hounds can take chip fire. Recheck the flank if either pack loses a base."
+        },
+        "P": {
+          "setup": [
+            [36.8, 6.98],
+            [38.18, 6.98],
+            [36.8, 8.38],
+            [38.18, 8.38],
+            [36.8, 9.78],
+            [38.18, 9.78],
+            [36.8, 11.18],
+            [38.18, 11.18],
+            [36.8, 12.58],
+            [38.18, 12.58]
+          ],
+          "advanceBy": [-2.45, 0]
+        }
+      },
+      "checks": {
+        "rearLeft": 30,
+        "rearDepth": 20,
+        "monsterCluster": {
+          "units": ["G", "B", "T"],
+          "maxGap": 6.1
+        },
+        "searchMiddle": "G",
+        "scoutLane": {
+          "id": "witchseekers",
+          "unit": "Witchseekers",
+          "baseMm": 32,
+          "move": 7,
+          "x": 13.28,
+          "y": 3.7,
+          "offsets": [
+            [0.0, 0],
+            [-1.5, 0],
+            [-3.0, 0],
+            [-4.5, 0],
+            [-6.0, 0]
+          ],
+          "delta": [7, 0]
+        },
+        "exampleDrops": [
+          {
+            "unit": "telemon",
+            "centres": [[11.94, 19.02]]
+          },
+          {
+            "unit": "achillus",
+            "centres": [[9.94, 10.56]]
+          },
+          {
+            "unit": "allarus-2",
+            "centres": [
+              [13.15, 25.0],
+              [13.06, 23.3],
+              [13.2, 21.59],
+              [11.48, 25.4]
+            ]
+          },
+          {
+            "unit": "allarus-1",
+            "centres": [
+              [13.15, 7.18],
+              [13.15, 8.88]
+            ]
+          },
+          {
+            "unit": "allarus-3",
+            "centres": [
+              [7.2, 36.8],
+              [5.54, 36.8],
+              [3.87, 36.8]
+            ]
+          },
+          {
+            "unit": "caladius",
+            "centres": [[6.95, 16.01]]
+          },
+          {
+            "unit": "prosecutors-1",
+            "centres": [
+              [4.0, 11.0],
+              [5.45, 11.0],
+              [6.9, 11.0],
+              [4.0, 12.45],
+              [5.45, 12.45]
+            ]
+          },
+          {
+            "unit": "prosecutors-2",
+            "centres": [
+              [3.0, 44.0],
+              [4.45, 44.0],
+              [5.9, 44.0],
+              [3.0, 45.45],
+              [4.45, 45.45]
+            ]
+          }
+        ],
+        "enemyMoves": [
+          {
+            "unit": "telemon",
+            "stops": [
+              [21.08, 22.87],
+              [23, 23.1]
+            ]
+          }
+        ]
+      },
+      "branches": {
+        "Going first": "Secure the top expansion with a short move left if the firing lane is safe. Walk the GUO left 6.59″ to the near tip only if the led Allarus cannot join the walker. Bring Be’lakor around the ruin to renew the 6″ link. Stage the Bloodthirster to the left for the second turn. Hold the GUO if both threats line up.",
+        "Going second": "Watch the led Allarus move through the walls. They can lead with Trajann’s 8″ move if the others keep coherency. Measure across the right breach, guard the Plaguebearers and avoid feeding them to the upper Allarus pair. Punish a single committed walker. The Telemon can reach centre in 9.92″ after the Allarus clear its path. The lead Allarus can instead move to (21.06, 23.99), competing for the same space.",
+        "Sight lines": "The upper Plaguebearers are outside Wreathed. The home Caladius can see a Hound but the upper ruin cuts its sampled shots into Plaguebearers. Check the two Allarus swinging around the top and the Telemon’s launcher after the 2.45″ move. Keep the unit in cover if they both commit.",
+        "If screened": "Seven mounted bases fit on the static board from (23, 52). Use two rows of three on 3.72″ centres across and 2.25″ down, then one under the middle. This is a fallback. Recheck enemy arrivals, the 8″ exclusion, and space for the exit. Resolve starting reserves by the end of round three.",
+        "Round two": "If the centre is empty and the GUO walked, staging the Bloodthirster at (35.3, 33.95) and Be’lakor at (32.7, 27.85) on turn one opens two flying routes. Next turn fly the Bloodthirster to (25.8, 30.95) and Be’lakor to (23.6, 23.95). Check the wings and actual models. Use charges if they hold those points. Keep Skarbrand by the lower exit and protect the gap above home from Allarus."
+      }
+    }
+  }
+}

@@ -493,7 +493,9 @@ def check(army, brief, checks, plan, layout, examples):
             end = sh.union_all(ends)
             paths = [a.union(b).convex_hull for a, b in zip(starts, ends)]
             move = next(m["movementInches"] for m in units.values() if m["label"] == k)
-            needed = math.ceil(max(math.hypot(*d) for d in deltas) - move - 1e-6)
+            needed = max(
+                0, math.ceil(max(math.hypot(*d) for d in deltas) - move - 1e-6)
+            )
             results[k + "Advance"] = needed
             positions[k + " after Advance"] = end
             # Some scoring routes pass through the countercharger's old position.
@@ -771,7 +773,12 @@ def check(army, brief, checks, plan, layout, examples):
                     and checks.get("reviewForwardFlank")
                     and hole[1] < rear.bounds[1]
                 )
-                issues = warnings if checks.get("homeDiagonal") and forward else errors
+                review = (checks.get("homeDiagonal") and forward) or (
+                    name == "zone"
+                    and checks.get("reviewForwardFlank")
+                    and hole[1] < rear.bounds[1]
+                )
+                issues = warnings if review else errors
                 issues.append(
                     f"{name} screen has an unchecked pocket near {hole}. Test terrain and full enemy unit."
                 )
@@ -866,12 +873,13 @@ def check(army, brief, checks, plan, layout, examples):
                         for k, p in positions.items()
                     }
                 }
+                axis = 0 if lane.get("delta", [0])[0] else 1
                 results["scoutForwardLimit"] = (
                     math.ceil(
                         1000
                         * (
-                            legal.bounds[3]
-                            - max(b.centroid.y for b in enemy_units[key])
+                            legal.bounds[2 + axis]
+                            - max(b.centroid.coords[0][axis] for b in enemy_units[key])
                         )
                     )
                     / 1000

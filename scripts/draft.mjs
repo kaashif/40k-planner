@@ -77,14 +77,17 @@ for (const g of brief.groups) {
     // Python uses board-aligned diameters. The exported planner uses the
     // original base dimensions with its own rotation.
     base:
-      Math.abs(g.angle) === 90
+      Math.abs(g.angle) % 180 === 90
         ? [first.heightMm, first.widthMm]
         : [first.widthMm, first.heightMm],
     points: members.reduce((n, u) => n + u.points, 0),
     move: Math.min(...members.map((u) => u.movementInches)),
   });
-  if (first.widthMm !== first.heightMm && (g.angle ?? 0) % 90)
-    throw Error("Use quarter turns for oval draft formations");
+  if (first.widthMm !== first.heightMm && (g.angle ?? 0) % 90) {
+    if (!g.setup || brief.formation === "compactMelee")
+      throw Error("Use quarter turns for automatic oval formations");
+    g.baseAngle = g.angle;
+  }
   if (first.wings) {
     const origin = {
       ...first,
@@ -123,7 +126,8 @@ for (const g of draft.groups) {
     const [x, y] = g.reserve ? [m.x * 44, m.y * 60] : g.centres[i];
     if (g.angle) {
       m.angle = g.angle;
-      if (m.wings) m.wings.angle += g.angle;
+      if (m.wings)
+        m.wings.angle = ((m.wings.angle + g.angle + 540) % 360) - 180;
     }
     (g.reserve ? plan.deepStrikeMarkers : plan.markers).push({ ...m, x, y });
   });

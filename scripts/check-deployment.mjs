@@ -94,8 +94,10 @@ export function check(briefPath, planPath, scoutX) {
     );
     if (onBoard.length) {
       // Measure the actual leading model closest to the requested file.
-      const lead = onBoard.sort(
-        (a, b) => b.y - a.y || Math.abs(a.x - lane.x) - Math.abs(b.x - lane.x),
+      const lead = onBoard.sort((a, b) =>
+        lane.delta?.[0]
+          ? b.x - a.x || Math.abs(a.y - lane.y) - Math.abs(b.y - lane.y)
+          : b.y - a.y || Math.abs(a.x - lane.x) - Math.abs(b.x - lane.x),
       )[0];
       lane.x = lead.x;
       lane.y = lead.y;

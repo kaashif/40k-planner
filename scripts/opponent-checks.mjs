@@ -50,6 +50,9 @@ export function roster(input) {
           rerollCharge: !sister,
           rerollAdvance: false,
           advanceCP: sister ? 0 : 1,
+          // Both permissions target the unit in Movement. Core 15.01
+          // prevents also targeting it with Command Re-roll that phase.
+          advanceUsesMovementStratagem: !sister,
           permission: sister
             ? "No advance and charge or Dread Host reroll for these Sisters."
             : dread
@@ -375,7 +378,12 @@ export function threatReport(a, measurements, threshold = 0.5, availableCP) {
       variants.push({ ...u, cp: u.advanceCP, mode: "Advance" });
     // Core Command Re-roll is optional. Show its marginal effect separately.
     for (const v of variants.slice()) {
-      if (u.commandReroll !== false && v.advanceCharge && !v.rerollAdvance)
+      if (
+        u.commandReroll !== false &&
+        v.advanceCharge &&
+        !v.rerollAdvance &&
+        !v.advanceUsesMovementStratagem
+      )
         variants.push({
           ...v,
           cp: v.cp + 1,

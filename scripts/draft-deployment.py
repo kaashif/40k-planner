@@ -195,7 +195,11 @@ def place(group, zone, enemy, walls, occupied, target, placed, checks, terrain):
 def bases(group):
     w, h = group["base"]
     return [
-        scale(sh.Point(p).buffer(w / 50.8, quad_segs=64), 1, h / w)
+        rotate(
+            scale(sh.Point(p).buffer(w / 50.8, quad_segs=64), 1, h / w),
+            group.get("baseAngle", 0),
+            origin=p,
+        )
         for p in group["centres"]
     ]
 
@@ -231,7 +235,10 @@ def scout_block(lane, g, enemy, walls, occupied):
     model = sh.Point(x, y).buffer(scout)
     if not enemy.contains(model) or walls.intersects(model):
         raise ValueError("Check the example Scout base against its zone and terrain")
-    line = enemy.bounds[3]
+    sideways = lane.get("delta") == [lane["move"], 0]
+    if sideways:
+        x, y = y, x
+    line = enemy.bounds[2 if sideways else 3]
     zone = BOARD.difference(enemy.buffer(g["infiltrate"])).difference(
         sh.union_all([walls, *occupied])
     )
@@ -243,7 +250,11 @@ def scout_block(lane, g, enemy, walls, occupied):
         0.25,
     ):
         for spacing in [3.3, 2.8, 2.3, 1.9]:
-            anchor = np.clip(x, spacing + radius + 0.2, 44 - spacing - radius - 0.2)
+            anchor = np.clip(
+                x,
+                spacing + radius + 0.2,
+                (60 if sideways else 44) - spacing - radius - 0.2,
+            )
             for shift in (0, -0.5, 0.5, -1, 1, -2, 2, -3, 3):
                 pts = [
                     [
@@ -252,7 +263,8 @@ def scout_block(lane, g, enemy, walls, occupied):
                     ]
                     for i in [-1, 0, 1]
                 ]
-                if not all(allowed.contains(sh.Point(p)) for p in pts):
+                board_pts = [v[::-1] for v in pts] if sideways else pts
+                if not all(allowed.contains(sh.Point(p)) for p in board_pts):
                     continue
                 # Strict exclusion distance applies to model edges, not centres.
                 reach = radius + scout + 8
@@ -263,8 +275,8 @@ def scout_block(lane, g, enemy, walls, occupied):
                 ]
                 if limits and 0 < min(limits) < lane["move"]:
                     lane["forwardLimit"] = round(float(min(limits)), 3)
-                    lane["example"] = [x, y]
-                    return pts
+                    lane["example"] = [lane["x"], lane["y"]]
+                    return board_pts
     raise ValueError("No direct Scout block found. Recheck the file or screen deeper.")
 
 
@@ -344,6 +356,40 @@ def home_fire(brief, home, enemy, walls, terrain, placed):
             else ""
         )
         + f"Check guns that move further up. Starting units potentially in range near home · {', '.join(fire['possible']) or 'none'}.",
+    )
+
+
+def check_gun_move(brief, fire, placed, walls, terrain):
+    """Straight normal move after the leading units clear the lane."""
+    cfg = brief["checks"]
+    unit = next(u for u in brief["assessment"]["rows"] if u["id"] == fire["unit"])
+    drop = next(d for d in cfg["exampleDrops"] if d["unit"] == fire["unit"])
+    model = unit["models"][0]
+    start, gun = bases(
+        {
+            "centres": [drop["centres"][0], fire["to"]],
+            "base": [model["widthMm"], model["heightMm"]],
+        }
+    )
+    target = placed[fire["target"]]
+    ray = sh.LineString(fire["ray"])
+    move = start.centroid.distance(gun.centroid)
+    if (
+        move > unit["move"]
+        or start.union(gun).convex_hull.intersects(walls)
+        or not BOARD.covers(gun)
+        or gun.distance(target) > cfg["targetLimit"]
+        or gun.distance(sh.Point(ray.coords[0])) > 0.01
+        or target.distance(sh.Point(ray.coords[-1])) > 0.01
+        or ray.intersects(walls)
+        or any(
+            ray.intersects(t) and not (gun.intersects(t) or target.intersects(t))
+            for t in terrain
+        )
+    ):
+        raise ValueError("Recheck the moving gun, targeting distance and ray")
+    cfg["summary"].append(
+        f"{unit['name']} · {move:.2f}″ straight move, then {gun.distance(target):.2f}″ to {fire['target']}. Move intervening units first. Check the actual Frame."
     )
 
 
@@ -436,7 +482,7 @@ def audit_position(brief, targets, zone, walls, placed, terrain, enemy):
         )
     lane = cfg["scoutLane"]
     cfg["summary"] = [
-        f"Example Scout file at x = {lane['x']}″. A straight {lane['move']}″ Scout fails. The first excluded endpoint is about {lane['forwardLimit']:.2f}″ ahead. Check other angles.",
+        f"Example Scout at ({lane['x']}, {lane['y']}). A straight {lane['move']}″ Scout fails. The first excluded endpoint is about {lane['forwardLimit']:.2f}″ ahead. Check other angles.",
         f"{cfg['arrivalMm']} mm arrivals · deployment zone {'closed' if cfg['zoneCovered'] else 'has gaps'} at setup. With {', '.join(cfg['anchors'])} in place, the rear {cfg['rearDepth']}″ from x = {cfg.get('rearLeft', 0)}″ to the right edge {'is covered' if cfg['rearCovered'] else 'has gaps'}. Recheck after losses or pickups.",
         (
             "The GUO walk depends on the short barricade. Verify height and contact. "
@@ -545,6 +591,8 @@ def generate(brief, layout, revision):
             g["translation"] = opening(g, targets[g["goal"]], blockers.buffer(0.06))
     if brief.get("checks", {}).get("reviewOverlay"):
         audit_position(brief, targets, zone, walls, placed, terrain, enemy)
+        if fire := brief["checks"].get("movedGun"):
+            check_gun_move(brief, fire, placed, walls, terrain)
         if brief["checks"].get("homeFire"):
             their_home = next(
                 p for o, p in objectives if o["type"] == "home" and p != targets["home"]
@@ -615,15 +663,44 @@ def audit_layers(svg, brief):
             drop["centres"], [m for m in unit["models"] for _ in range(m["count"])]
         ):
             svg.append(
-                f'<ellipse class="scout" cx="{x}" cy="{y}" rx="{model["widthMm"] / 50.8}" ry="{model["heightMm"] / 50.8}" fill="#a43529"/>'
+                f'<ellipse class="drops" cx="{x}" cy="{y}" rx="{model["widthMm"] / 50.8}" ry="{model["heightMm"] / 50.8}" fill="#a43529"/>'
             )
+    if gun := cfg.get("movedGun"):
+        unit = next(u for u in brief["assessment"]["rows"] if u["id"] == gun["unit"])
+        drop = next(d for d in cfg["exampleDrops"] if d["unit"] == gun["unit"])
+        x, y = drop["centres"][0]
+        a, b = gun["to"]
+        model = unit["models"][0]
+        (sx, sy), (tx, ty) = gun["ray"]
+        svg.append(
+            f'<g class="fire" stroke="#a43529" stroke-width=".14" fill="#a43529" fill-opacity=".18">'
+            f'<path d="M{x} {y}L{a} {b}" stroke-dasharray=".34 .17"/>'
+            f'<ellipse cx="{a}" cy="{b}" rx="{model["widthMm"] / 50.8}" ry="{model["heightMm"] / 50.8}"/>'
+            f'<path d="M{sx} {sy}L{tx} {ty}"/></g>'
+        )
+    for move in cfg.get("enemyMoves", []):
+        drop = next(d for d in cfg["exampleDrops"] if d["unit"] == move["unit"])
+        unit = next(u for u in brief["assessment"]["rows"] if u["id"] == move["unit"])
+        x, y = drop["centres"][0]
+        r = unit["models"][0]["widthMm"] / 50.8
+        svg.append(
+            f'<g class="reply" fill="#a43529" stroke="#a43529" stroke-width=".12"><title>{escape(unit["name"])}</title>'
+        )
+        for i, (a, b) in enumerate(move["stops"]):
+            dash = ".38 .2" if i else "none"
+            svg.append(
+                f'<path d="M{x} {y}L{a} {b}" stroke-dasharray="{dash}"/><circle cx="{a}" cy="{b}" r="{r}" fill-opacity=".17" stroke-dasharray="{dash}"/>'
+            )
+            x, y = a, b
+        svg.append("</g>")
     x, y = lane["example"]
     for dx, dy in lane.get("offsets", [])[1:]:
         svg.append(
             f'<circle class="scout" cx="{x + dx}" cy="{y + dy}" r="{lane["baseMm"] / 50.8}" fill="#ad5043" pointer-events="none"/>'
         )
+    dx, dy = lane.get("delta", [0, lane["move"]])
     svg.append(
-        f'<g class="scout" pointer-events="none"><path d="M{x} {y}v{lane["move"]}" stroke="#b33b29" stroke-width=".16" stroke-dasharray=".3 .2"/><circle cx="{x}" cy="{y}" r="{lane["baseMm"] / 50.8}" fill="#a43529"/><text x="{x}" y="{y + 0.29}" fill="white">{escape(lane["unit"][0])}</text><text x="{x}" y="{y + lane["move"] + 0.35}" fill="#a43529" font-size="1.6">×</text></g>'
+        f'<g class="scout" pointer-events="none"><path d="M{x} {y}l{dx} {dy}" stroke="#b33b29" stroke-width=".16" stroke-dasharray=".3 .2"/><circle cx="{x}" cy="{y}" r="{lane["baseMm"] / 50.8}" fill="#a43529"/><text x="{x}" y="{y + 0.29}" fill="white">{escape(lane["unit"][0])}</text><text x="{x + dx}" y="{y + dy + 0.35}" fill="#a43529" font-size="1.6">×</text></g>'
     )
 
 
@@ -670,10 +747,10 @@ def diagram(brief, zones, walls, objectives, cover):
                 else:
                     dx, dy = g.get("advanceBy") or g["translation"]
                 svg.append(
-                    f'<g class="walk"><path d="M{x} {y}l{dx} {dy}" stroke="#008261" stroke-width=".17"/><ellipse cx="{x + dx}" cy="{y + dy}" rx="{w / 50.8}" ry="{h / 50.8}" fill="#009970" fill-opacity=".25" stroke="#008261" stroke-width=".1"/></g>'
+                    f'<g class="walk"><path d="M{x} {y}l{dx} {dy}" stroke="#008261" stroke-width=".17"/><ellipse transform="rotate({g.get("baseAngle", 0)} {x + dx} {y + dy})" cx="{x + dx}" cy="{y + dy}" rx="{w / 50.8}" ry="{h / 50.8}" fill="#009970" fill-opacity=".25" stroke="#008261" stroke-width=".1"/></g>'
                 )
             svg.append(
-                f'<ellipse cx="{x}" cy="{y}" rx="{w / 50.8}" ry="{h / 50.8}" fill="#084967"/><text x="{x}" y="{y + 0.29}" fill="white">{escape(g["id"])}</text>'
+                f'<ellipse transform="rotate({g.get("baseAngle", 0)} {x} {y})" cx="{x}" cy="{y}" rx="{w / 50.8}" ry="{h / 50.8}" fill="#084967"/><text x="{x}" y="{y + 0.29}" fill="white">{escape(g["id"])}</text>'
             )
         svg.append("</g>")
     for g in brief["groups"]:
@@ -695,7 +772,7 @@ def diagram(brief, zones, walls, objectives, cover):
             points = " ".join(f"{u:.2f},{v:.2f}" for u, v in wing)
             svg.append(f'<polygon points="{points}"/>')
         svg.append(
-            f'<ellipse rx="{w / 50.8}" ry="{h / 50.8}" fill-opacity=".90"/></g>'
+            f'<ellipse transform="rotate({g.get("baseAngle", 0)})" rx="{w / 50.8}" ry="{h / 50.8}" fill-opacity=".90"/></g>'
             f'<text x="{x}" y="{y + 0.29}" fill="white">{escape(key)}</text></g>'
         )
     return "\n".join(svg + ["</svg>"])

@@ -230,3 +230,61 @@ test("Custodes B keeps the expansion tail in Wreathed once the Bloodthirster mov
     ),
   );
 });
+
+for (const letter of "ABC")
+  test(
+    "Custodes centre push on " +
+      letter +
+      " keeps the home L and four monsters on the board",
+    (t) => {
+      const dir = mkdtempSync(join(tmpdir(), "centre-"));
+      t.after(() => rmSync(dir, { recursive: true, force: true }));
+      const brief = "plans/briefs/custodes-centre.json";
+      execFileSync(process.execPath, [
+        "--no-warnings",
+        "scripts/draft.mjs",
+        brief,
+        letter,
+        dir,
+      ]);
+      const read = (name) => JSON.parse(readFileSync(join(dir, name), "utf8"));
+      const { errors, measurements: m, status, threats } = read("checks.json");
+      assert.deepEqual(errors, []);
+      assert.equal(status, "provisional");
+      assert.equal(m.reservePoints, 295);
+      assert.deepEqual(m.homeContacts, { H: 5, R: 5 });
+      assert.ok(
+        m.rearCovered &&
+          Object.values(m.rearAfterMove).every((x) => x === null),
+      );
+      assert.equal(m.exampleKeys.length, 9);
+      assert.ok(m.scoutForwardLimit < 4);
+      assert.ok(!threats.some((t) => t.mode.includes("Advance reroll")));
+      for (const key of "GBTK") assert.ok(m.auraGaps[key] <= 6);
+      const { markers } = read("planner.json");
+      assert.equal(markers.length, 30);
+      assert.ok(
+        markers.every((m) => !m.wings || Math.abs(m.wings.angle) <= 180),
+      );
+      if (letter === "B") {
+        assert.equal(m.PAdvance, 2);
+        assert.ok(m.PEndAuraGap <= 6);
+        assert.deepEqual(
+          m.middle.stops.map((s) => [s.advance, s.contacts]),
+          [
+            [0, 1],
+            [4, 2],
+          ],
+        );
+        assert.ok(
+          read("deployment.json").checks.summary.some((x) =>
+            x.includes("17.35″"),
+          ),
+        );
+      } else {
+        assert.equal(m.PAdvance, 0);
+        assert.ok(m.GWalk < 7);
+        if (letter === "C") assert.ok(m.scoutForwardLimit < 1);
+      }
+    },
+  );

@@ -101,6 +101,8 @@
     details {
       margin: 12px 0;
     }
+    .drops,
+    .reply,
     .fire,
     .middle,
     .trade,
@@ -110,6 +112,10 @@
     .walk {
       display: none;
     }
+    .show-reply .reply,
+    .show-reply .drops,
+    .show-fire .drops,
+    .show-scout .drops,
     .show-fire .fire,
     .show-middle .middle,
     .show-trade .trade,
@@ -322,7 +328,7 @@
     const followsMiddle = b.groups.some((g) => g.advanceAfterMiddle);
     if (b.checks?.reviewOverlay) {
       const bait = b.checks.bait;
-      if (bait?.stage || bait?.heroic) {
+      if (bait?.stage || bait?.heroic || b.checks.middle) {
         const layer = document.createElementNS(
           "http://www.w3.org/2000/svg",
           "g",
@@ -357,7 +363,7 @@
             layer.append(ellipse);
           }
         }
-        if (bait.heroic) {
+        if (bait?.heroic) {
           for (const [x, y, mm] of bait.heroic.contacts) {
             trace(
               [
@@ -376,7 +382,7 @@
             t.base[0] / 50.8,
             t.base[1] / 50.8,
           );
-        } else {
+        } else if (bait?.stage) {
           for (const { unit, at } of b.checks.exampleDrops) {
             const m = b.assessment.rows.find((r) => r.id === unit).models[0];
             const path = unit === bait.attacker ? [at, bait.contact] : [at];
@@ -412,7 +418,13 @@
           path.setAttribute("stroke-width", ".16");
           path.setAttribute("fill", "none");
           mid.append(path);
-          for (const [x, y] of [cfg.waypoints.at(-1), cfg.finish]) {
+          for (const [x, y] of [
+            ...cfg.stops.map((i) => cfg.waypoints[i]),
+            cfg.finish,
+          ].filter(
+            (v, i, a) =>
+              a.findIndex((p) => p[0] === v[0] && p[1] === v[1]) === i,
+          )) {
             const circle = document.createElementNS(
               layer.namespaceURI,
               "circle",
@@ -433,12 +445,10 @@
       }
       for (const [key, label] of [
         ...(bait?.stage ? [["trade", "Countercharge"]] : []),
-        ...(bait?.heroic
-          ? [
-              ["trade", "Heroic Intervention"],
-              ["middle", "GUO route"],
-            ]
-          : []),
+        ...(bait?.heroic ? [["trade", "Heroic Intervention"]] : []),
+        ...(b.checks.middle ? [["middle", "GUO route"]] : []),
+        ...(b.checks.enemyMoves ? [["reply", "Custodes turn one"]] : []),
+        ...(b.checks.movedGun ? [["fire", "Caladius lane"]] : []),
         ...(b.checks.homeFire
           ? [["fire", b.checks.homeFire.name + " lane"]]
           : []),
@@ -487,9 +497,11 @@
           " Scout example and excluded endpoints. Purple measures 6″ from Be’lakor. Teal shows where the screen denies 40 mm arrivals. " +
           (bait?.stage
             ? "Countercharge shows example enemy vehicles in red and the Bloodthirster’s return in green. Leave the GUO in place for that route."
-            : b.checks.homeDiagonal
-              ? "Orange shows the Heroic against the red charge finish. Green shows the GUO route if free."
-              : "Check the barricade before the green walk."),
+            : b.checks.enemyMoves
+              ? "Solid red paths show normal moves. Dashed extensions show possible Advances by the leading bases. Green shows the GUO route if free."
+              : b.checks.homeDiagonal
+                ? "Orange shows the Heroic against the red charge finish. Green shows the GUO route if free."
+                : "Check the barricade before the green walk."),
       );
     }
     set("#opponent", b.opponent);
@@ -590,9 +602,11 @@
     select.onchange = () => inspect(select.value);
     el("#reset").onclick = () => inspect("");
     units.forEach((u) => (u.onclick = () => inspect(u.dataset.unit)));
-    const routeLabel = b.groups.some((g) => g.advanceBy || g.advanceTo)
-      ? "Advance"
-      : "walks";
+    const routeLabel = b.checks?.enemyMoves
+      ? "first moves"
+      : b.groups.some((g) => g.advanceBy || g.advanceTo)
+        ? "Advance"
+        : "walks";
     el("#moves").textContent = "Show " + routeLabel;
     el("#moves").hidden = !el(".walk");
     el("#moves").onclick = (e) => {
@@ -644,12 +658,14 @@
           (100 * h.withReroll).toFixed(1) +
           "% with a legal reroll and another CP). They have the first pick. Recheck wings and all chargers.",
       );
+    }
+    if (b.audit.monsterGaps && b.audit.homeContacts) {
       notes.push(
         "Monster gaps in inches · " +
           Object.entries(b.audit.monsterGaps)
             .map(([k, v]) => k + " " + v)
             .join(" · ") +
-          ". Both Hound packs touch home with every base. Check the open right flank beyond home before reserves arrive.",
+          ". Both Hound packs touch home with every base. Recheck the flanks before reserves arrive.",
       );
     }
     if (b.audit.middle) {
@@ -664,13 +680,15 @@
                 s.travel +
                 "″ to touch " +
                 s.contacts +
-                " now, then " +
-                s.nextTravel +
-                "″ " +
-                (s.nextAdvance
-                  ? "(Advance " + s.nextAdvance + "+)"
-                  : "(normal move)") +
-                " for both.",
+                (s.nextTravel === 0
+                  ? " now."
+                  : " now, then " +
+                    s.nextTravel +
+                    "″ " +
+                    (s.nextAdvance
+                      ? "(Advance " + s.nextAdvance + "+)"
+                      : "(normal move)") +
+                    " for both."),
             )
             .join("\n"),
       );
