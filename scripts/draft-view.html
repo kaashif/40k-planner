@@ -579,7 +579,9 @@
     select.onchange = () => inspect(select.value);
     el("#reset").onclick = () => inspect("");
     units.forEach((u) => (u.onclick = () => inspect(u.dataset.unit)));
-    const routeLabel = b.checks?.homeDiagonal ? "Advance" : "walks";
+    const routeLabel = b.groups.some((g) => g.advanceBy || g.advanceTo)
+      ? "Advance"
+      : "walks";
     el("#moves").textContent = "Show " + routeLabel;
     el("#moves").hidden = !el(".walk");
     el("#moves").onclick = (e) => {
@@ -603,6 +605,12 @@
     }
     if (b.audit.heroic) {
       const h = b.audit.heroic;
+      if (h.auraGap != null)
+        notes.push(
+          "After the Heroic, the Bloodthirster is " +
+            h.auraGap +
+            "″ from Skarbrand. Check Rage Embodied again after piling in.",
+        );
       notes.push(
         "On the example charge finish, spend 1 CP for Leap to Defend. The gap is " +
           h.gap +

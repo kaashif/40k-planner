@@ -61,6 +61,19 @@ Open the generated `index.html` and toggle **Heroic Intervention**, **GUO route*
 - With [Wreathed](https://wahapedia.ru/wh40k11ed/factions/chaos-daemons/Be-lakor) active, a [Forgefiend](https://wahapedia.ru/wh40k11ed/factions/world-eaters/Forgefiend) ending within 6″ of its home footprint can only threaten the Nurglings at setup. This uses the entire 120 mm base length as a conservative reach bound. At (14.5, 20), a stationary gun 1.80″ off home has a clear ray and a 17.86″ base gap to the near landing. The red line shows sight, while range uses the nearest edges. Accept that shot into the GUO to score. If combined threats make the full push too costly, the 6.68″ short stop keeps that class of shooter at least 18.51″ away. Further moves still need a lane check. Advancing the Plaguebearers while Be’lakor follows the GUO breaks their aura link.
 - From the short stop a 2+ Advance next turn reaches both central footprints. On the preferred push now, a 1 leaves 7.47″ to both, 2–4 leaves 6.66″ and 5+ reaches one now with 3.94″ left to both. Check the small overlaps physically. This is contact, with scoring dependent on control and mission timing.
 
+### Starting Skarbrand
+
+[See the four-monster board](deployment-review/world-eaters-skarbrand.png) and [the alternative brief](../plans/briefs/world-eaters-skarbrand.json). This layout uses measured placements. Keep the initial GUO position, enemy drops, charge finish and scoring path fixed when comparing it with the three-monster version.
+
+```sh
+node scripts/draft.mjs plans/briefs/world-eaters-skarbrand.json B .cache/draft/world-eaters-skarbrand/B
+node scripts/check-deployment.mjs plans/briefs/world-eaters-skarbrand.json .cache/draft/world-eaters-skarbrand/B/planner.json --strict
+```
+
+- Starting Skarbrand leaves only the Skullmaster and six Bloodcrushers in Deep Strike (295 points). The same 4+ Heroic puts the Bloodthirster 4.01″ from [Skarbrand](https://wahapedia.ru/wh40k11ed/factions/chaos-daemons/Skarbrand). Check that the 6″ Rage Embodied aura still grants the extra attack after pile-in. The enemy chooses the first Fights First activation. If they decline, move GUO, Bloodthirster, Skarbrand, then Be’lakor. Check the actual wings in this tight formation.
+- The expansion switches from a 4+ Plaguebearer Advance to an 8.36″ Flamer walk. The Flamers lose Wreathed there. If that gives up a kill, keep them sheltered. The three-monster version keeps the Plaguebearers nearer the expansion and preserves the option to bring Skarbrand in on another flank.
+- Art of War shows different reserve decisions. [Nanavati vs Votann at 5:27](https://www.youtube.com/watch?v=e-1qM2K3Bkg&t=327s) shows Skarbrand and Be’lakor deployed with the Skullmaster’s unit off. [Nanavati vs Drukhari at 5:02](https://www.youtube.com/watch?v=z7hPcfa2R_w&t=302s) has everything deployed in a 50-Plaguebearer list. [Mann vs Grey Knights at 4:26](https://www.youtube.com/watch?v=KcXMDNWKEfs&t=266s) has both Crusher units and a Rendmaster off in Daemonic Incursion. These examples illustrate the choice across lists. None tests this World Eaters matchup.
+
 ## Make the tactical decisions
 
 1. Record the roster version, points, detachment, dispositions, both primaries, scoring times, layout and side. Check the actual terrain revision. The player's zone is blue. Store portrait centres in inches from top left on 44 × 60. The source vectors use the opposite coordinate order. December Purge A and C are reversed in the older map pack. See [the editor mapping](../app/planner/openings.ts).

@@ -96,7 +96,19 @@ def heroic_route(bait, placed, walls, enemy, wings, errors, warnings):
     warnings.append(
         "Example Heroic only. Recheck actual charge ends, CP, free wings, pile-ins and their first activation."
     )
+    aura_gap = None
+    if scenario.get("aura"):
+        source, radius = scenario["aura"]
+        if (
+            source not in placed
+            or source == counter
+            or placed[source].distance(end) > radius
+        ):
+            errors.append(f"Heroic landing loses {source} aura")
+        else:
+            aura_gap = round(placed[source].distance(end), 3)
     return {
+        "auraGap": aura_gap,
         "gap": round(gap, 3),
         "travel": round(travel, 3),
         "charge": charge,
@@ -181,9 +193,16 @@ def middle_routes(spec, placed, units, objectives, walls, enemy, errors):
             ):
                 errors.append(f"Blocked middle support route for {k} at stop {i}")
             after[k] = end
-            gaps[k] = round(end.distance(spot), 3)
+        for k in spec.get("support", {}):
+            if k not in after:
+                continue
+            target = spec.get("supportTarget", {}).get(k, key)
+            if target == k or target not in after:
+                errors.append(f"Invalid support target for {k}")
+                continue
+            gaps[k] = round(after[k].distance(after[target]), 3)
             if gaps[k] > 6:
-                errors.append(f"{key} loses close support from {k} at stop {i}")
+                errors.append(f"{target} loses close support from {k} at stop {i}")
         onward = measure(
             [finish, spec["finish"]], [v for k, v in after.items() if k != key]
         )

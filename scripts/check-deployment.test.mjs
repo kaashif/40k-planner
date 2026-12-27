@@ -151,3 +151,39 @@ test("World Eaters B keeps a melee landing, a guarded home and a two-centre rout
     assert.match(issues, pattern);
   assert.ok(!bad.threats.some((r) => r.deliberate));
 });
+
+test("Skarbrand keeps the Bloodthirster in Rage Embodied on the illustrated Heroic", (t) => {
+  const out = mkdtempSync(join(tmpdir(), "40k-skarbrand-"));
+  t.after(() => rmSync(out, { recursive: true, force: true }));
+  const brief = "plans/briefs/world-eaters-skarbrand.json";
+  execFileSync(process.execPath, [
+    "--no-warnings",
+    "scripts/draft.mjs",
+    brief,
+    "B",
+    out,
+  ]);
+  const read = (name) => JSON.parse(readFileSync(join(out, name), "utf8"));
+  const { errors, measurements: m } = read("checks.json");
+  assert.deepEqual(errors, []);
+  assert.equal(m.reservePoints, 295);
+  assert.equal(m.diagonalClearance.G, 0);
+  assert.deepEqual(m.homeContacts, { H: 5, R: 5 });
+  assert.ok(m.rearCovered);
+  assert.equal(m.heroic.charge, 4);
+  assert.ok(Math.abs(m.heroic.auraGap - 4.01) < 0.01);
+  assert.ok(m.middle.stops.every((s) => s.supportGaps.K <= 6));
+  assert.equal(m.middle.finishContacts, 2);
+  assert.ok(m.FWalk <= 9 && m.FEndAuraGap > 6);
+  const plan = read("planner.json");
+  Object.assign(
+    plan.markers.find((m) => m.rosterUnitId === "cd-k"),
+    { x: 41, y: 40 },
+  );
+  const file = join(out, "edited.json");
+  writeFileSync(file, JSON.stringify(plan));
+  assert.match(
+    check(brief, file).errors.join(" "),
+    /Heroic landing loses K aura/,
+  );
+});
