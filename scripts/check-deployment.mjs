@@ -8,7 +8,8 @@ import { pathToFileURL } from "node:url";
 import {
   assess,
   roster,
-  threatReport,
+  chargeReport,
+  chargeTable,
   describeThreat,
 } from "./opponent-checks.mjs";
 
@@ -137,6 +138,7 @@ export function check(briefPath, planPath, scoutX) {
     "No opposing roster and rule audit. Supply the actual list.",
   ];
   report.threats = [];
+  report.chargeRanges = [];
   if (assessment) {
     metrics.dropOrder = assessment.order;
     if (
@@ -179,12 +181,14 @@ export function check(briefPath, planPath, scoutX) {
           "Place infiltrating " + u.name + " to measure charges",
         );
     }
-    report.threats = threatReport(
+    const charges = chargeReport(
       assessment,
       metrics,
       report.threshold,
       brief.availableCP,
     );
+    report.chargeRanges = charges.ranges;
+    report.threats = charges.threats;
     const bait = checks.bait;
     for (const t of report.threats)
       t.deliberate =
@@ -239,6 +243,8 @@ if (
   else {
     for (const [key, value] of Object.entries(report.measurements))
       if (!key.startsWith("enemy")) console.log(key, JSON.stringify(value));
+    if (report.chargeRanges?.length)
+      console.log(chargeTable(report.chargeRanges));
     if (report.threats.length)
       console.log(
         "Open ground per unit, conditional on available CP. Zone uses the closest edge and full Scout. Verify paths, targeting and physical fit.",

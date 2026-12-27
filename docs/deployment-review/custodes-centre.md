@@ -12,7 +12,21 @@ These are proposed openings for the [2,000-point Daemons](../../armies/daemons-2
 - With no opposing infiltrators, match the last Nurgling drop to the Witchseekers only if it denies a useful Scout. The lead file loses a straight 7″ Scout on all three boards. Even allowing sideways movement, the forward gain is bounded by 1.21″ on A, 3.67″ on B and 0.89″ on C for these examples. A subsequent move and flamers can kill the Nurglings and concede Purge points. Hide them when that trade buys nothing. Revisit first drop against a list with competing infiltrators.
 - [Art of War 40k, Know Thy Enemy, Adeptus Custodes at 11:54](https://www.youtube.com/watch?v=7xpsXo9Je58&t=714s) shows Sisters sheltering while smaller walkers use gaps. [At 22:10](https://www.youtube.com/watch?v=7xpsXo9Je58&t=1330s) check the discussion of readiness. That demonstration has more walkers and a Chaos Space Marines opponent. Here the 60 mm and 100 mm approaches differ, and a walker spending its readiness on Calistus cannot also count Rendax.
 
-## Charge risk into the GUO
+## Turn-one charge reach
+
+With the assumed 1 CP Advance permission and Dread Host charge reroll, measure these distances from the front of the enemy base to the nearest edge of the target. Each percentage is a minimum chance. Max is possible on the best rolls, about 0.9% here.
+
+| Attacker | Max | 20% | 50% | 80% |
+| --- | ---: | ---: | ---: | ---: |
+| Achillus | 27″ | 23″ | 21″ | 19″ |
+| Telemon | 28″ | 24″ | 22″ | 20″ |
+| Trajann leading Allarus | 26″ | 22″ | 20″ | 18″ |
+| Unled Allarus | 25″ | 21″ | 19″ | 17″ |
+
+On B the GUO sits 20.29″ from the Achillus, inside its 50% band. The Telemon at 23.11″ and Trajann at 21.79″ are both in their 20% bands. A 6.82″ walk puts the GUO inside all three 80% bands. Take that step when they split or when the counterattack is ready.
+
+<details>
+<summary>Exact open-ground chances against the GUO by layout and move</summary>
 
 These are independent open-ground chances if they spend 1 CP on the Advance permission. Each row uses the same red drops before and after our move. Include the full Dread Host charge reroll at each D6 result. Use the measured B routes below when the wall matters. The led unit uses its foremost possible 8″ move, so check 7″ escorts, coherency, space to land and the number able to fight.
 
@@ -26,6 +40,8 @@ These are independent open-ground chances if they spend 1 CP on the Advance perm
 | B touching both | 99.9% | 99.9% | 99.4% |
 | C deployed | out | 41.4% | 16.6% |
 | C on near centre | 41.4% | 98.1% | 95.2% |
+
+</details>
 
 ### Search and Destroy B
 

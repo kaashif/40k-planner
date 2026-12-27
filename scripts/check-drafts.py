@@ -66,14 +66,29 @@ def check(browser, opponent, letter):
         assert "Move" in page.locator("#metrics").inner_text()
         page.locator("#reset").click()
         if opponent == "custodes":
-            page.locator("#charges summary").click()
+            page.locator("#charges > summary").click()
             page.locator("#victim").select_option("G")
+            assert page.locator("#odds thead th").all_inner_texts() == [
+                "Attacker",
+                "Max",
+                "20%",
+                "50%",
+                "80%",
+            ]
             assert "charge reroll" in page.locator("#odds").inner_text()
+            count = page.locator("#odds tbody th").count()
+            page.locator("#all-options").check()
+            assert page.locator("#odds tbody th").count() > count
+            page.locator("#all-options").uncheck()
+            assert not page.locator("#rolls").is_visible()
+            page.locator("#charges details summary").click()
+            assert page.locator("#rolls").is_visible()
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
             if letter == "B":
                 assert "89.6%" in page.locator("#odds").inner_text()
                 page.get_by_text("Countercharge", exact=True).click()
                 assert page.locator(".trade").is_visible()
-            page.locator("#charges summary").click()
+            page.locator("#charges > summary").click()
             if letter in "AB":
                 for label, layer in [
                     ("Scout denial", "scout"),

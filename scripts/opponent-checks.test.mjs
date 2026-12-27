@@ -34,7 +34,13 @@ test("every model in an attached group needs Scout", () => {
   );
 });
 
-import { chargeTest, threatReport } from "./opponent-checks.mjs";
+import {
+  chargeReach,
+  chargeReport,
+  chargeTable,
+  chargeTest,
+  threatReport,
+} from "./opponent-checks.mjs";
 
 const telemon = assess(roster("custodes")).rows.find((u) => u.id === "telemon");
 const near = (a, b) =>
@@ -131,4 +137,52 @@ test("CP budget and reroll restrictions remove unavailable branches", () => {
       (t) => t.id === "witchseekers" && t.rerollCharge,
     ),
   );
+});
+
+test("charge reach reports the last possible gap and inclusive 20%, 50%, 80% cutoffs", () => {
+  const advance = chargeReach(telemon);
+  assert.deepEqual(advance, { max: 28, p20: 24, p50: 22, p80: 20 });
+  assert.deepEqual(chargeReach({ ...telemon, advanceCharge: false }), {
+    max: 22,
+    p20: 20,
+    p50: 18,
+    p80: 17,
+  });
+  const noReroll = { ...telemon, rerollCharge: false };
+  near(chargeTest(21, noReroll).probability, 0.5);
+  assert.equal(chargeReach(noReroll).p50, 21);
+  for (const u of [
+    telemon,
+    noReroll,
+    { ...telemon, chargeBonus: 2, rerollAdvance: true, extraMove: 3 },
+  ]) {
+    const reach = chargeReach(u);
+    assert.ok(chargeTest(reach.max, u).probability > 0);
+    assert.equal(chargeTest(reach.max + 0.01, u).probability, 0);
+    for (const p of [20, 50, 80]) {
+      const gap = reach["p" + p];
+      assert.ok(chargeTest(gap, u).probability + 1e-10 >= p / 100);
+      assert.ok(chargeTest(gap + 0.01, u).probability < p / 100);
+    }
+  }
+});
+
+test("range table keeps unreachable attackers, respects CP and counts Scout only once", () => {
+  const list = assess(roster("custodes"));
+  const m = {
+    enemyZoneGaps: { G: 40 },
+    enemyGaps: {},
+    enemyReserves: ["custodes:achillus"],
+  };
+  const { ranges, threats } = chargeReport(list, m, 0.5, 0);
+  assert.equal(threats.length, 0);
+  assert.ok(ranges.every((r) => r.cp === 0 && r.id !== "achillus"));
+  assert.equal(ranges.find((r) => r.id === "witchseekers").reach.max, 26);
+  m.afterScout = { "custodes:witchseekers": { G: 33 } };
+  const scout = chargeReport(list, m, 0.5, 0).ranges.find(
+    (r) => r.id === "witchseekers",
+  );
+  assert.equal(scout.reach.max, 19);
+  assert.equal(scout.gaps.G, 33);
+  assert.match(chargeTable(ranges), /Max \| 20% \| 50% \| 80%/);
 });

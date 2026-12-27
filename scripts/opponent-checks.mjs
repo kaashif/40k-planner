@@ -1,4 +1,8 @@
-import { defaultThreat, reachChance } from "../app/planner/threat-utils.ts";
+import {
+  defaultThreat,
+  probabilityRange,
+  reachChance,
+} from "../app/planner/threat-utils.ts";
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { custodes } from "../app/planner/custodes.ts";
@@ -211,14 +215,29 @@ function missingFields(u) {
 
 // An open-ground upper estimate for a single legal combination of abilities.
 // Units with non-standard dice need a separate calculation and explicit review.
-export function chargeTest(gap, u) {
-  const s = {
+function settings(u) {
+  return {
     ...defaultThreat,
     ...u,
     move: u.move + u.extraMove,
     useScout: u.scout > 0,
     useAdvance: u.advanceCharge,
   };
+}
+
+// Furthest attainable edge gap at or above each cutoff, including exact ties.
+// A zero cutoff asks probabilityRange for the last nonzero result.
+export function chargeReach(u) {
+  const s = settings(u);
+  return {
+    max: probabilityRange(s, "charge", 0),
+    p20: probabilityRange(s, "charge", 0.2),
+    p50: probabilityRange(s, "charge", 0.5),
+    p80: probabilityRange(s, "charge", 0.8),
+  };
+}
+export function chargeTest(gap, u) {
+  const s = settings(u);
   const dice = Array.from({ length: u.advanceCharge ? 6 : 1 }, (_, i) => {
     const remaining = Math.max(
       2.000001,
@@ -357,7 +376,10 @@ export function checklist(a) {
   ].join("\n");
 }
 
-export function threatReport(a, measurements, threshold = 0.5, availableCP) {
+export function threatReport(...args) {
+  return chargeReport(...args).threats;
+}
+export function chargeReport(a, measurements, threshold = 0.5, availableCP) {
   if (
     availableCP !== undefined &&
     (!Number.isInteger(availableCP) || availableCP < 0)
@@ -365,7 +387,8 @@ export function threatReport(a, measurements, threshold = 0.5, availableCP) {
     throw Error("Invalid opposing CP budget");
   if (!(Number.isFinite(threshold) && threshold > 0 && threshold <= 1))
     throw Error("Invalid likelyCharge probability");
-  const threats = [];
+  const threats = [],
+    ranges = [];
   for (const u of a.rows) {
     if (missingFields(u).length || u.manualReview) continue;
     const key = a.id + ":" + (u.originUnit ?? u.id);
@@ -400,31 +423,40 @@ export function threatReport(a, measurements, threshold = 0.5, availableCP) {
           rerollCharge: true,
         });
     }
-    for (const [target, gap] of Object.entries(
-      actual || measurements.enemyZoneGaps,
-    )) {
-      for (const v of variants) {
-        if (availableCP !== undefined && v.cp > availableCP) continue;
+    const gaps = actual || measurements.enemyZoneGaps;
+    for (const v of variants) {
+      if (availableCP !== undefined && v.cp > availableCP) continue;
+      const profile = after ? { ...v, scout: 0 } : v;
+      const option = {
+        id: u.id,
+        name: u.name,
+        origin: after
+          ? "after Scout"
+          : measurements.exampleKeys?.includes(key)
+            ? "example"
+            : actual
+              ? "markers"
+              : "zone",
+        mode: v.mode,
+        cp: v.cp,
+        rerollCharge: v.rerollCharge,
+      };
+      // Show reach even if all current targets are outside the maximum.
+      const label =
+        v.rerollCharge && !v.mode.includes("charge reroll")
+          ? v.mode + " + charge reroll"
+          : v.mode;
+      ranges.push({ ...option, label, gaps, reach: chargeReach(profile) });
+      for (const [target, gap] of Object.entries(gaps)) {
         const { dice, probability, withoutChargeReroll } = chargeTest(
           gap,
-          after ? { ...v, scout: 0 } : v,
+          profile,
         );
         if (!probability) continue;
         threats.push({
-          id: u.id,
-          name: u.name,
-          origin: after
-            ? "after Scout"
-            : measurements.exampleKeys?.includes(key)
-              ? "example"
-              : actual
-                ? "markers"
-                : "zone",
+          ...option,
           target,
           gap,
-          mode: v.mode,
-          cp: v.cp,
-          rerollCharge: v.rerollCharge,
           dice,
           probability,
           withoutChargeReroll,
@@ -433,7 +465,31 @@ export function threatReport(a, measurements, threshold = 0.5, availableCP) {
       }
     }
   }
-  return threats;
+  return { threats, ranges };
+}
+
+export function chargeTable(ranges) {
+  if (!ranges.length) return "";
+  const inches = (n) => (n ? n + "″" : "–");
+  return [
+    "Open ground, measured from base edge to base edge. Each percentage shows the furthest gap with at least that chance. Max is the longest possible reach. Options compete for CP.",
+    "",
+    "| Attacker | Move | CP | Max | 20% | 50% | 80% |",
+    "| --- | --- | ---: | ---: | ---: | ---: | ---: |",
+    ...ranges.map(({ name, origin, label, cp, reach }) => {
+      const source = origin === "after Scout" ? " (after Scout)" : "";
+      const distances = [reach.max, reach.p20, reach.p50, reach.p80].map(
+        inches,
+      );
+      return (
+        "| " +
+        [name.replaceAll("|", "\\|") + source, label, cp, ...distances].join(
+          " | ",
+        ) +
+        " |"
+      );
+    }),
+  ].join("\n");
 }
 export function describeThreat(t) {
   return (

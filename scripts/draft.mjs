@@ -10,6 +10,7 @@ import {
   roster,
   checklist,
   describeThreat,
+  chargeTable,
   threatReport,
 } from "./opponent-checks.mjs";
 import { samples, wingsOf } from "../app/planner/sight.ts";
@@ -154,7 +155,11 @@ draft.audit = {
   rearAfterMove: report.measurements.rearAfterMove,
   monsterGaps: report.measurements.monsterGaps,
   homeContacts: report.measurements.homeContacts,
+  chargeRanges: report.chargeRanges,
   threats: report.threats.map((t) => ({
+    id: t.id,
+    mode: t.mode,
+    probability: t.probability,
     target: t.target,
     likely: t.likely,
     deliberate: t.deliberate,
@@ -169,10 +174,16 @@ writeFileSync(
     ...report.rulesPending.map((s) => "- " + s),
     ...report.warnings.map((s) => "- " + s),
     "",
-    "## Charge rolls",
+    "## Turn-one charge reach",
+    "",
+    chargeTable(report.chargeRanges),
+    "",
+    "<details><summary>Target gaps and dice rolls</summary>",
     "",
     "Single-target open-ground estimates. Check legal routes, resource competition and actual positions. A dash means that Advance cannot put the target within reach.",
     ...draft.audit.threats.map((t) => "- " + t.line),
+    "",
+    "</details>",
     "",
   ].join("\n"),
 );

@@ -89,6 +89,44 @@
       padding-left: 12px;
       font-size: 14px;
     }
+    #odds {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+      color: #163444;
+      margin-top: 12px;
+    }
+    #odds th,
+    #odds td {
+      text-align: center;
+      padding: 6px 0;
+    }
+    #odds thead {
+      background: #143f55;
+      color: white;
+    }
+    #odds th:first-child {
+      text-align: left;
+      width: 46%;
+      padding-left: 6px;
+      overflow-wrap: anywhere;
+    }
+    #odds .charge-info {
+      text-align: left;
+      border-bottom: 1px solid #cbd8d6;
+      padding: 0 6px 7px;
+      font-size: 12px;
+      color: #425966;
+    }
+    #odds .reached {
+      background: #d9eee7;
+      color: #075345;
+      font-weight: bold;
+    }
+    #odds tr.likely th {
+      color: #912f1b;
+    }
     #metrics,
     details {
       font-size: 14px;
@@ -223,16 +261,40 @@
       </section>
       <section id="notes"></section>
       <details id="charges">
-        <summary>Turn-one charges and rerolls</summary>
-        <p id="threshold"></p>
+        <summary>Turn-one charge reach</summary>
         <p>
-          The zone estimate uses the closest edge and full Scout. An example
-          uses the marked starting base. Each line assumes open ground and its
-          own CP budget. Check paths, ability limits and actual drops. A dash
-          means the Advance is too short.
+          Measure the starting gap between base edges. Max is the longest
+          possible charge. Each percentage shows the furthest gap with at least
+          that chance in open ground.
         </p>
         <select id="victim" aria-label="Charge target"></select>
-        <div id="odds"></div>
+        <label
+          ><input type="checkbox" id="all-options" /> Show all movement and CP
+          options</label
+        >
+        <table id="odds" aria-label="Charge reach in inches">
+          <thead>
+            <tr>
+              <th scope="col">Attacker</th>
+              <th scope="col">Max</th>
+              <th scope="col">20%</th>
+              <th scope="col">50%</th>
+              <th scope="col">80%</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <p id="threshold"></p>
+        <details>
+          <summary>Dice and rerolls for this target</summary>
+          <p>
+            Zone estimates use the nearest edge and full Scout. After Scout uses
+            the remaining gap. An example uses the marked base. A dash means the
+            Advance is too short. Check terrain and shared CP before combining
+            units.
+          </p>
+          <div id="rolls"></div>
+        </details>
       </details>
       <details id="review" hidden>
         <summary>Opponent checklist</summary>
@@ -284,28 +346,101 @@
     set("#intent", b.intent);
     const threats = b.audit.threats,
       victim = el("#victim");
-    el("#charges").hidden = !threats.length;
+    const ranges = b.audit.chargeRanges;
+    el("#charges").hidden = !ranges.length;
     set(
       "#threshold",
-      "Flag charges at " +
+      "Green shows the highest threshold met at this gap. Likely starts at " +
         100 * b.audit.threshold +
-        "% or higher. A declared bait still shows its odds.",
+        "%. Each unit shows its strongest option independently. Check shared CP and terrain.",
     );
-    for (const target of new Set(threats.map((t) => t.target))) {
+    const targets = new Set(ranges.flatMap((r) => Object.keys(r.gaps)));
+    for (const target of targets) {
       const g = b.groups.find((g) => g.id === target.split(" ")[0]);
       victim.add(new Option(target + " · " + g.name, target));
     }
-    victim.onchange = () => {
-      const odds = el("#odds");
+    function showCharges() {
+      const target = victim.value;
+      const options = el("#all-options").checked;
+      const odds = el("#odds tbody"),
+        rolls = el("#rolls");
       odds.replaceChildren();
-      for (const t of threats.filter((t) => t.target === victim.value)) {
-        const row = document.createElement("p");
-        row.textContent = (t.likely ? "Likely · " : "") + t.line;
-        odds.append(row);
+      rolls.replaceChildren();
+      const attacks = threats.filter((t) => t.target === target);
+      for (const t of attacks) {
+        const p = document.createElement("p");
+        p.textContent = t.line;
+        rolls.append(p);
       }
-    };
-    if (threats.some((t) => t.target === "G")) victim.value = "G";
-    victim.onchange();
+      if (!attacks.length)
+        rolls.textContent = "Outside every listed charge range.";
+      const rows = ranges
+        .filter((r) => r.gaps[target] != null)
+        .map((r) => {
+          const t = attacks.find((t) => t.id === r.id && t.mode === r.mode);
+          return {
+            ...r,
+            probability: t?.probability ?? 0,
+            likely: t?.likely,
+            deliberate: t?.deliberate,
+          };
+        });
+      rows.sort(
+        (a, b) =>
+          b.probability - a.probability ||
+          b.reach.max - a.reach.max ||
+          a.cp - b.cp,
+      );
+      const shown = new Set();
+      for (const r of rows) {
+        if (!options && shown.has(r.id)) continue;
+        shown.add(r.id);
+        const row = odds.insertRow();
+        row.classList.toggle("likely", !!r.likely && !r.deliberate);
+        const name = document.createElement("th");
+        name.scope = "row";
+        name.textContent = r.name;
+        row.append(name);
+        const gap = r.gaps[target];
+        const { max, p20, p50, p80 } = r.reach;
+        const values = [max, p20, p50, p80];
+        const reached = values.findLastIndex((v) => v > 0 && gap <= v);
+        values.forEach((v, i) => {
+          const td = row.insertCell();
+          td.textContent = v ? v + "″" : "–";
+          if (i === reached) td.className = "reached";
+        });
+        const info = odds.insertRow().insertCell();
+        info.colSpan = 5;
+        info.className = "charge-info";
+        const status = r.deliberate ? "Bait · " : r.likely ? "Likely · " : "";
+        const chance = r.probability
+          ? (100 * r.probability).toFixed(1) + "%"
+          : "Out of reach";
+        const source = {
+          example: "gap",
+          markers: "gap",
+          zone: "from zone",
+          "after Scout": "after Scout",
+        }[r.origin];
+        info.textContent =
+          status +
+          gap.toFixed(2) +
+          "″ " +
+          source +
+          " · " +
+          chance +
+          " · " +
+          r.label +
+          " · " +
+          r.cp +
+          "\u00a0CP";
+      }
+    }
+    victim.onchange = showCharges;
+    el("#all-options").onchange = showCharges;
+    if (targets.has("G")) victim.value = "G";
+    showCharges();
     if (b.assessment) {
       el("#review").hidden = false;
       for (const [key, body] of Object.entries(b.assessment.review ?? {})) {
@@ -716,7 +851,7 @@
       notes.push(
         "Likely charges to check · " +
           flagged.join(", ") +
-          ". Select a target under turn-one charges for the dice and CP.",
+          ". Select a target under Turn-one charge reach for the distances and dice.",
       );
     if (b.assessment)
       notes.push(b.assessment.order + ". " + b.assessment.reason);
