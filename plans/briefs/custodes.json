@@ -8,9 +8,12 @@
     "armies/daemons-2000.json",
     "app/planner/custodes.ts",
     "app/matchups/daemons-custodes",
-    "app/matchups/custodes-purge/Playbook.tsx"
+    "app/matchups/custodes-purge/Playbook.tsx",
+    "https://wahapedia.ru/wh40k11ed/factions/chaos-daemons/Be-lakor",
+    "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/Witchseeker-Squad",
+    "https://wahapedia.ru/wh40k11ed/the-rules/core-rules/"
   ],
-  "opponent": "Trajann with three Allarus, two further Allarus squads (2/3), Achillus, Telemon, Caladius Annihilator, Witchseekers and two Prosecutor squads. Watch Scouts 7, advance and charge, and Allarus arrivals behind the line.",
+  "opponent": "Trajann with three Allarus, two further Allarus squads (2/3), Achillus, Telemon, Caladius Annihilator, Witchseekers and two Prosecutor squads. Assume Lions, Moritoi and Dread Host pending confirmation. Budget for separate 1 CP advance-and-charge stratagems on the two walkers, charge rerolls, Witchseeker Scouts 7″ and Allarus arrivals.",
   "intent": "Immovable Object rewards holding the expansion into your Command phase. Add the near centre if you can keep it. Avoid giving Purge a kill and a new objective together.",
   "groups": [
     {
@@ -60,7 +63,7 @@
       "id": "N",
       "goal": "central",
       "infiltrate": 8,
-      "job": "Screen the charge lane first. Avoid a consolidation bridge. OC 0. Adjust for enemy infiltrators."
+      "job": "Deploy last. Match the actual Witchseeker lane. If they are still undeployed, guard the approach that threatens the most valuable target. Preview only until their position is known."
     },
     {
       "id": "K",
@@ -100,10 +103,425 @@
       }
     },
     "B": {
-      "reason": "The expansion is beyond a normal Plaguebearer move. Plan for an Advance and use Flamers to cover a short roll."
+      "reason": "Offer only the Great Unclean One on the near centre approach. Keep the Bloodthirster beside the gap for a countercharge. Measure which walkers can really get through before moving up.",
+      "units": {
+        "G": {
+          "setup": [
+            [
+              28.8,
+              39.5
+            ]
+          ],
+          "walkTo": [
+            27,
+            38.95
+          ],
+          "walkGoals": [
+            "central"
+          ],
+          "job": "Offer the Great Unclean One at the marked start. The return route assumes it stays there. Recheck the landing space if it steps onto the centre. Refuse the bait if both walkers can reach."
+        },
+        "T": {
+          "setup": [
+            [
+              29.1,
+              46.85
+            ]
+          ],
+          "angle": 180,
+          "job": "If the Telemon stops where shown, fly 9.85″ over the central obstruction, then take to the skies again for a 6+ charge. Recheck after casualties and consolidation. If the lane closes, hold for the next wave."
+        },
+        "B": {
+          "setup": [
+            [
+              36.78,
+              42.17
+            ]
+          ],
+          "angle": -90,
+          "job": "Choose Wreathed to cover the two monsters and the right screen. Measure again before the Great Unclean One steps out."
+        },
+        "R": {
+          "goal": "home",
+          "setup": [
+            [
+              31.5,
+              49.28
+            ],
+            [
+              31.55,
+              53.15
+            ],
+            [
+              28.7,
+              55.55
+            ],
+            [
+              25.9,
+              56.55
+            ],
+            [
+              23.85,
+              56.68
+            ]
+          ],
+          "job": "Touch home from the inside and trail toward the rear-left corner of our zone. Keep the pack behind the ruins."
+        },
+        "H": {
+          "setup": [
+            [
+              39.1,
+              38.91
+            ],
+            [
+              40,
+              41.65
+            ],
+            [
+              40.6,
+              44.65
+            ],
+            [
+              38.65,
+              47.5
+            ],
+            [
+              41.25,
+              49.68
+            ]
+          ],
+          "job": "Cover home and prevent the far-right arrival behind Be’lakor. Recheck cover after the tank moves."
+        },
+        "F": {
+          "setup": [
+            [
+              24.36,
+              48.7
+            ],
+            [
+              24.15,
+              50.5
+            ],
+            [
+              25.8,
+              50.7
+            ]
+          ],
+          "job": "Stage behind the centre ruin to defend the Plaguebearers. Move into flamer range of Sisters on the left when the landing pocket is covered."
+        },
+        "N": {
+          "job": "Example last drop across the left approach toward our expansion. Follow the Witchseekers. Check the diagonal around the barricade and the opposite flank."
+        },
+        "P": {
+          "setup": [
+            [
+              22.85,
+              52.25
+            ],
+            [
+              24.2,
+              52.25
+            ],
+            [
+              25.55,
+              52.25
+            ],
+            [
+              26.9,
+              52.25
+            ],
+            [
+              28.25,
+              52.25
+            ],
+            [
+              22.85,
+              53.7
+            ],
+            [
+              24.2,
+              53.7
+            ],
+            [
+              25.55,
+              53.7
+            ],
+            [
+              26.9,
+              53.7
+            ],
+            [
+              28.25,
+              53.7
+            ]
+          ],
+          "job": "Advance 6.95″ left below the wall to touch the expansion on a 2+. On a 1 stay behind cover and keep the Flamers for the next turn.",
+          "advanceBy": [
+            -6.95,
+            0
+          ]
+        }
+      },
+      "checks": {
+        "aura": "B",
+        "radius": 6,
+        "targetLimit": 18,
+        "arrivalMm": 40,
+        "exclusion": 8,
+        "anchors": [
+          "H",
+          "R",
+          "F"
+        ],
+        "rearDepth": 15,
+        "scoutLane": {
+          "unit": "Witchseekers",
+          "baseMm": 32,
+          "move": 7,
+          "x": 12.1,
+          "y": 29.25,
+          "id": "witchseekers",
+          "offsets": [
+            [
+              0,
+              0
+            ],
+            [
+              0.65,
+              -1.5
+            ],
+            [
+              0.65,
+              -3.0
+            ],
+            [
+              0.65,
+              -4.5
+            ],
+            [
+              0.65,
+              -6
+            ]
+          ]
+        },
+        "protect": [
+          "G",
+          "T",
+          "H",
+          "R"
+        ],
+        "reviewOverlay": true,
+        "rearLeft": 16,
+        "bait": {
+          "unit": "G",
+          "counter": "T",
+          "attacker": "telemon",
+          "contact": [
+            25.7,
+            35.75
+          ],
+          "stage": [
+            21,
+            41.25
+          ],
+          "land": [
+            23.7,
+            39.7
+          ],
+          "flyPenalty": 2
+        },
+        "exampleDrops": [
+          {
+            "unit": "telemon",
+            "at": [
+              15.55,
+              20.55
+            ]
+          },
+          {
+            "unit": "achillus",
+            "at": [
+              6,
+              18
+            ]
+          },
+          {
+            "unit": "caladius",
+            "at": [
+              6.55,
+              22.45
+            ]
+          }
+        ]
+      },
+      "branches": {
+        "Going first": "Protect the expansion first. Plaguebearers need a 2+ Advance straight left. Only step onto centre after checking the real walker lanes and finding a new return route. Otherwise leave the Great Unclean One as the bait.",
+        "Going second": "The example assumes just the Telemon commits into the Great Unclean One. Check final bases after fighting, then fly the Bloodthirster around the left. If both walkers line up, deploy deeper before deciding turn order.",
+        "Round two": "Check control before moving. Preserve both home anchors against Allarus. Use Skarbrand against the second wave or to retake the expansion if the Plaguebearers fell."
+      }
     },
     "A": {
-      "reason": "Check the height of the light barricade before committing the Great Unclean One. Keep a staging position if it cannot cross."
+      "reason": "Walk the Great Unclean One through the left gap if the barricade allows it. Keep Be’lakor within 6″ of both big bases. Deploy Nurglings last, across the Witchseekers’ actual Scout lane.",
+      "units": {
+        "G": {
+          "setup": [
+            [
+              17.25,
+              46.25
+            ]
+          ],
+          "walkTo": [
+            15.85,
+            39.55
+          ],
+          "job": "Touch both the expansion and centre if the crossed barricade is light or at most 2″ high. Check both corners on the table. If blocked or facing two charges, take the expansion instead."
+        },
+        "B": {
+          "setup": [
+            [
+              21.9,
+              47.6
+            ]
+          ],
+          "angle": -90,
+          "job": "Choose Wreathed at the start of the round. Recheck the 6″ links after moving and check each shooter against 18″. Do not rely on the aura against charges."
+        },
+        "T": {
+          "setup": [
+            [
+              25.65,
+              45.5
+            ]
+          ],
+          "job": "Hold the centre exit. Keep the axe in reserve for a countercharge on the exposed walker. Check the right firing lane after the tank moves."
+        },
+        "H": {
+          "setup": [
+            [
+              34.65,
+              45.5
+            ],
+            [
+              34.5,
+              48.75
+            ],
+            [
+              34.25,
+              51.75
+            ],
+            [
+              35.5,
+              54.75
+            ],
+            [
+              37.25,
+              54.75
+            ]
+          ],
+          "job": "Span the right side of home and deny the corner. Check the extreme right firing lane before placing the leading Hound."
+        },
+        "R": {
+          "goal": "home",
+          "setup": [
+            [
+              20.75,
+              52.65
+            ],
+            [
+              22.85,
+              52.8
+            ],
+            [
+              22.55,
+              55.7
+            ],
+            [
+              25.87,
+              55.4
+            ],
+            [
+              29,
+              54.07
+            ]
+          ],
+          "job": "Touch the inner edge of home and extend the screen left behind the monsters. Keep Wreathed on the pack while shots can reach it. Recheck arrivals before leaving."
+        },
+        "F": {
+          "setup": [
+            [
+              5,
+              52.5
+            ],
+            [
+              7.8,
+              52.4
+            ],
+            [
+              10.2,
+              51.25
+            ]
+          ],
+          "job": "Stay hidden behind the left ruins. Seal the rear-left corner. When another unit covers that pocket, move out to burn Sisters contesting the expansion."
+        },
+        "N": {
+          "job": "Last drop. This is one example. Match the actual Witchseeker file, stay more than 8″ from the enemy zone and models, and test diagonal endpoints. Do not offer a route into the monsters."
+        }
+      },
+      "checks": {
+        "aura": "B",
+        "radius": 6,
+        "targetLimit": 18,
+        "arrivalMm": 40,
+        "exclusion": 8,
+        "anchors": [
+          "H",
+          "R",
+          "F"
+        ],
+        "rearDepth": 15,
+        "scoutLane": {
+          "unit": "Witchseekers",
+          "baseMm": 32,
+          "move": 7,
+          "x": 36.5,
+          "y": 17.25,
+          "id": "witchseekers",
+          "offsets": [
+            [
+              0,
+              0
+            ],
+            [
+              1.5,
+              0
+            ],
+            [
+              -1.5,
+              0
+            ],
+            [
+              0.75,
+              -1.5
+            ],
+            [
+              -0.75,
+              -1.5
+            ]
+          ]
+        },
+        "protect": [
+          "G",
+          "T",
+          "R"
+        ],
+        "reviewOverlay": true
+      },
+      "branches": {
+        "Going first": "Only take both objectives with the Great Unclean One if the barricade allows it and the return trade works. Check each walker with a D6 Advance, a rerolled charge and available CP. Otherwise keep the Great Unclean One back and take the expansion with Plaguebearers. Keep Hounds and Flamers in place.",
+        "Going second": "If the walkers rush the gap, hold the natural and countercharge one with the Bloodthirster. If they hold back, use the dual landing. Check the Caladius angle before breaking Wreathed.",
+        "Round two": "Check primary before moving off the expansion. After any casualties, rerun the 40 mm arrival check. Keep the left pocket closed until Allarus are accounted for."
+      }
     }
-  }
+  },
+  "opposingList": "custodes"
 }

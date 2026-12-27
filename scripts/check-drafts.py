@@ -32,7 +32,28 @@ def check(browser, opponent, letter):
     units = {g["id"]: g for g in draft["groups"]}
     assert units["N"]["gapToEnemyZone"] > 8
     assert units["H"]["gapToGoal"] == 0
-    assert all(units[k]["testedOrigins"] > 20 for k in ("B", "T"))
+    report = json.loads((folder / "checks.json").read_text())
+    assert not report["errors"] and report["status"] == "provisional"
+    if opponent == "custodes" and letter in "AB":
+        assert all(units[k]["visibility"]["origins"] > 400 for k in ("B", "T"))
+        metrics = report["measurements"]
+        assert metrics["zoneCovered"] and metrics["rearCovered"]
+        assert all(metrics["screenLosses"].values())
+        assert units["F"]["visibility"]["inRange"] == 0
+        assert units["R"]["gapToGoal"] == 0
+        assert metrics["GEndAuraGap"] < 6
+        if letter == "B":
+            assert metrics["PAdvance"] == 2 and metrics["counterRoute"]["charge"] == 6
+            assert not any("Telemon" in w and "→ G ·" in w for w in report["warnings"])
+            assert any("Allarus" in w and "→ G ·" in w for w in report["warnings"])
+            assert 1.5 < metrics["scoutForwardLimit"] < 1.61
+            assert not any(
+                t["likely"]
+                for t in report["threats"]
+                if t["target"] in ["B", "T", "R", "F", "H", "P"]
+            )
+    else:
+        assert all(units[k]["testedOrigins"] > 20 for k in ("B", "T"))
     assert not any(g.get("exposedFrom") for g in draft["groups"])
     for width, height in ((390, 844), (1280, 860)):
         page = browser.new_page(viewport={"width": width, "height": height})
@@ -44,6 +65,25 @@ def check(browser, opponent, letter):
         page.locator("#key button").first.click()
         assert "Move" in page.locator("#metrics").inner_text()
         page.locator("#reset").click()
+        if opponent == "custodes":
+            page.locator("#charges summary").click()
+            page.locator("#victim").select_option("G")
+            assert "charge reroll" in page.locator("#odds").inner_text()
+            if letter == "B":
+                assert "89.6%" in page.locator("#odds").inner_text()
+                page.get_by_text("Countercharge", exact=True).click()
+                assert page.locator(".trade").is_visible()
+            page.locator("#charges summary").click()
+            if letter in "AB":
+                for label, layer in [
+                    ("Scout denial", "scout"),
+                    ("6″ aura", "aura"),
+                    ("Rear screen", "screen"),
+                ]:
+                    page.get_by_text(label, exact=True).click()
+                    assert page.locator("." + layer).first.is_visible()
+                    page.get_by_text(label, exact=True).click()
+
         if any(g.get("translation") for g in units.values()):
             page.locator("#moves").click()
             assert page.locator(".walk").first.is_visible()

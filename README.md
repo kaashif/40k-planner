@@ -12,11 +12,11 @@ The original mission matrix is now at `/missions/`; `/planner/`, `/plans/` and `
 
 Use these starting priorities when adding a matchup for the [2,000-point army](armies/daemons-2000.json). Adapt them to terrain and the opponent’s actual threats. The [shared guide notes](app/matchups/DaemonPriorities.tsx) show the choices on the site.
 
-- Hide first. Test lines from plausible gun positions after movement, including Be’lakor’s, the Bloodthirster’s and Skarbrand’s wings.
-- Use Nurglings to block Scout moves unless the opponent is melee-heavy. Against melee, prioritise charge screens and deny landing space.
-- Leave Flesh Hounds 1 on home. Walk Plaguebearers onto the natural or centre, then charge nearby chaff or screen enemy charges. Usually bring Flamers to the natural.
-- Against melee armies such as Custodes or World Eaters, deploy the Great Unclean One where its base can reach multiple objectives. Against heavy shooting such as T’au, start it off the board.
-- Against shooting, prioritise a hidden Rapid Ingress for Skarbrand. Check the turn order, landing space, CP and the route out before committing.
+- Use the [deployment skill](.agents/skills/40k-deployment/SKILL.md). Audit every opposing unit and rule source, including grants from detachments, stratagems, attachments, passengers and enhancements. Show the dice, charge rerolls and CP alternatives. Keep unconfirmed rules visible.
+- Block the dangerous Scout lane with Nurglings, including against melee. Deploy last to react to Witchseekers when nobody can take the spot. Contest early if an infiltrator such as Goremongers can deny it. Recheck diagonal endpoints.
+- Keep valuable units out of likely first-turn charges against fast melee. Start warnings at 50% and show longer odds too. Offer the Great Unclean One deliberately only with a measured return charge and a fallback against a second attacker.
+- Stage Be’lakor close enough to protect the front monsters. Check Wreathed within 6″, its 18″ targeting limit, and the actual moved gun angles including wings. Against T’au or other heavy fire, compare deploying and reserving the Great Unclean One on this map. Check the cost, fit and exit for a sheltered Skarbrand Ingress.
+- Hold home with one Hound pack and shelter the other on the inner side. Test rear and flank denial again after losses and pickups. Give hidden Flamers a lane to burn contesting bodies or seal a pocket. Use Plaguebearers to score the expansion or centre, then screen or clear chaff as legal.
 
 The [Votann openings](app/matchups/daemons-votann) and [Custodes openings](app/matchups/daemons-custodes) share their deployment and first-move coordinates with the editor. Votann’s heavy-fire variant uses a separate browser save.
 

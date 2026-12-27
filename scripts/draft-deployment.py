@@ -123,7 +123,9 @@ def place(group, zone, enemy, walls, occupied, target, placed, checks, terrain):
             score += 3 * np.maximum(0, group["standoff"] - gap)
         if "link" in group:
             key, limit = group["link"]
-            score[sh.distance(anchors, placed[key]) > limit + min(w, h) / 50.8 - MARGIN] = np.inf
+            score[
+                sh.distance(anchors, placed[key]) > limit + min(w, h) / 50.8 - MARGIN
+            ] = np.inf
         if group["goal"] == "home":
             score[~sh.intersects(anchors, target)] = np.inf
         if group.get("wings"):
@@ -220,6 +222,151 @@ def opening(group, target, obstacles):
     return None
 
 
+def scout_block(lane, g, enemy, walls, occupied):
+    """Front edge parallel to x. Match the file, allowing for corners and walls."""
+    radius = g["base"][0] / 50.8
+    scout = lane["baseMm"] / 50.8
+    x, y = lane["x"], lane["y"]
+    model = sh.Point(x, y).buffer(scout)
+    if not enemy.contains(model) or walls.intersects(model):
+        raise ValueError("Check the example Scout base against its zone and terrain")
+    line = enemy.bounds[3]
+    zone = BOARD.difference(enemy.buffer(g["infiltrate"])).difference(
+        sh.union_all([walls, *occupied])
+    )
+    allowed = zone.buffer(-radius - 0.09)
+    # Try a broad line across the lane before tightening to fit a gap.
+    for depth in np.arange(
+        line + g["infiltrate"] + radius + 0.29,
+        line + g["infiltrate"] + radius + 4,
+        0.25,
+    ):
+        for spacing in [3.3, 2.8, 2.3, 1.9]:
+            anchor = np.clip(x, spacing + radius + 0.2, 44 - spacing - radius - 0.2)
+            for shift in (0, -0.5, 0.5, -1, 1, -2, 2, -3, 3):
+                pts = [
+                    [
+                        round(float(anchor + shift + i * spacing), 2),
+                        round(float(depth), 2),
+                    ]
+                    for i in [-1, 0, 1]
+                ]
+                if not all(allowed.contains(sh.Point(p)) for p in pts):
+                    continue
+                # Strict exclusion distance applies to model edges, not centres.
+                reach = radius + scout + 8
+                limits = [
+                    v - y - np.sqrt(reach**2 - (u - x) ** 2)
+                    for u, v in pts
+                    if abs(u - x) < reach
+                ]
+                if limits and 0 < min(limits) < lane["move"]:
+                    lane["forwardLimit"] = round(float(min(limits)), 3)
+                    lane["example"] = [x, y]
+                    return pts
+    raise ValueError("No direct Scout block found. Recheck the file or screen deeper.")
+
+
+def audit_position(brief, targets, zone, walls, placed, terrain, enemy):
+    cfg = brief["checks"]
+    aura = placed[cfg["aura"]]
+    # Use individual base silhouettes. Terrain a target occupies cannot hide it.
+    origins = sh.points(np.mgrid[0.5:44:1, 0:60:1].reshape(2, -1).T)
+    origins = origins[
+        (sh.distance(origins, enemy) <= 10)
+        & (sh.distance(origins, enemy.boundary) <= 10)
+    ]
+    origins = origins[sh.distance(origins, walls) > 1]
+    starts = sh.get_coordinates(origins)
+    for g in brief["groups"]:
+        if g.get("reserve") or g.get("infiltrate"):
+            continue
+        u = placed[g["id"]]
+        gap = u.distance(aura)
+        g["auraGap"] = round(gap, 2)
+        g["inAura"] = gap <= cfg["radius"]
+        visible = np.zeros(len(starts), dtype=bool)
+        for base, (x, y) in zip(bases(g), g["centres"]):
+            ends = np.array(
+                list(base.exterior.coords[::8])
+                + [(x + a, y + b) for a, b in g.get("samples", [])]
+            )
+            rays = sh.linestrings(
+                np.stack(
+                    np.broadcast_arrays(starts[:, None, :], ends[None, :, :]), axis=2
+                )
+            )
+            clear = np.ones(rays.shape, dtype=bool)
+            for piece in terrain:
+                if piece.intersects(base):
+                    continue
+                sh.prepare(piece)
+                eligible = ~sh.intersects(piece, origins) & clear.any(axis=1)
+                clear[eligible] &= ~sh.intersects(piece, rays[eligible])
+            visible |= clear.any(axis=1)
+        allowed = (
+            visible & (sh.distance(origins, u) <= cfg["targetLimit"])
+            if g["inAura"]
+            else visible
+        )
+        g["visibility"] = {
+            "origins": len(origins),
+            "clear": int(visible.sum()),
+            "inRange": int(allowed.sum()),
+        }
+        if g.get("walkTo"):
+            dest = sh.Point(g["walkTo"])
+            dx, dy = dest.x - u.centroid.x, dest.y - u.centroid.y
+            end = translate(u, dx, dy)
+            path = sh.union(u, end).convex_hull
+            others = sh.union_all([p for k, p in placed.items() if k != g["id"]])
+            crossed = [p for p in sh.get_parts(walls) if p.intersects(path)]
+            if (
+                np.hypot(dx, dy) > g["move"]
+                or not BOARD.contains(end)
+                or end.intersects(walls)
+                or path.intersects(others)
+                or any(
+                    not end.intersects(targets[k])
+                    for k in g.get("walkGoals", ["expansion", "central"])
+                )
+            ):
+                raise ValueError("Recheck objective route")
+            g["translation"] = [round(dx, 3), round(dy, 3)]
+            g["conditional"] = bool(crossed)
+            g["endAuraGap"] = round(end.distance(aura), 2)
+    # Conservative continuous coverage. Ignore walls and shrink exclusion
+    # buffers slightly. Count even arrivals just straddling the zone boundary.
+    r = cfg["arrivalMm"] / 50.8
+    centres = BOARD.buffer(-r)
+
+    def covered(area, keys):
+        denial = sh.union_all([placed[k] for k in keys]).buffer(
+            cfg["exclusion"] + r - 0.02, quad_segs=64
+        )
+        return bool(denial.covers(centres.intersection(area)))
+
+    cfg["zoneCovered"] = covered(zone, placed)
+    rear = sh.box(cfg.get("rearLeft", 0), 60 - cfg["rearDepth"], 44, 60)
+    cfg["rearCovered"] = covered(rear, cfg["anchors"])
+    lane = cfg["scoutLane"]
+    cfg["summary"] = [
+        f"Example Scout file at x = {lane['x']}″. A straight {lane['move']}″ Scout fails. The first excluded endpoint is about {lane['forwardLimit']:.2f}″ ahead. Check other angles.",
+        f"{cfg['arrivalMm']} mm arrivals · deployment zone {'closed' if cfg['zoneCovered'] else 'has gaps'} at setup. With only the two packs and Flamers, the rear {cfg['rearDepth']}″ from x = {cfg.get('rearLeft', 0)}″ to the right edge {'is covered' if cfg['rearCovered'] else 'has gaps'}. Recheck after losses or pickups.",
+        (
+            "The GUO walk depends on the short barricade. Verify height and contact. "
+            if any(g.get("conditional") for g in brief["groups"])
+            else ""
+        )
+        + "Wreathed only limits attacks from beyond 18″. Select each unit to check exposure.",
+    ]
+    cfg["critical"] = [
+        k
+        for k in cfg["anchors"]
+        if not covered(rear, [j for j in cfg["anchors"] if j != k])
+    ]
+
+
 def generate(brief, layout, revision):
     groups = brief["groups"]
     if (
@@ -254,25 +401,46 @@ def generate(brief, layout, revision):
         if g.get("reserve"):
             continue
         goal = targets[g["goal"]]
-        g["centres"] = place(
-            g, zone, enemy, walls, occupied, goal, placed, checks, cover
-        )
+        if g.get("setup"):
+            g["centres"] = g["setup"]
+        elif g.get("infiltrate") and brief.get("checks", {}).get("scoutLane"):
+            g["centres"] = scout_block(
+                brief["checks"]["scoutLane"], g, enemy, walls, occupied
+            )
+        else:
+            g["centres"] = place(
+                g, zone, enemy, walls, occupied, goal, placed, checks, cover
+            )
+        if len(g["centres"]) != g["models"]:
+            raise ValueError("Reviewed placement no longer matches roster")
         shapes = bases(g)
+        # Nearest neighbour alone can accept two separate clusters.
+        connected = [shapes[0]]
+        for current in connected:
+            connected.extend(
+                b for b in shapes if b not in connected and current.distance(b) <= 2
+            )
+        if len(connected) != len(shapes):
+            raise ValueError(f"Disconnected formation for {g['id']}")
         for base in shapes:
             if (
                 not BOARD.contains(base)
                 or base.distance(walls) < 0.05
                 or any(base.distance(b) < 0.05 for b in occupied)
             ):
-                raise ValueError(f"Clearance failed for {g['id']}")
+                raise ValueError(f"Clearance failed for {g['id']} {base.centroid}")
             if "infiltrate" in g:
                 if enemy.distance(base) <= g["infiltrate"]:
                     raise ValueError("Infiltration gap failed")
             elif not zone.contains(base):
                 raise ValueError("Deployment zone failed")
             occupied.append(base)
+        prior = occupied[: -len(shapes)]
         for wing in g.get("wings", []):
-            occupied.append(translate(sh.Polygon(wing), *g["centres"][0]))
+            outline = translate(sh.Polygon(wing), *g["centres"][0])
+            if not BOARD.contains(outline) or any(outline.intersects(p) for p in prior):
+                raise ValueError(f"Check wing clearance for {g['id']}")
+            occupied.append(outline)
         unit = placed[g["id"]] = sh.union_all(shapes)
         g["gapToGoal"] = round(unit.distance(goal), 2)
         g["gapToEnemyZone"] = round(unit.distance(enemy), 2)
@@ -286,6 +454,8 @@ def generate(brief, layout, revision):
                 [walls, *(v for k, v in placed.items() if k != g["id"])]
             )
             g["translation"] = opening(g, targets[g["goal"]], blockers.buffer(0.06))
+    if brief.get("checks", {}).get("reviewOverlay"):
+        audit_position(brief, targets, zone, walls, placed, terrain, enemy)
     brief.update(
         layout=layout["id"],
         primary=layout["missions"][brief["mission"]],
@@ -297,6 +467,37 @@ def generate(brief, layout, revision):
         },
     )
     return zones, walls, objectives, cover
+
+
+def audit_layers(svg, brief):
+    cfg = brief["checks"]
+    lane = cfg["scoutLane"]
+    by_id = {g["id"]: g for g in brief["groups"]}
+
+    def boundary(name, shape, colour):
+        svg.append(f'<g class="{name}" pointer-events="none">')
+        for part in sh.get_parts(shape.intersection(BOARD)):
+            coords = " ".join(f"{x:.2f},{y:.2f}" for x, y in part.exterior.coords)
+            svg.append(
+                f'<polygon points="{coords}" fill="{colour}" fill-opacity=".12" stroke="{colour}" stroke-width=".12" stroke-dasharray=".42 .22"/>'
+            )
+        svg.append("</g>")
+
+    boundary("aura", bases(by_id[cfg["aura"]])[0].buffer(cfg["radius"]), "#72529b")
+    rear = sh.union_all([b for k in cfg["anchors"] for b in bases(by_id[k])])
+    boundary(
+        "screen", rear.buffer(cfg["exclusion"] + cfg["arrivalMm"] / 50.8), "#116965"
+    )
+    n = sh.union_all(bases(by_id["N"]))
+    boundary("scout", n.buffer(8 + lane["baseMm"] / 50.8), "#b33b29")
+    x, y = lane["example"]
+    for dx, dy in lane.get("offsets", [])[1:]:
+        svg.append(
+            f'<circle class="scout" cx="{x + dx}" cy="{y + dy}" r="{lane["baseMm"] / 50.8}" fill="#ad5043" pointer-events="none"/>'
+        )
+    svg.append(
+        f'<g class="scout" pointer-events="none"><path d="M{x} {y}v{lane["move"]}" stroke="#b33b29" stroke-width=".16" stroke-dasharray=".3 .2"/><circle cx="{x}" cy="{y}" r="{lane["baseMm"] / 50.8}" fill="#a43529"/><text x="{x}" y="{y + 0.29}" fill="white">W</text><text x="{x}" y="{y + lane["move"] + 0.35}" fill="#a43529" font-size="1.6">×</text></g>'
+    )
 
 
 def diagram(brief, zones, walls, objectives, cover):
@@ -320,6 +521,8 @@ def diagram(brief, zones, walls, objectives, cover):
     for o, p in objectives:
         draw(p, "#ebcc79")
     draw(walls, "#525967")
+    if brief.get("checks", {}).get("reviewOverlay"):
+        audit_layers(svg, brief)
     for g in brief["groups"]:
         w, h = g["base"]
         if g.get("reserve"):
@@ -365,12 +568,24 @@ def report(b):
         "Gold marks objectives and grey marks physical features. Blue deploys in the shaded blue zone. Measurements are shortest base-edge gaps in inches, before detours. Positive shifts go right and down. Test each walk separately with the rest stationary.",
         "",
     ]
+    if b.get("assessment"):
+        lines.extend(
+            [f"## {b['assessment']['order']}", "", b["assessment"]["reason"], ""]
+        )
+    lines.extend(b.get("checks", {}).get("summary", []))
+    lines.extend(
+        ["", "[Opponent rules, charge dice and pending checks](opponent.md)", ""]
+    )
+    lines.append("")
     for g in b["groups"]:
         where = g.get("reserve")
         if not where:
             where = f"{g['goal']} gap {g['gapToGoal']}″ · Move {g['move']}″ · enemy zone {g['gapToEnemyZone']}″"
             if g["gapToGoal"] > g["move"]:
                 where += " · beyond a normal move"
+        if "visibility" in g:
+            v = g["visibility"]
+            where += f" · Be’lakor gap {g['auraGap']}″ · {v['clear']}/{v['origins']} clear, {v['inRange']} after Wreathed"
         if "exposedFrom" in g:
             where += f" · {len(g['exposedFrom'])}/{g['testedOrigins']} sampled gun positions have a clear ray"
         if g.get("walk"):

@@ -84,6 +84,7 @@
       padding: 13px 0;
     }
     #notes {
+      white-space: pre-line;
       border-left: 4px solid #b16828;
       padding-left: 12px;
       font-size: 14px;
@@ -100,9 +101,17 @@
     details {
       margin: 12px 0;
     }
+    .trade,
+    .scout,
+    .aura,
+    .screen,
     .walk {
       display: none;
     }
+    .show-trade .trade,
+    .show-scout .scout,
+    .show-aura .aura,
+    .show-screen .screen,
     .moves .walk {
       display: inline;
     }
@@ -191,6 +200,7 @@
       <section>
         <button id="moves" aria-pressed="false">Show walks</button>
         <button id="reset">All units</button>
+        <div id="layers"></div>
         <div id="key"></div>
         <select aria-label="Inspect unit"></select>
         <div id="job"></div>
@@ -202,6 +212,22 @@
         <div id="action"></div>
       </section>
       <section id="notes"></section>
+      <details id="charges">
+        <summary>Turn-one charges and rerolls</summary>
+        <p id="threshold"></p>
+        <p>
+          The zone estimate uses the closest edge and full Scout. An example
+          uses the marked starting base. Each line assumes open ground and its
+          own CP budget. Check paths, ability limits and actual drops. A dash
+          means the Advance is too short.
+        </p>
+        <select id="victim" aria-label="Charge target"></select>
+        <div id="odds"></div>
+      </details>
+      <details id="review" hidden>
+        <summary>Opponent checklist</summary>
+        <div id="roster"></div>
+      </details>
       <h2>Opening decision</h2>
       <div id="order"></div>
       <p id="choice"></p>
@@ -246,6 +272,129 @@
         " pts in reserve",
     );
     set("#intent", b.intent);
+    const threats = b.audit.threats,
+      victim = el("#victim");
+    el("#charges").hidden = !threats.length;
+    set(
+      "#threshold",
+      "Flag charges at " +
+        100 * b.audit.threshold +
+        "% or higher. A declared bait still shows its odds.",
+    );
+    for (const target of new Set(threats.map((t) => t.target))) {
+      const g = b.groups.find((g) => g.id === target.split(" ")[0]);
+      victim.add(new Option(target + " · " + g.name, target));
+    }
+    victim.onchange = () => {
+      const odds = el("#odds");
+      odds.replaceChildren();
+      for (const t of threats.filter((t) => t.target === victim.value)) {
+        const row = document.createElement("p");
+        row.textContent = (t.likely ? "Likely · " : "") + t.line;
+        odds.append(row);
+      }
+    };
+    if (threats.some((t) => t.target === "G")) victim.value = "G";
+    victim.onchange();
+    if (b.assessment) {
+      el("#review").hidden = false;
+      for (const [key, body] of Object.entries(b.assessment.review ?? {})) {
+        if (typeof body !== "string") continue;
+        const p = document.createElement("p");
+        p.textContent = key + " · " + body;
+        el("#roster").append(p);
+      }
+      for (const row of b.assessment.rows) {
+        const p = document.createElement("p");
+        p.textContent =
+          row.name +
+          " · " +
+          (row.permission || "Check advance and charge.") +
+          " " +
+          (row.note || "Verify movement, scoring and arrival options.");
+        el("#roster").append(p);
+      }
+    }
+    if (b.checks?.reviewOverlay) {
+      const bait = b.checks.bait;
+      if (bait?.stage) {
+        const layer = document.createElementNS(
+          "http://www.w3.org/2000/svg",
+          "g",
+        );
+        layer.classList.add("trade");
+        layer.setAttribute("pointer-events", "none");
+        el("svg").append(layer);
+        function trace(points, colour, rx, ry) {
+          const path = document.createElementNS(layer.namespaceURI, "polyline");
+          path.setAttribute("points", points.map((p) => p.join(",")).join(" "));
+          path.setAttribute("stroke", colour);
+          path.setAttribute("stroke-width", ".19");
+          path.setAttribute("stroke-dasharray", ".42 .15");
+          path.setAttribute("fill", "none");
+          layer.append(path);
+          for (const [x, y] of points.slice(1)) {
+            const ellipse = document.createElementNS(
+              layer.namespaceURI,
+              "ellipse",
+            );
+            for (const [k, v] of Object.entries({
+              cx: x,
+              cy: y,
+              rx,
+              ry,
+              stroke: colour,
+              fill: colour,
+              "fill-opacity": 0.25,
+              "stroke-width": 0.13,
+            }))
+              ellipse.setAttribute(k, v);
+            layer.append(ellipse);
+          }
+        }
+        for (const { unit, at } of b.checks.exampleDrops) {
+          const m = b.assessment.rows.find((r) => r.id === unit).models[0];
+          const path = unit === bait.attacker ? [at, bait.contact] : [at];
+          trace([at, ...path], "#a42d1c", m.widthMm / 50.8, m.heightMm / 50.8);
+          const title = document.createElementNS(layer.namespaceURI, "title");
+          title.textContent = m.name;
+          layer.lastElementChild.append(title);
+        }
+        const t = b.groups.find((g) => g.id === bait.counter);
+        trace(
+          [t.centres[0], bait.stage, bait.land],
+          "#007455",
+          t.base[0] / 50.8,
+          t.base[1] / 50.8,
+        );
+      }
+      for (const [key, label] of [
+        ...(bait?.stage ? [["trade", "Countercharge"]] : []),
+        ["scout", "Scout denial"],
+        ["aura", "6″ aura"],
+        ["screen", "Rear screen"],
+      ]) {
+        const btn = document.createElement("button");
+        btn.textContent = label;
+        btn.setAttribute("aria-pressed", "false");
+        btn.onclick = () => {
+          if (key === "trade" && document.body.classList.contains("moves"))
+            el("#moves").click();
+          btn.setAttribute(
+            "aria-pressed",
+            document.body.classList.toggle("show-" + key),
+          );
+        };
+        el("#layers").append(btn);
+      }
+      set(
+        "figcaption",
+        "Red shows forbidden Witchseeker centres and a failed straight Scout. Purple measures 6″ from Be’lakor. Teal shows where the two Hound packs and Flamers deny 40 mm arrivals. " +
+          (bait?.stage
+            ? "Countercharge shows example enemy vehicles in red and the Bloodthirster’s return in green. Leave the GUO in place for that route."
+            : "Check the barricade before the green walk."),
+      );
+    }
     set("#opponent", b.opponent);
     set("#source", b.evidence.title);
     el("#source").href = b.evidence.url;
@@ -293,6 +442,20 @@
               g.gapToEnemyZone +
               "″",
       );
+      if (g?.visibility) {
+        const v = g.visibility;
+        el("#metrics").textContent +=
+          " · Be’lakor gap " +
+          g.auraGap +
+          "″ · " +
+          v.clear +
+          "/" +
+          v.origins +
+          " clear sight lines, " +
+          v.inRange +
+          " after Wreathed." +
+          (g.endAuraGap ? " Gap after walk " + g.endAuraGap + "″." : "");
+      }
       set(
         "#action",
         g?.translation
@@ -329,11 +492,41 @@
     units.forEach((u) => (u.onclick = () => inspect(u.dataset.unit)));
     el("#moves").hidden = !el(".walk");
     el("#moves").onclick = (e) => {
+      if (document.body.classList.contains("show-trade"))
+        el("#layers button").click();
       const show = document.body.classList.toggle("moves");
       e.target.setAttribute("aria-pressed", show);
       e.target.textContent = show ? "Hide walks" : "Show walks";
     };
-    const notes = [];
+    const notes = [...b.audit.pending];
+    if (b.audit.scoutLimit != null)
+      notes.push(
+        "Including sideways Scouts, the squad’s furthest forward gain is at most " +
+          (Math.ceil(b.audit.scoutLimit * 100) / 100).toFixed(2) +
+          "″ in this file. Check terrain and coherency.",
+      );
+    if (b.checks?.bait)
+      notes.push(
+        "Bait · " +
+          b.checks.bait.unit +
+          " with " +
+          b.checks.bait.counter +
+          " ready to countercharge. See the charge rolls below.",
+      );
+    const flagged = [
+      ...new Set(
+        threats.filter((t) => t.likely && !t.deliberate).map((t) => t.target),
+      ),
+    ];
+    if (flagged.length)
+      notes.push(
+        "Likely charges to check · " +
+          flagged.join(", ") +
+          ". Select a target under turn-one charges for the dice and CP.",
+      );
+    if (b.assessment)
+      notes.push(b.assessment.order + ". " + b.assessment.reason);
+    if (b.checks?.summary) notes.push(...b.checks.summary);
     for (const g of b.groups) {
       if (g.exposedFrom?.length)
         notes.push(
@@ -342,7 +535,7 @@
             g.exposedFrom.length +
             " exposed angles. Check the red lines before committing.",
         );
-      if (g.walk && !g.translation)
+      if (g.walk && !g.translation && !g.advanceBy)
         notes.push(
           g.name +
             " has no verified straight walk to the " +
@@ -352,7 +545,7 @@
     }
     set(
       "#notes",
-      notes.join(" ") ||
+      notes.join("\n\n") ||
         "No clear ray found to the winged models from the sampled positions. Recheck after enemy movement.",
     );
     for (const [title, copy] of Object.entries(b.branches)) {

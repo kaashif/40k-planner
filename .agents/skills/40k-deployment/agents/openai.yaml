@@ -1,0 +1,4 @@
+interface:
+  display_name: "40K Deployment"
+  short_description: "Plan and check 40K openings against an opposing roster"
+  default_prompt: "Use $40k-deployment to plan from my opponent’s list, check the finished deployment and walk me through it in chat."

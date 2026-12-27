@@ -27,7 +27,7 @@ export const units: Unit[] = [
     name: "Nurglings",
     pts: 40,
     b: group(17.9, 17.5, 40, 3, 3, 1.72),
-    note: "Place early if this lane is open. The left Eightbound must finish Scouts more than 8″ away. OC 0 cannot claim a centre. If crowded out, screen in your zone instead.",
+    note: "Contest this lane early if Goremongers can take it. Otherwise wait for the Eightbound. The left Eightbound must finish Scouts more than 8″ away. OC 0 cannot claim a centre. If crowded out, screen in your zone instead.",
   },
   {
     id: "H",
@@ -177,7 +177,7 @@ export const steps = [
     title: "Deployment",
     focus: "N",
     headline: "Deny the left Scout lane",
-    body: "Place Nurglings first if legal. Put Flesh Hounds on home, then the right wing. Wait for Angron before placing the monsters. If he lines up left, pull back from the front lip.",
+    body: "Place Nurglings first if Goremongers could deny this lane. Otherwise wait for the Scouts. Put Flesh Hounds on home, then the right wing. Wait for Angron before placing the monsters. If he lines up left, pull back from the front lip.",
     moves: {},
   },
   {
@@ -249,7 +249,7 @@ export const steps = [
     title: "My deployment",
     focus: "N",
     headline: "Deny the middle, keep three monsters back",
-    body: "Deploy Nurglings first if legal. The gold bases show your starting positions. Skarbrand and the Skullmaster leading six Bloodcrushers start in Deep Strike. The blue formation is a forecast with Angron and the unled Exalted Eightbound in reserve. Ask which units he actually reserved.",
+    body: "Contest the Goremongers early if legal. Without that threat, deploy Nurglings last. The gold bases show your starting positions. Skarbrand and the Skullmaster leading six Bloodcrushers start in Deep Strike. The blue formation is a forecast with Angron and the unled Exalted Eightbound in reserve. Ask which units he actually reserved.",
     moves: {},
   },
   {

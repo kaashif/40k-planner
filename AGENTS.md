@@ -6,7 +6,7 @@ To answer “why”, look up a unit, opponent or mission with `node scripts/40k-
 
 ## Generating a deployment from scratch
 
-Read [the generation and review guide](docs/deployment-generation.md). Save the matchup decisions, evidence and exceptions in a reusable brief under `plans/briefs/`. Generate from the roster and matching map revision, then inspect the board, first moves, both turn orders and reserve fallback. Keep the editor import and the explanation together. Preserve reviewed openings and user saves unless asked to replace them.
+Use the [40K deployment skill](.agents/skills/40k-deployment/SKILL.md). Check the full opposing rules package and every unit for granted movement, advance and charge, modifiers and rerolls. Include the charge reroll in the probability at each Advance result. Read [the generation and review guide](docs/deployment-generation.md). Save the matchup decisions, evidence and exceptions in a reusable brief under `plans/briefs/`. Generate from the roster and matching map revision, then inspect the board, first moves, both turn orders and reserve fallback. Keep the editor import and the explanation together. Preserve reviewed openings and user saves unless asked to replace them.
 
 ## Reviewing Kaashif’s feedback
 

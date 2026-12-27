@@ -1,0 +1,19 @@
+{
+  "reviewed": "2026-12-27",
+  "confirmed": false,
+  "scope": "Purge study. Confirm Lions of the Emperor, Might of the Moritoi, Dread Host, weapon choices and reserves. Inferred from the pickup, Augury Uplink and advance-and-charge notes in app/matchups/custodes-purge/Game.tsx. Rebuild this profile if the package differs.",
+  "sources": [
+    "https://wahapedia.ru/wh40k11ed/the-rules/core-rules/",
+    "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/",
+    "https://wahapedia.ru/wh40k11ed/factions/adeptus-custodes/Trajann-Valoris"
+  ],
+  "army": "Trajann as Warlord generates 1 CP at the start of the round with Aquila Commander. Add Core CP each turn. Check readiness and Calistus for movement through models on normal moves, Advances and Fall Backs. This does not extend charges.",
+  "detachments": "Dread Host gives ADEPTUS CUSTODES charge rerolls. Moritoi adds a second way to charge after advancing for dreadnoughts. Lions permits Terminator pickups. Never add Guardians of the Throne to this package.",
+  "enhancements": "Augury Uplink on the Telemon is defensive. No movement enhancement identified in the stated list.",
+  "attachments": "Trajann leads three Allarus. Test the foremost possible 8″ move and check the 7″ bodyguards can stay coherent. No Shield-Captain. The Sisters are ANATHEMA PSYKANA.",
+  "transports": "No transports. The Caladius is a gun tank.",
+  "stratagems": "Preternatural Rapidity costs 1 CP when an ADEPTUS CUSTODES unit finishes an Advance and permits charging. Unceasing Onslaught costs 1 CP at the same trigger for a dreadnought and grants Assault too. Two dreadnoughts can use different stratagems with 2 CP. Alternatively spend 1 CP per permitted Command Re-roll on the Advance or charge, never reroll twice. Verify remaining CP and reuse limits before combining threats.",
+  "movement": "Only Witchseekers Scout 7″. No Infiltrators identified. Check Moritoi’s Unstoppable Momentum for Mobile, Fly on the tank and Dread Host’s Lightning Wrath for pile-in distance. Check paths and visibility at declaration.",
+  "reserves": "Check Deep Strike declarations, Lions pickup at the end of the opposing Fight phase, and follow-up arrivals. Do not add an Ingress-dependent charge modifier to a normal first-turn move.",
+  "shooting": "Measure the Caladius after its normal move. Preternatural Rapidity alone grants no Assault. Test moved and advanced dreadnought firing lanes separately. The Witchseeker 12″ Assault flamers can shoot after advancing without enabling a charge."
+}

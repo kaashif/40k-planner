@@ -4,22 +4,38 @@ import { resolve, join } from "node:path";
 import { stageArmy } from "../app/planner/army-utils.ts";
 import { validatePlan } from "../app/planner/plan-files.ts";
 import { coherencyIssues } from "../app/planner/planner-utils.ts";
+import { check } from "./check-deployment.mjs";
+import {
+  assess,
+  roster,
+  checklist,
+  describeThreat,
+} from "./opponent-checks.mjs";
 import { samples, wingsOf } from "../app/planner/sight.ts";
 
-const [file, letter, dir] = process.argv.slice(2);
+const [file, letter, dir, scoutX] = process.argv.slice(2);
 if (!file || !dir || !/^([ABC])$/.test(letter))
   throw Error(
     "Usage: node scripts/draft.mjs plans/briefs/custodes.json A OUTPUT_DIR",
   );
 const read = (file) => JSON.parse(readFileSync(file, "utf8"));
 const brief = read(file);
+if (brief.opposingList) brief.assessment = assess(roster(brief.opposingList));
 const adjustment = brief.adjustments?.[letter];
 if (adjustment) {
+  Object.assign(brief.branches, adjustment.branches);
+  if (adjustment.checks)
+    brief.checks = { ...brief.checks, ...adjustment.checks };
   brief.intent += " " + adjustment.reason;
   for (const group of brief.groups) {
     Object.assign(group, adjustment.units?.[group.id]);
     if (group.link === null) delete group.link;
   }
+}
+if (scoutX !== undefined) {
+  if (!brief.checks?.scoutLane || !Number.isFinite(Number(scoutX)))
+    throw Error("Expected Scout lane x in inches on a supported layout");
+  brief.checks.scoutLane.x = Number(scoutX);
 }
 const army = read(brief.army);
 const tray = stageArmy(army);
@@ -45,7 +61,12 @@ for (const g of brief.groups) {
     move: Math.min(...members.map((u) => u.movementInches)),
   });
   if (first.wings) {
-    const origin = { ...first, x: 0, y: 0 };
+    const origin = {
+      ...first,
+      x: 0,
+      y: 0,
+      wings: { ...first.wings, angle: first.wings.angle + (g.angle ?? 0) },
+    };
     g.wings = wingsOf(origin);
     g.samples = samples(origin).map((s) => s.p);
   }
@@ -77,7 +98,7 @@ for (const g of draft.groups) {
     const [x, y] = g.reserve ? [m.x * 44, m.y * 60] : g.centres[i];
     if (g.angle) {
       m.angle = g.angle;
-      m.wings.angle += g.angle;
+      if (m.wings) m.wings.angle += g.angle;
     }
     (g.reserve ? plan.deepStrikeMarkers : plan.markers).push({ ...m, x, y });
   });
@@ -89,6 +110,36 @@ if (
 )
   throw Error("Incoherent formation");
 writeFileSync(join(out, "planner.json"), JSON.stringify(plan, null, 2) + "\n");
+const report = check(file, join(out, "planner.json"), scoutX);
+writeFileSync(join(out, "checks.json"), JSON.stringify(report, null, 2) + "\n");
+if (report.errors.length) throw Error(report.errors.join("\n"));
+draft.audit = {
+  status: report.status,
+  threshold: report.threshold,
+  pending: report.rulesPending,
+  scoutLimit: report.measurements.scoutForwardLimit,
+  threats: report.threats.map((t) => ({
+    target: t.target,
+    likely: t.likely,
+    deliberate: t.deliberate,
+    line: describeThreat(t),
+  })),
+};
+writeFileSync(
+  join(out, "opponent.md"),
+  [
+    brief.assessment ? checklist(brief.assessment) : "# Opponent unconfirmed",
+    "## Deployment checks · " + report.status,
+    ...report.rulesPending.map((s) => "- " + s),
+    ...report.warnings.map((s) => "- " + s),
+    "",
+    "## Charge rolls",
+    "",
+    "Single-target open-ground estimates. Check legal routes, resource competition and actual positions. A dash means that Advance cannot put the target within reach.",
+    ...draft.audit.threats.map((t) => "- " + t.line),
+    "",
+  ].join("\n"),
+);
 console.log(
   plan.name,
   plan.markers.length,
