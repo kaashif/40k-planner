@@ -245,11 +245,11 @@
       <details open>
         <summary>How to read the checks</summary>
         <p>
-          The central route tests each bend and the support bases. Other walks
-          test straight paths with other units stationary. Confirm control and
-          enemy positions. Visibility samples winged models from points up to
-          10″ beyond the enemy zone. Check actual gun positions, terrain heights
-          and wings on the table.
+          The central route tests each bend and the support bases. Follow the
+          specified move order. Other walks assume stationary units. Confirm
+          control and enemy positions. Visibility samples winged models from
+          points up to 10″ beyond the enemy zone. Check actual gun positions,
+          terrain heights and wings on the table.
         </p>
       </details>
       <a id="download" download="planner.json"
@@ -319,6 +319,7 @@
         el("#roster").append(p);
       }
     }
+    const followsMiddle = b.groups.some((g) => g.advanceAfterMiddle);
     if (b.checks?.reviewOverlay) {
       const bait = b.checks.bait;
       if (bait?.stage || bait?.heroic) {
@@ -438,12 +439,15 @@
               ["middle", "GUO route"],
             ]
           : []),
-        ...(b.checks.homeFire ? [["fire", "Forgefiend lane"]] : []),
+        ...(b.checks.homeFire
+          ? [["fire", b.checks.homeFire.name + " lane"]]
+          : []),
         ["scout", "Scout denial"],
         ["aura", "6″ aura"],
         ["screen", "Rear screen"],
       ]) {
         const btn = document.createElement("button");
+        btn.dataset.layer = key;
         btn.textContent = label;
         btn.setAttribute("aria-pressed", "false");
         btn.onclick = () => {
@@ -451,12 +455,19 @@
             key === "trade" &&
             document.body.classList.contains("show-middle")
           )
-            el("#layers button:nth-child(2)").click();
+            el('[data-layer="middle"]').click();
           if (
             key === "middle" &&
             document.body.classList.contains("show-trade")
           )
-            el("#layers button").click();
+            el('[data-layer="trade"]').click();
+          if (
+            key === "middle" &&
+            followsMiddle &&
+            document.body.classList.contains("show-middle") &&
+            document.body.classList.contains("moves")
+          )
+            el("#moves").click();
           if (key === "trade" && document.body.classList.contains("moves"))
             el("#moves").click();
           btn.setAttribute(
@@ -586,8 +597,14 @@
     el("#moves").hidden = !el(".walk");
     el("#moves").onclick = (e) => {
       if (document.body.classList.contains("show-trade"))
-        el("#layers button").click();
+        el('[data-layer="trade"]').click();
       const show = document.body.classList.toggle("moves");
+      if (
+        show &&
+        followsMiddle &&
+        !document.body.classList.contains("show-middle")
+      )
+        el('[data-layer="middle"]').click();
       e.target.setAttribute("aria-pressed", show);
       e.target.textContent = (show ? "Hide " : "Show ") + routeLabel;
     };
@@ -600,7 +617,10 @@
           (b.audit.protectedRear
             ? "The area of our zone behind the line denies 40 mm arrivals. "
             : "Recheck the protected area. ") +
-          "The front of our zone is open. Recheck the left edge if the Goremongers infiltrate there.",
+          "The front of our zone is open. " +
+          (b.checks.enemyInfiltratorMm
+            ? "Recheck the left edge if enemy Infiltrators deploy there."
+            : "Check the far flank for enemy arrivals."),
       );
     }
     if (b.audit.heroic) {
@@ -629,7 +649,7 @@
           Object.entries(b.audit.monsterGaps)
             .map(([k, v]) => k + " " + v)
             .join(" · ") +
-          ". Both Hound packs touch home with every base. Check the open right flank beyond home before Exalted arrive.",
+          ". Both Hound packs touch home with every base. Check the open right flank beyond home before reserves arrive.",
       );
     }
     if (b.audit.middle) {

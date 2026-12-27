@@ -54,7 +54,9 @@ export function roster(input) {
             ? "No advance and charge or Dread Host reroll for these Sisters."
             : dread
               ? "Dread Host or Moritoi after advancing. Only Moritoi adds Assault."
-              : "Dread Host after advancing. No Assault granted.",
+              : u.id.startsWith("allarus-")
+                ? "Dread Host after advancing. Their ranged weapons already have Assault."
+                : "Dread Host after advancing. No Assault granted.",
           note: custodesNotes[u.id],
         };
       }),

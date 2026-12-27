@@ -162,7 +162,7 @@ def middle_routes(spec, placed, units, objectives, walls, enemy, errors):
     others = {k: p for k, p in placed.items() if k != key}
     moved = {}
     # Move the scoring model first. Check straight grounded support moves
-    # in the stated order, without pivoting or spending a flight allowance.
+    # in the stated order. Check any specified rotation at the landing.
     for i in spec["stops"]:
         route = [start, *spec["waypoints"][: i + 1]]
         finish = route[-1]
@@ -181,6 +181,14 @@ def middle_routes(spec, placed, units, objectives, walls, enemy, errors):
             dx, dy = x - a.centroid.x, y - a.centroid.y
             end = translate(a, dx, dy)
             path = a.union(end).convex_hull
+            turn = spec.get("supportTurns", {}).get(k, 0)
+            if turn:
+                # Enclose the entire rotation of an oval by its major radius.
+                turn_radius = max(math.dist((x, y), p) for p in end.exterior.coords)
+                path = path.union(
+                    sh.Point(x, y).buffer(turn_radius + 0.001, quad_segs=96)
+                )
+                end = rotate(end, turn, origin=(x, y))
             allowance = next(
                 u["movementInches"] for u in units.values() if u["label"] == k
             )
@@ -412,6 +420,16 @@ def check(army, brief, checks, plan, layout, examples):
             for other, u in placed.items():
                 if other != k and sh.Polygon(wing).intersects(u):
                     warnings.append(f"{k} wing above {other}. Check physical fit.")
+    moved = {}
+    if spec := checks.get("middle"):
+        results["middle"], moved = middle_routes(
+            spec, placed, units, objectives, walls, enemy, errors
+        )
+        for label, after in moved.items():
+            positions[label] = after[spec["unit"]]
+        warnings.append(
+            "Middle routes assume an open lane. Check actual opposition, wing fit and support before committing."
+        )
     for k, u in placed.items():
         g = groups.get(k, {})
         if not coherent(footprints[k]):
@@ -478,6 +496,20 @@ def check(army, brief, checks, plan, layout, examples):
             needed = math.ceil(max(math.hypot(*d) for d in deltas) - move - 1e-6)
             results[k + "Advance"] = needed
             positions[k + " after Advance"] = end
+            # Some scoring routes pass through the countercharger's old position.
+            # Check each possible end of the middle move before advancing the tail.
+            boards = [placed]
+            if g.get("advanceAfterMiddle"):
+                if not moved:
+                    errors.append(f"{k} needs a checked middle move first")
+                else:
+                    boards = list(moved.values())
+                source = checks.get("aura")
+                if source in placed:
+                    gap = max(end.distance(b[source]) for b in boards)
+                    results[k + "EndAuraGap"] = round(gap, 3)
+                    if gap > checks["radius"]:
+                        warnings.append(f"{k} leaves aura after the middle move")
             if (
                 needed > 6
                 or not BOARD.covers(end)
@@ -486,7 +518,12 @@ def check(army, brief, checks, plan, layout, examples):
                 or not end.intersects(goals[g["goal"]])
                 or any(
                     path.intersects(walls)
-                    or any(path.intersects(p) for j, p in placed.items() if j != k)
+                    or any(
+                        path.intersects(p)
+                        for board in boards
+                        for j, p in board.items()
+                        if j != k
+                    )
                     or any(path.distance(p) <= 2 for p in enemy)
                     for path in paths
                 )
@@ -548,16 +585,6 @@ def check(army, brief, checks, plan, layout, examples):
             errors.append(
                 "Home L needs two connected arms on the flank and rear objective edges"
             )
-    moved = {}
-    if spec := checks.get("middle"):
-        results["middle"], moved = middle_routes(
-            spec, placed, units, objectives, walls, enemy, errors
-        )
-        for label, after in moved.items():
-            positions[label] = after[spec["unit"]]
-        warnings.append(
-            "Middle routes assume an open lane. Check actual opposition, wing fit and support before committing."
-        )
     search = checks.get("searchMiddle", checks.get("middle", {}).get("unit"))
     if search in placed:
         model = next(u for u in units.values() if u["label"] == search)

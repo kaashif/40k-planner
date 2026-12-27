@@ -329,12 +329,21 @@ def home_fire(brief, home, enemy, walls, terrain, placed):
     ):
         raise ValueError("Recheck the near-home shot against this deployment")
     fire["gunBase"] = [w, h]
+    fire["name"] = fire.get("name", model["name"].split(" · ")[0])
     fire["gap"] = round(gun.distance(target), 2)
     fire["fallbackMinimum"] = bound(stop(fire["fallback"]))
     fire["homeGap"] = round(gun.distance(home), 2)
     cfg["summary"].insert(
         0,
-        f"Forgefiend {fire['homeGap']}″ from its home edge · {fire['gap']}″ to the near landing. With Wreathed the short stop keeps a gun ending within {fire['radius']}″ of home at least {fire['fallbackMinimum']:.2f}″ away. Check guns that move further up. Starting units potentially in range near home · {', '.join(fire['possible']) or 'none'}.",
+        f"{fire['name']} {fire['homeGap']}″ from its home edge · {fire['gap']}″ to the near landing. "
+        f"At the short stop the illustrated gun is {gun.distance(stop(fire['fallback'])):.2f}″ away. "
+        f"Other positions within {fire['radius']}″ of home are at least {fire['fallbackMinimum']:.2f}″ away. "
+        + (
+            "That bound alone cannot rule out a shot. "
+            if fire["fallbackMinimum"] <= cfg["targetLimit"]
+            else ""
+        )
+        + f"Check guns that move further up. Starting units potentially in range near home · {', '.join(fire['possible']) or 'none'}.",
     )
 
 
@@ -588,7 +597,7 @@ def audit_layers(svg, brief):
         mid = cfg["middle"]
         r = by_id[mid["unit"]]["base"][0] / 50.8
         svg.append(
-            f'<g class="fire" pointer-events="none"><ellipse cx="{x}" cy="{y}" rx="{w / 50.8}" ry="{h / 50.8}" transform="rotate({fire["angle"]} {x} {y})" fill="#94231b"/><text x="{x}" y="{y + 0.29}" fill="white">F</text>'
+            f'<g class="fire" pointer-events="none"><ellipse cx="{x}" cy="{y}" rx="{w / 50.8}" ry="{h / 50.8}" transform="rotate({fire["angle"]} {x} {y})" fill="#94231b"/><text x="{x}" y="{y + 0.29}" fill="white">{escape(fire["name"][0])}</text>'
         )
         for index, color in [(fire["stop"], "#b43625"), (fire["fallback"], "#00694f")]:
             u, v = mid["waypoints"][index]
@@ -672,6 +681,23 @@ def diagram(brief, zones, walls, objectives, cover):
             svg.append(
                 f'<path d="M{x} {y}L{a} {b}" stroke="#c02d22" stroke-width=".16" stroke-dasharray=".5 .22"/><circle cx="{x}" cy="{y}" r=".32" fill="#c02d22"/>'
             )
+    middle = brief.get("checks", {}).get("middle", {})
+    for key, turn in middle.get("supportTurns", {}).items():
+        g = next(g for g in brief["groups"] if g["id"] == key)
+        x, y = middle["support"][key]
+        a, b = g["centres"][0]
+        w, h = g["base"]
+        svg.append(
+            f'<g class="middle" pointer-events="none"><path d="M{a} {b}L{x} {y}" stroke="#00664c" stroke-width=".13" stroke-dasharray=".28 .2"/>'
+            f'<g transform="translate({x} {y}) rotate({turn})" fill="#00664c" fill-opacity=".15" stroke="#00664c" stroke-width=".09">'
+        )
+        for wing in g.get("wings", []):
+            points = " ".join(f"{u:.2f},{v:.2f}" for u, v in wing)
+            svg.append(f'<polygon points="{points}"/>')
+        svg.append(
+            f'<ellipse rx="{w / 50.8}" ry="{h / 50.8}" fill-opacity=".90"/></g>'
+            f'<text x="{x}" y="{y + 0.29}" fill="white">{escape(key)}</text></g>'
+        )
     return "\n".join(svg + ["</svg>"])
 
 
@@ -687,7 +713,7 @@ def report(b):
         "",
         "![Deployment](deployment.svg)",
         "",
-        "Gold marks objectives and grey marks physical features. Blue deploys in the shaded blue zone. Measurements are shortest base-edge gaps in inches, before detours. Positive shifts go right and down. Test each walk separately with the rest stationary.",
+        "Gold marks objectives and grey marks physical features. Blue deploys in the shaded blue zone. Measurements are shortest base-edge gaps in inches, before detours. Positive shifts go right and down. Follow any specified move order. Otherwise test each walk separately with the rest stationary.",
         "",
     ]
     if b.get("assessment"):

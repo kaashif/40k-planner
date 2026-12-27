@@ -187,3 +187,46 @@ test("Skarbrand keeps the Bloodthirster in Rage Embodied on the illustrated Hero
     /Heroic landing loses K aura/,
   );
 });
+
+test("Custodes B keeps the expansion tail in Wreathed once the Bloodthirster moves", (t) => {
+  const out = mkdtempSync(join(tmpdir(), "40k-custodes-"));
+  t.after(() => rmSync(out, { recursive: true, force: true }));
+  const brief = "plans/briefs/custodes-search.json";
+  execFileSync(process.execPath, [
+    "--no-warnings",
+    "scripts/draft.mjs",
+    brief,
+    "B",
+    out,
+  ]);
+  const read = (name) => JSON.parse(readFileSync(join(out, name), "utf8"));
+  const { errors, measurements: m, status } = read("checks.json");
+  assert.deepEqual(errors, []);
+  assert.equal(status, "provisional");
+  assert.equal(m.dropOrder, "Nurglings last");
+  assert.ok(m.scoutForwardLimit < 4);
+  assert.deepEqual(m.homeContacts, { H: 5, R: 5 });
+  assert.equal(m.heroic.charge, 4);
+  assert.equal(m.PAdvance, 3);
+  assert.ok(m.PEndAuraGap <= 6);
+  assert.ok(
+    m.middle.stops.every((s) => s.supportGaps.B <= 6 && s.supportGaps.T <= 6),
+  );
+  assert.ok(
+    m.rearCovered && Object.values(m.rearAfterMove).every((v) => v === null),
+  );
+  const fire = read("deployment.json").checks.homeFire;
+  assert.deepEqual(fire.possible, ["N"]);
+  assert.ok(fire.gap < 18 && fire.fallbackMinimum < 18);
+  const html = readFileSync(join(out, "index.html"), "utf8");
+  assert.doesNotMatch(html, /Forgefiend|Goremongers|Exalted/);
+  const edited = JSON.parse(readFileSync(brief, "utf8"));
+  delete edited.groups.find((g) => g.id === "P").advanceAfterMiddle;
+  const temp = join(out, "unordered.json");
+  writeFileSync(temp, JSON.stringify(edited));
+  assert.ok(
+    check(temp, join(out, "planner.json")).errors.includes(
+      "P cannot complete the specified Advance",
+    ),
+  );
+});
