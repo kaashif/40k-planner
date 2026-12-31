@@ -515,26 +515,27 @@
       }
     },
     "C": {
-      "reason": "The narrow right zone requires a column. The wall stops a side-by-side front. Be’lakor links the GUO to the Bloodthirster and they fan out on the move.",
+      "reason": "Use the wider side of the ruin for a central GUO. Leave a 100 mm and a 120 × 92 mm countercharge position on opposite shoulders. Skarbrand holds the rear middle.",
       "units": {
         "G": {
-          "setup": [[38.75, 21.75]],
+          "setup": [[32.68, 40.5]],
           "angle": 0,
-          "walkTo": [32.3, 23.1],
+          "walkTo": [26.9, 36.65],
           "walkGoals": ["central"],
-          "job": "Walk to the tip of the near centre only after checking Trajann and the gun lane. The tip is tight. If it is blocked, stage back and push the flying monsters through on turn two."
+          "job": "Take the near centre on a 6.94″ walk. On an open board a 3+ Advance can reach both. Keep the countercharge positions open."
         },
         "B": {
-          "setup": [[41.05, 26.85]],
+          "setup": [[40.5, 37.15]],
           "angle": 125
         },
         "T": {
-          "setup": [[40.75, 32.5]],
-          "angle": -120
+          "setup": [[36.7, 34.2]],
+          "angle": 60
         },
         "K": {
-          "setup": [[40.5, 36.75]],
-          "angle": -75
+          "setup": [[40.3, 27.7]],
+          "angle": -30,
+          "job": "Stay on the board at the rear of the monster group. Protect the back from a returning Allarus and move up once that threat is covered."
         },
         "H": {
           "setup": [
@@ -575,7 +576,7 @@
             [36.8, 12.58],
             [38.18, 12.58]
           ],
-          "advanceBy": [-2.45, 0]
+          "advanceBy": [-2.45, -0.8]
         }
       },
       "checks": {
@@ -605,34 +606,34 @@
         "exampleDrops": [
           {
             "unit": "telemon",
-            "centres": [[11.94, 19.02]]
+            "centres": [[11.94, 18.85]]
           },
           {
             "unit": "achillus",
-            "centres": [[9.94, 10.56]]
+            "centres": [[12.68, 22.2]]
           },
           {
             "unit": "allarus-2",
             "centres": [
-              [13.15, 25.0],
-              [13.06, 23.3],
-              [13.2, 21.59],
-              [11.48, 25.4]
+              [13.1, 29],
+              [13.1, 27.3],
+              [13.1, 25.6],
+              [11.35, 25.55]
             ]
           },
           {
             "unit": "allarus-1",
             "centres": [
-              [13.15, 7.18],
-              [13.15, 8.88]
+              [6.5, 27.5],
+              [6.5, 25.7]
             ]
           },
           {
             "unit": "allarus-3",
             "centres": [
-              [7.2, 36.8],
-              [5.54, 36.8],
-              [3.87, 36.8]
+              [7.1, 37],
+              [7.1, 38.75],
+              [7.1, 40.45]
             ]
           },
           {
@@ -663,20 +664,16 @@
         "enemyMoves": [
           {
             "unit": "telemon",
-            "stops": [
-              [21.08, 22.87],
-              [23, 23.1]
-            ]
+            "stops": [[18, 21], [23.9, 21.15]]
           }
         ]
       },
       "branches": {
-        "Going first": "Secure the top expansion with a short move left if the firing lane is safe. Walk the GUO left 6.59″ to the near tip only if the led Allarus cannot join the walker. Bring Be’lakor around the ruin to renew the 6″ link. Stage the Bloodthirster to the left for the second turn. Hold the GUO if both threats line up.",
-        "Going second": "Watch the led Allarus move through the walls. They can lead with Trajann’s 8″ move if the others keep coherency. Measure across the right breach, guard the Plaguebearers and avoid feeding them to the upper Allarus pair. Punish a single committed walker. The Telemon can reach centre in 9.92″ after the Allarus clear its path. The lead Allarus can instead move to (21.06, 23.99), competing for the same space.",
-        "Sight lines": "The upper Plaguebearers are outside Wreathed. The home Caladius can see a Hound but the upper ruin cuts its sampled shots into Plaguebearers. Check the two Allarus swinging around the top and the Telemon’s launcher after the 2.45″ move. Keep the unit in cover if they both commit.",
-        "If screened": "Seven mounted bases fit on the static board from (23, 52). Use two rows of three on 3.72″ centres across and 2.25″ down, then one under the middle. This is a fallback. Recheck enemy arrivals, the 8″ exclusion, and space for the exit. Resolve starting reserves by the end of round three.",
-        "If they push centre": "Use docs/deployment-review/custodes-wide.md and uv run scripts/custodes_wide.py for the alternate red setup. In editor coordinates, stage the GUO at (37.75, 21.75), Bloodthirster at (35.3, 33.95) and Be’lakor at (40, 30). Move the Plaguebearers 2.45″ left and 0.8″ up. Leave the Bloodthirster the outer lane and Be’lakor the gap. The GUO takes the Telemon. Once Be’lakor leaves, slide Skarbrand to (40.75, 27.5) to deny returning Allarus. Keep the pack on the board unless a measured pickup improves the trade. Give them a second move before our countercharge if they go first.",
-        "Round two": "If the centre is empty and the GUO walked, staging the Bloodthirster at (35.3, 33.95) and Be’lakor at (32.7, 27.85) on turn one opens two flying routes. Next turn fly the Bloodthirster to (25.8, 30.95) and Be’lakor to (23.6, 23.95) only if both are unengaged landings. These stops fail against a centred Advance. Check the wings and actual models."
+        "Going first": "Walk the GUO to (26.9, 36.65) to contest the centre. With a 3+ Advance, (24.1, 35.45) touches both if the terrain and enemy allow. Take the shorter walk against a concentrated response. Fly Be’lakor to (31.4, 40.25). Keep the Bloodthirster at (36.7, 34.2) behind the diagonal wall if Trajann can engage both. After the illustrated GUO-only charge, fly to (30, 30.45) on turn two for a 5+ flying charge if the GUO survives and their bases stay put. Otherwise, if the double charge is unlikely, stage at (30.9, 30.6) for a possible 1 CP Heroic. Use the wide view in docs/deployment-review/custodes-wide.md for the replay.",
+        "Going second": "The same 6.94″ walk clears the illustrated +3″ and +4″ pushes. Check the Allarus on the left before moving. The double touch is inside engagement range in both cases. Take the near objective and make the enemy come through the GUO. Recheck all contacts after his second move.",
+        "Sight lines": "Use Wreathed on the front three. Skarbrand is beyond 6″ after the flyers move. Check the actual Caladius Frame, both walkers within 18″, the Plaguebearers and Hounds. Only one advancing walker can get Assault from Unceasing Onslaught.",
+        "If screened": "Set all seven mounted bases down together on the home flank only if the landing and next exit are clear. Use Rapid Ingress in his second Movement if going second and the trade works. Do not spend Realm on a monster with a good walk.",
+        "Round two": "If he stops after the +3″ push, move the GUO to (25.5, 36.5). Fly the forward Bloodthirster out to (30.8, 20.8) before Be’lakor crosses to (30.15, 30.45). From behind the wall fly to (33, 25) instead. The Telemon charge becomes an optional flying 8+. Charge the led unit with the GUO and Be’lakor, and the Telemon with the Bloodthirster. The GUO finish at (23.85, 35.15) touches both centre objectives. Recount OC after the fight. See the replay for each facing and the bend around the small wall."
       }
     }
   }

@@ -34,7 +34,22 @@ C = Path(".cache/draft/custodes-centre/C")
 D = json.loads((C / "deployment.json").read_text())
 M = json.loads((C / "planner.json").read_text())
 groups = {g["id"]: g for g in D["groups"]}
-start = {k: (*wide(g["centres"][0]), 0) for k, g in groups.items() if k in "BGTK"}
+# Keep the former right-side opening available for like-for-like comparison.
+# Angles in both replays are relative to the original profiles.
+start = {
+    "G": (38.25, 38.75, 0),
+    "B": (33.15, 41.05, 0),
+    "T": (27.5, 40.75, 0),
+    "K": (23.25, 40.5, 0),
+}
+baseline = {"G": 0, "T": -120, "K": -75, "B": 125}
+opening = {
+    k: (
+        *wide(groups[k]["centres"][0]),
+        (groups[k]["angle"] - baseline[k] + 180) % 360 - 180,
+    )
+    for k in start
+}
 board = sh.box(0, 0, 60, 44)
 
 
@@ -49,7 +64,7 @@ def template(k, a=0, wing=False):
         b = base({**marker, "x": 0, "y": 0})
         if wing:
             b = sh.union_all([b, *[sh.Polygon(v) for v in groups[k].get("wings", [])]])
-        return rotate(b, 90 + a, origin=(0, 0))
+        return rotate(b, 90 + a - opening.get(k, (0, 0, 0))[2], origin=(0, 0))
     if k == "C":
         return base({"x": 0, "y": 0, "widthMm": 150, "heightMm": 95})
     return sh.Point(0, 0).buffer(
@@ -78,11 +93,11 @@ static = {
 lane = D["checks"]["scoutLane"]
 static["S"] = [wide((lane["x"] + x, lane["y"] + y)) for x, y in lane["offsets"]]
 red = dict(
-    V=[(31, 13.1), (32.7, 13.1), (34.4, 13.1), (34.45, 11.35)],
-    A=[(37.8, 12.68)],
-    D=[(41.15, 11.94)],
-    L=[(23, 7.1), (21.25, 7.1), (19.55, 7.1)],
-    R2=[(32.5, 6.5), (34.3, 6.5)],
+    V=drops["allarus-2"],
+    A=drops["achillus"],
+    D=drops["telemon"],
+    L=drops["allarus-3"],
+    R2=drops["allarus-1"],
     **static,
 )
 
@@ -314,9 +329,9 @@ def check_red(d, positions, prior=None, adv=0, bend=None):
                 assert walk <= {"D": 10, "A": 9}.get(k, 7) + adv, (k, a, b, walk)
 
 
-def check_reserve(enemy, blue, exit_test):
+def check_reserve(enemy, blue, exit_test, placements):
     # Optional alternative, never superimpose on the Bloodthirster's left approach.
-    arrival = [at("J", p) for p in RESERVE]
+    arrival = [at("J", p) for p in placements]
     verify(arrival, sh.union_all([W, blue]))
     assert len(arrival) == len(M["deepStrikeMarkers"]) == 7 and coherent(arrival)
     gap = sh.union_all(arrival).distance(enemy)
@@ -325,14 +340,152 @@ def check_reserve(enemy, blue, exit_test):
         ends = [at("J", p) for p in EXIT]
         verify(ends, sh.union_all([W, blue]))
         assert coherent(ends) and sh.union_all(ends).distance(enemy) > 2
-        for a, b in zip(RESERVE, EXIT, strict=True):
+        for a, b in zip(placements, EXIT, strict=True):
             assert path("J", [a, b], sh.union_all([W, enemy])) <= 10
     return gap
 
 
+# Both wings stage behind the GUO. If the opponent declines the charge,
+# move the Bloodthirster first so Be’lakor can take the centre channel.
+central = dict(
+    opening, G=wide(groups["G"]["walkTo"]), T=(29.4, 30.9, 120), B=(19.75, 31.4, 60)
+)
+double = (24.55, 24.1)
+centre_finish = (24.85, 23.85)
+centre_walk = ((23.5, 25.5), centre_finish, "V")
+cross = (29.55, 30.15, -30)
+second_push = dict(
+    push,
+    L=[(21.55, 21.45), (19.8, 20.95), (18.1, 20.8)],
+    D=[(39.8, 27)],
+    V=[(28.8, 24.6), (30.6, 24.6), (32.35, 24.15), (32.7, 22.5)],
+    R2=[(29, 20.1), (30.8, 20.1)],
+)
+# Their unchanged +3" landing is inside engagement if the GUO already holds both.
+respect_double = dict(
+    mid, V=[(29.95, 22.8), (31.65, 22.8), (33.35, 22.8), (33.1, 21.2)]
+)
+CENTRE, PRESS, HERO, SCREEN, BOTH, TAG, BACK, HOLD = range(len(cases), len(cases) + 8)
+cases.extend([mid, push, mid, second_push, respect_double, mid, mid, mid])
+labels.extend(
+    [
+        (
+            "GUO in the middle",
+            "+3″",
+            "The GUO takes the near centre. Use this forward Bloodthirster only if a double charge is unlikely. Otherwise choose Protected countercharge.",
+        ),
+        (
+            "Closer push",
+            "+4″",
+            "The GUO is still clear after his walk. Take the same two centre contacts. The Bloodthirster moves out before Be’lakor crosses.",
+        ),
+        (
+            "Trajann charges",
+            "4″ charge",
+            "Trajann reaches only the GUO. Fly the Bloodthirster over the lip for a 1 CP Heroic. Custodes fight first. Recheck if he tags the Bloodthirster too.",
+        ),
+        (
+            "Two enemy moves",
+            "+4″ then walk",
+            "The GUO denies the old left screen. Charge both Allarus units he will engage. Keep Be’lakor on Trajann and the Bloodthirster on the Telemon.",
+        ),
+        (
+            "Both on turn one",
+            "3+ Advance",
+            "If we go first, 9.96″ puts the GUO on both objectives. This forces Trajann to stop wider. Take this risk only if the counterattack works.",
+        ),
+        (
+            "Double charge",
+            "5″ charge",
+            "Trajann can reach both the GUO and the forward Bloodthirster. Neither can intervene. Use the protected position when this trade is bad.",
+        ),
+        (
+            "Protected countercharge",
+            "Hold the Bloodthirster",
+            "The GUO walks onto the near centre. Keep the Bloodthirster behind the diagonal wall until our turn two if Trajann can charge both.",
+        ),
+        (
+            "Protected, no enemy charge",
+            "+3″",
+            "Keep both central charges. The Bloodthirster can try the Telemon on an 8+ flying charge. Save the reroll for the centre if the walker is optional.",
+        ),
+    ]
+)
+routes.extend(
+    [
+        {
+            "T": ((39.2, 30.8, 70), (40.5, 28.3, 70), "D"),
+            "B": (cross, *b3[1:]),
+            "G": centre_walk,
+        },
+        {
+            "T": ((39.2, 31.4, 70), (39.8, 29.5, 70), "D"),
+            "B": (cross, *b4[1:]),
+            "G": centre_walk,
+        },
+        {"T": (central["T"], (29.6, 27.3, 75), "V")},
+        {
+            "T": ((38.25, 33.2, -75), (39.1, 31.75, -75), "D"),
+            "B": (cross, (29.7, 28.15, 105), "V"),
+            "G": (central["G"], centre_finish, "VL", (23.5, 25.5)),
+        },
+        {},
+        {},
+        {"T": ((29.55, 30, 135), (29.6, 27.3, 75), "V")},
+        {
+            "T": ((35, 33, 135), (39.2, 28.8, 75), "D"),
+            "B": (cross, *b3[1:]),
+            "G": centre_walk,
+        },
+    ]
+)
+
+
+def trajann_charge(d, positions, tag):
+    # Change the third and fourth finishes if a 5 lets them tag the right shoulder.
+    finish = [(25.25, 23.4), (27.11, 24.73), (28.85, 24.15), (30.15, 23.05)]
+    roll = 5 if tag else 4
+    if tag:
+        finish[2:] = [(30.2, 27.1), (29.2, 24.15)]
+    targets = "GT" if tag else "G"
+    target = sh.union_all([at(k, positions[k]) for k in targets])
+    team = [at("V", q) for q in finish]
+    assert math.ceil(
+        max(units(d)["V"].distance(at(k, positions[k])) for k in targets)
+    ) == roll and coherent(team)
+    friends = {k: at(k, p) for k, p in positions.items()}
+    verify(
+        team,
+        sh.union_all(
+            [
+                W,
+                FIXED,
+                *[footprint(k, p) for k, p in positions.items()],
+                *[b for k, b in units(d).items() if k != "V"],
+            ]
+        ),
+    )
+    for p, q, end in zip(d["V"], finish, team, strict=True):
+        before = at("V", p).distance(target)
+        assert dist(p, q) <= roll and end.distance(target) < before
+        assert end.distance(target) <= 1 or before > roll + 1
+        assert end.distance(target) <= 2 or before > roll + 2
+        assert sweep("V", p, q).disjoint(sh.union_all([FIXED, *friends.values()]))
+    assert {
+        k for k, b in friends.items() if b.distance(sh.union_all(team)) <= 2
+    } == set(targets)
+    return dict(d, V=finish)
+
+
 def play(i):
     d = cases[i]
-    stage1 = dict(stage)
+    current = i >= CENTRE
+    deploy = opening if current else start
+    stage1 = dict(central if current else stage)
+    if i == BOTH:
+        stage1["G"] = double
+    if i in (BACK, HOLD):
+        stage1["T"] = deploy["T"]
     if i == 10:
         stage1["K"] = WEST[-1]
 
@@ -343,26 +496,40 @@ def play(i):
         return sh.union_all([*monster_shapes(positions), FIXED])
 
     # Move the Bloodthirster before Be’lakor slides into his old space.
-    working = dict(start)
+    working = dict(deploy)
+    verify(monster_shapes(deploy), sh.union_all([W, FIXED]))
     for k in "GTBK":
         way = WEST if k == "K" and i == 10 else [stage1[k]]
-        length = path(k, [start[k], *way], W, fly=k in "TB")
+        length = path(k, [deploy[k], *way], W, fly=k in "TB")
         assert length <= groups[k]["move"] - (2 if k in "TB" else 0) + (
-            1 if i == 10 and k == "K" else 0
+            1 if i == 10 and k == "K" else 3 if i == BOTH and k == "G" else 0
         )
         working[k] = stage1[k]
         verify(monster_shapes(working), sh.union_all([W, FIXED]))
     blue = friendly(stage1)
-    two = 6 <= i <= 8
-    check_red(red, start)
+    two = 6 <= i <= 8 or i == SCREEN
+    check_red(red, deploy)
     if two:
-        check_red(push, start, red, 4, (38.75, 19))
+        check_red(push, deploy, red, 4, (38.75, 19))
+        assert (
+            sh.union_all(list(units(push).values())).distance(
+                sh.union_all([at(k, p) for k, p in stage1.items()])
+            )
+            > 2
+        )
     first = push if two else red
-    bend = None if two or i in (0, 2) else (38.75, 19) if i in (4, 5) else (39, 18)
-    adv = [0, 0, 3, 3, 4, 4, 0, 3, 0, 3, 3, 3][i]
+    bend = (
+        None if two or i in (0, 2) else (38.75, 19) if i in (4, 5, PRESS) else (39, 18)
+    )
+    adv = [0, 0, 3, 3, 4, 4, 0, 3, 0, 3, 3, 3, 3, 4, 3, 0, 3, 3, 3, 3][i]
     check_red(d, stage1, first, adv, bend)
     before = units(d)
-    reserve_gap = check_reserve(sh.union_all(list(before.values())), blue, i == 7)
+    placements = [(x, y + 1, a) for x, y, a in RESERVE] if i == SCREEN else RESERVE
+    reserve_gap = check_reserve(
+        sh.union_all(list(before.values())), blue, i == 7, placements
+    )
+    if i in (HERO, TAG, BACK):
+        d = trajann_charge(d, stage1, i == TAG)
     if i == 8:
         # The return attack is conditional on this same board after the fight.
         d = dict(d, D=[PIN])
@@ -381,7 +548,7 @@ def play(i):
     order = routes[i]
     after = dict(stage1)
     moves = {k: v[0] for k, v in order.items()}
-    if "B" in order and "K" not in order:
+    if not current and "B" in order and "K" not in order:
         moves["K"] = (32.5, 40.75, 0)
     if i == 0:
         moves["T"] = (29.5, 26.2, 30)
@@ -403,7 +570,7 @@ def play(i):
         result[k] = {"move": length}
     final = dict(after)
     for k, (m, f, targets, *via) in order.items():
-        flying = i == 8 and k == "T"
+        flying = i in (8, HERO, BACK, HOLD) and k == "T"
         travel = path(k, [m, *via, f], sh.union_all([W, enemy]), fly=flying)
         gap = max(at(k, m).distance(enemies[j]) for j in targets)
         hit = {j for j, b in enemies.items() if at(k, f).distance(b) <= 2}
@@ -427,6 +594,14 @@ def play(i):
     )
     return {
         "label": labels[i],
+        "opening": deploy,
+        "current": current,
+        "hero": i == HERO,
+        "advance": i == BOTH,
+        "back": i in (BACK, HOLD),
+        "declined": i == HOLD,
+        "tag": i == TAG,
+        "beforeCharge": cases[i],
         "stage": stage1,
         "first": first,
         "red": d,
@@ -436,6 +611,7 @@ def play(i):
         "second": two,
         "via": bend,
         "reserve": reserve_gap,
+        "placement": placements,
     }
 
 
@@ -465,6 +641,9 @@ def tank_test():
     # allowing a 10" ground route if clear or an 8" flight. Other units may move first.
     origin = static["C"][0]
     targets = {k: footprint(k, v) for k, v in stage.items()}
+    targets.update({"centre " + k: footprint(k, v) for k, v in central.items()})
+    assert not visible(at("C", origin), targets["centre K"])
+    targets["double"] = footprint("G", double)
     targets["west"] = footprint("K", WEST[-1])
     targets.update(
         {k: sh.union_all([at(k, p) for p in ps]) for k, ps in SUPPORT.items()}
@@ -486,7 +665,11 @@ def tank_test():
         ):
             continue
         for k, b in targets.items():
-            if k in sightings or tank.distance(b) > (18 if k in stage else 48):
+            if k in sightings or tank.distance(b) > (
+                18
+                if k in stage or k in ("centre B", "centre G", "centre T", "double")
+                else 48
+            ):
                 continue
             if any(visible(tank, p) for p in sh.get_parts(b)):
                 sightings[k] = (round(d, 2), pt)
@@ -515,6 +698,35 @@ def check_rear(positions):
 def main():
     assert D["revision"] == "December 2026" and L["id"] == "PF-TH-C"
     data = [play(i) for i in range(len(cases))]
+    markers = [
+        rot(polygon(t))
+        for t in L["terrain"]
+        if t.get("objective", {}).get("type") == "central"
+    ]
+    assert len(markers) == 2
+    for i in range(CENTRE, HOLD + 1):
+        for moment in ("stage", "after", "final"):
+            spot = data[i][moment]
+            assert check_rear(spot).is_empty
+            g = at("G", spot["G"])
+            assert g.intersects(max(markers, key=lambda t: t.centroid.y))
+            if i == BOTH or (moment == "final" and i not in (HERO, TAG, BACK)):
+                assert all(g.intersects(t) for t in markers)
+        front = data[i]["stage"]
+        assert front["B"][0] < front["G"][0] < front["T"][0]
+        for key in "GT":
+            assert at(key, front[key]).distance(at("B", front["B"])) <= 6
+    for i in (CENTRE, PRESS):
+        assert at("G", double).distance(units(cases[i])["V"]) < 2
+        assert [data[i]["result"][k]["roll"] for k in "GBT"] == [
+            3,
+            5 if i == CENTRE else 4,
+            3,
+        ]
+    assert [data[HOLD]["result"][k]["roll"] for k in "GBT"] == [3, 5, 8]
+    assert data[HERO]["result"]["T"]["roll"] == 6
+    assert data[BACK]["result"]["T"]["roll"] == 5
+    assert math.ceil(units(mid)["V"].distance(at("T", opening["T"]))) == 12
     tank_test()
     for p, q in zip(groups["P"]["centres"], SUPPORT["P"], strict=True):
         assert path("P", [wide(p), q], W) < groups["P"]["move"]
@@ -549,11 +761,9 @@ def main():
         "zones": [points(rot(polygon(z))) for z in L["deploymentZones"]],
         "obj": obj,
         "shapes": shapes,
-        "start": start,
         "red": red,
         "support": SUPPORT,
         "west": WEST,
-        "arrival": RESERVE,
         "exit": EXIT,
     }
     html = Path(__file__).with_suffix(".html").read_text()

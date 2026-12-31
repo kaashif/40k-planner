@@ -284,7 +284,10 @@ for (const letter of "ABC")
       } else {
         assert.equal(m.PAdvance, 0);
         assert.ok(m.GWalk < 7);
-        if (letter === "C") assert.ok(m.scoutForwardLimit < 1);
+        if (letter === "C") {
+          assert.ok(m.scoutForwardLimit < 1);
+          assert.deepEqual(m.objectiveSearch.byRoll, [1, 1, 1, 2, 2, 2, 2]);
+        }
       }
     },
   );

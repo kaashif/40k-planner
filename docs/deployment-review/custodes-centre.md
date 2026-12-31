@@ -1,8 +1,8 @@
 # Daemons into Custodes on the wide map and Search and Destroy
 
-**For a Custodes push towards the middle on wide C, use the [turn-two countercharge review](custodes-wide.md).** The original flights below assume empty landing spots. The new study tests both turn orders and shows the routes using the wide view.
+**For a Custodes push towards the middle on wide C, use the [turn-two countercharge review](custodes-wide.md).** The GUO takes the middle first. The replay checks both turn orders and the Bloodthirster’s landing if the Custodes charge or stop short.
 
-[Wide C, Daemons along the bottom](custodes-wide-c.png) · [Search and Destroy B](custodes-centre-b.png) · [C in editor orientation](custodes-centre-c.png) · [Deployment brief](../../plans/briefs/custodes-centre.json) · [Opposing rules audit](../../plans/opponents/custodes.json)
+[Wide C, first move](custodes-wide-middle.png) · [Search and Destroy B](custodes-centre-b.png) · [Previous C in editor orientation](custodes-centre-c.png) · [Deployment brief](../../plans/briefs/custodes-centre.json) · [Opposing rules audit](../../plans/opponents/custodes.json)
 
 For this game, review only the wide map (C) and Search and Destroy (B). [Layout A](custodes-centre-a.png) remains available for reference. The wide preview rotates the editor view clockwise so our home is on the left and the expansion is on the right. All written coordinates and directions below use the original editor orientation.
 
@@ -42,8 +42,10 @@ These are independent open-ground chances if they spend 1 CP on the Advance perm
 | B deployed forward | 55.9% | 27.6% | 27.6% |
 | B on near centre | 99.4% | 98.1% | 95.2% |
 | B touching both | 99.9% | 99.9% | 99.4% |
-| C deployed | out | 41.4% | 16.6% |
-| C on near centre | 41.4% | 98.1% | 95.2% |
+| C deployed | 16.6% | 8.7% | 55.9% |
+| C on near centre | 95.2% | 89.6% | 99.8% |
+
+C uses the illustrated central deployment. These estimates let each unit aim directly at the GUO. The replay measures particular stops by the walls after the opponent moves several units together.
 
 </details>
 
@@ -90,7 +92,7 @@ Use full close-range shooting, readied Rendax, Lance on the Achillus charge and 
 
 **A.** The Plaguebearers walk 1.90″ onto the expansion. If the barricade permits the crossing, the GUO walks 6.66″ to touch the expansion and near centre. Check both tiny overlaps on the table. Fly Be’lakor into the vacated position to reduce the GUO link from 8.04″ to 2.14″. Otherwise let Plaguebearers score and use the flyers on turn two. The Telemon’s route is tight enough to require a physical check. A tank shifting 3″ right can see the rear Hounds at 39.38″ with its main gun. Flamers protect the rear left. The checked rear is the back 12″ from x = 1.
 
-**C.** The upper expansion needs a 2.45″ shift left. Plaguebearers are outside Wreathed. The upper ruin blocks the sampled home tank shots into them, but watch the pair of Allarus wrapping the top and the Telemon launcher after moving. The stationary tank sees a Hound at about 39″. Protect the lower exit and check the open flank near (30, 32). The checked rear is x ≥ 30 and y ≥ 40. The Telemon can walk 9.92″ onto centre after the Allarus clear its route. Hold the GUO back against a combined push. Otherwise walk 6.59″ onto the tip, then spread the column into the two flying routes in the brief. The turn-two flights use 9.96″ and 9.90″ of 10″. Check physical fit.
+**C.** Walk the GUO 6.94″ to (26.9, 36.65). Fly Be’lakor to (31.4, 40.25). Keep the Bloodthirster behind the diagonal ruin if the enemy can engage both him and the GUO. Shift the Plaguebearers 2.45″ left and 0.8″ up. Leave Skarbrand on rear guard while the Allarus can return. Check the Caladius and the walkers after moving. Switch to the [wide view](custodes-wide.md) for both countercharge routes.
 
 ## Reproduce the review
 

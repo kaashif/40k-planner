@@ -1,8 +1,48 @@
-# Wide C · Get two monsters into Trajann
+# Wide C · Put the GUO in the middle
 
-[Opening and list](custodes-centre.md) · [Turn-two picture](custodes-wide-counter.png) · [Opponent audit](../../plans/opponents/custodes.json) · [Measured examples](../../scripts/custodes_wide.py)
+[Opening and list](custodes-centre.md) · [First move](custodes-wide-middle.png) · [Turn-two picture](custodes-wide-trade.png) · [Opponent audit](../../plans/opponents/custodes.json) · [Measured examples](../../scripts/custodes_wide.py)
 
-For the December 2026 PF-TH-C layout. We have Take and Hold, they have Purge. The proposed enemy now aims both walkers, Trajann and all eight Allarus towards the centre. Confirm Lions of the Emperor, Dread Host, Might of the Moritoi, weapons, reserves and remaining CP before relying on the threats. This study uses the same friendly deployment as the [wide picture](custodes-wide-c.png). **Use wide coordinates throughout this page**, inches from the left edge and down from the enemy edge. The editor uses a different orientation.
+For the December 2026 PF-TH-C layout. We have Take and Hold, they have Purge. The proposed enemy now aims both walkers, Trajann and all eight Allarus towards the centre. Confirm Lions of the Emperor, Dread Host, Might of the Moritoi, weapons, reserves and remaining CP before relying on the threats. **Use wide coordinates throughout this page**, inches from the left edge and down from the enemy edge. The editor uses a different orientation.
+
+## Set up the return charge
+
+Deploy the GUO at (19.5, 32.68) to the left of the diagonal ruin. Pick Wreathed at round start. Walk him 6.94″ to (23.35, 26.9). Check that the base clips the near gold footprint by about 0.16″. Bring Be’lakor to (19.75, 31.4) on the left. Leave Skarbrand guarding the rear, both Hound packs touching home and the Flamers hidden. Move the Plaguebearers 2.45″ forward and 0.8″ right. Check the real tank angle into them.
+
+**Against the illustrated central rush, keep the Bloodthirster back at (25.8, 36.7).** A 5 lets Trajann’s unit charge both the GUO and a forward Bloodthirster. Keeping him behind the wall makes the second target at least a 12 by distance alone. That buys a countercharge at the cost of an immediate Heroic and a longer route to the Telemon. Recheck other enemy landings and a long pile-in.
+
+![Forward option with the Bloodthirster’s original position dashed behind the wall](custodes-wide-middle.png)
+
+**If we go first**, choose before seeing his roll. With open space a 3+ Advance lets the GUO reach (24.55, 24.1), touching both by a tight margin. This forces their led unit to stop wider. Prefer the short walk against combined shooting and melee. **If we go second**, the same near stop works against either Advance below, but his bases exclude that double touch in Movement. Budget for a second Custodes turn before our turn two. Resolve any earlier fight before committing.
+
+| Response at the wall | What fits on the measured board |
+| --- | --- |
+| +3″ push, then a 4″ charge into the GUO | If the GUO lives and the bases remain there, fly the protected Bloodthirster to (29.55, 30) next turn. Fly again to (29.6, 27.3) on a 5+ into Trajann, 83.3% or 97.2% with the reroll. |
+| +3″ push, no charge | GUO 3+ and Be’lakor 5+ into Trajann. A protected Bloodthirster can fly to (35, 33), then attempt an optional flying 8+ into the Telemon, 41.7% or 66.0% rerolled. Check the wings. |
+| Forward Bloodthirster at (29.4, 30.9), same 4″ charge | A free Bloodthirster can fly for a 1 CP Heroic on 6+, 72.2% without a Command Re-roll. Custodes activate first. A 5+ instead allows a double charge, 97.2% with Dread Host if rerolling for it. Both monsters would already be engaged. |
+| Forward, +3″ or +4″ push and no charge | Move the Bloodthirster out first so Be’lakor can cross. GUO 3+ and Be’lakor 5+ or 4+ into Trajann. Bloodthirster 3+ into the Telemon. |
+| Forward, two enemy moves and no charge | The GUO’s position prevents the old left screen. Against the new spread he needs 4+ into **both** the three Allarus and the led squad. Be’lakor needs 3+ into the led squad and the Bloodthirster 3+ into the Telemon. |
+
+### What the central move buys
+
+![Three checked charges with the GUO finishing on both central footprints](custodes-wide-trade.png)
+
+For the +3″ forward example, fly the Bloodthirster to (39.2, 30.8), then Be’lakor to (29.55, 30.15). Walk the GUO to (23.5, 25.5). Use the gap at (29.75, 27.4) for Be’lakor. The GUO finishes at (24.85, 23.85) touching **both** centres. The previous right-side opening against the same push needed the same 3+, 5+, 3+ but left the GUO barely touching one centre against the Telemon. Both lines give 78.8% for all three dice checks, 96.3% with one shared reroll on the first failure. Recount OC after casualties and consolidation. Control of either centre suffices for the 3 VP turn-end check.
+
+**Keep the monsters on the board** while these moves work. Realm of Chaos at the end of his turn returns an unengaged unit in our very next Movement. Going second, a pickup after his first turn returns on our first turn, still facing another enemy move. Wait until his second turn to reassess. In the two-move example the seven mounted bases fit together 8.41″ away at the end of his second Movement. Recheck safety and the exit before Rapid Ingress. Going first, consider a normal turn-two arrival instead. The old Skarbrand pickup below competes with the new GUO route.
+
+| Attacker, measured after moving | Max | 20% | 50% | 80% |
+| --- | ---: | ---: | ---: | ---: |
+| Ground charge | 12″ | 9″ | 7″ | 5″ |
+| Ground with reroll | 12″ | 10″ | 8″ | 7″ |
+| Flying charge | 10″ | 7″ | 5″ | 3″ |
+| Flying with reroll | 10″ | 8″ | 6″ | 5″ |
+
+Each column gives the furthest gap at or above that probability. Measure both the longest target gap and the path to a usable finish. Fly costs 2″ on each move where declared, including a charge. Declare flight before rolling. Roll before choosing targets. An unengaged charger needs an enemy within 12″, every target in the modified roll and a finish engaging all targets and no others. End closer and within 1″ of a target where possible. Do not subtract engagement range from the required roll. See [Core 03, 11, 12, 14, 15, 17, 20 and 21](https://wahapedia.ru/wh40k11ed/the-rules/core-rules/).
+
+<details>
+<summary>Previous right-side opening and its twelve tests</summary>
+
+Use the [earlier deployment](custodes-wide-c.png) for this comparison only. These moves use the original right-side starting positions.
 
 ## Make the space first
 
@@ -39,15 +79,6 @@ Each row is a separate board. The first six start with one Custodes turn. The ne
 
 For the default line, **78.8%** to make all three charges unaided and **96.3%** with one shared Command Re-roll on the first failure. With the reroll the all-success probability is the product of the three success rates times one plus the sum of their three failure rates. This only counts dice for fixed legal landings. It excludes shooting, opponent decisions, winning the combat and scoring. If one charge matters more than all three combined, reserve the reroll for that fight.
 
-| Attacker, measured after moving | Max | 20% | 50% | 80% |
-| --- | ---: | ---: | ---: | ---: |
-| Ground charge | 12″ | 9″ | 7″ | 5″ |
-| Ground with reroll | 12″ | 10″ | 8″ | 7″ |
-| Flying charge | 10″ | 7″ | 5″ | 3″ |
-| Flying with reroll | 10″ | 8″ | 6″ | 5″ |
-
-Each column gives the furthest gap at or above that probability. Measure both the longest target gap and the path to a usable finish. Fly costs 2″ on each move where declared, including a charge. Declare flight before rolling. Roll before choosing targets. An unengaged charger needs an enemy within 12″, every target in the modified roll and a finish engaging all targets and no others. End closer and within 1″ of a target where possible. Do not subtract engagement range from the required roll. See [Core 03, 11, 12, 14, 15, 17, 20 and 21](https://wahapedia.ru/wh40k11ed/the-rules/core-rules/).
-
 ## First or second, and when to pick up
 
 - **We go first.** Our first move has to work before seeing his Advance. Keep the short step and both exits. After his first Fight phase, inspect the actual bases. At the end of his first turn, Realm of Chaos returns the chosen models in our second Movement. If an unengaged monster already has a 3+ or 5+ ground charge, keep it. Rapid Ingress cannot be used in round one. The seven mounted bases can Deep Strike in our second turn or wait for his second Movement for a turn-three attack.
@@ -55,6 +86,8 @@ Each column gives the furthest gap at or above that probability. Measure both th
 - **If the west side is available.** Skarbrand can Advance 10.70″ around the back wall on turn one even on a 1. His next 9.81″ walk sets up a 3+ into Trajann. That approach has roughly 0.05″ clearance and leaves him 8.62″ from Be’lakor. The stationary Caladius has a sampled lane into him. Prefer it only after checking the real wall and gun. He has native Advance and charge. The walking and pickup examples replace the Bloodthirster in the western space.
 - **If the west side is blocked at home.** Realm on Skarbrand, then land at (21.5, 27.95) against the +3″ push. The nearest enemy is 6.18″ away. Budget 1 CP for Realm, 1 for Denizens unless a qualifying area covers the entire base, and potentially 1 for the charge reroll. This gives 7+ (58.3%, or 82.6% with reroll). An ordinary drop just over 8″ gives 9+ (27.8% or 47.8%) if a route exists. Against the double screen the same landing is inside exclusion. Do not pick up on hope. Measure the fallback too and replace the rear screen.
 - **Rapid Ingress going second.** If there is a genuinely sheltered exit, 1 CP at the end of his second Movement brings in the Skullmaster and six Bloodcrushers before he shoots and charges. In the double screen example the seven ovals fit 8.96″ from the nearest enemy. The replay shows all seven getting out coherently on our second turn. This replaces the Bloodthirster’s left approach. The pocket can be shot or charged. If he covers it, keep the unit off until our Movement or use the opposite flank. An instrument, if equipped, changes the dice for a just-over-6″ / just-over-8″ drop to 6+ / 8+. Brass Stampede casualties and the Skullmaster’s battle-shock tests can change the next charge. Check the other monsters’ targets before sending the unit first.
+
+</details>
 
 ## CP priorities
 
@@ -64,7 +97,7 @@ Core CP give each player 1 per turn. Before spending, that supplies three by our
 | --- | --- |
 | The Realm of Chaos | End of his turn. Pick one unengaged unit anywhere or up to two unengaged units in Shadow. They return next friendly Movement, even turn one. |
 | Denizens of the Warp | Our Movement only. Deep Strike more than 6″ from every enemy. Check free Warp Rifts first, wholly in Shadow or wholly within 6″ of qualifying greater daemons of the matching god. Do not rely on the arriving model’s own aura. No further walk after arrival. |
-| Warp Surge | Our Charge phase, an eligible unit in Shadow that Advanced. In the +3″ variant a flying Advance of 2+ puts Be’lakor at (29.7, 28.3) for a 3+ charge. On a 1 take the usual stop and still pay Surge for 5+. No Command Re-roll or Crushing Impact on him that phase. The ordinary 5+ with a reroll is more reliable than spending 1 CP on this gamble. |
+| Warp Surge | Our Charge phase, an eligible unit in Shadow that Advanced. In the previous right-side +3″ variant a flying Advance of 2+ puts Be’lakor at (29.7, 28.3) for a 3+ charge. On a 1 take the usual stop and still pay Surge for 5+. No Command Re-roll or Crushing Impact on him that phase. The ordinary 5+ with a reroll is more reliable than spending 1 CP on this gamble. |
 | Daemonic Invulnerability | After enemy target selection in Shooting. Reroll invulnerable saves of 1 for that phase. Prioritise the monster whose loss breaks the next fight. |
 | Corrupt Realspace | Start of either Command phase on a controlled objective with an eligible unit. Useful when vacating one would lose control or the 6″ Shadow area enables a later arrival. Check enemy control at turn boundaries. |
 | Draught of Terror | Before selecting the unit to shoot or fight. Spend for extra AP where it changes the save or for wound rerolls into battle-shocked targets. Low priority into an unchanged invulnerable save. |
@@ -92,4 +125,4 @@ node scripts/draft.mjs plans/briefs/custodes-centre.json C .cache/draft/custodes
 uv run scripts/custodes_wide.py
 ```
 
-The replay checks named paths, unit coherency, base and wall collisions, proxy wings at stops, separate engagement targets, multi-charge gaps, alternative outcomes of earlier charges, the near objective, rear 10″ against a 40 mm base in the selected lines, and a seven-base reserve fallback. It treats wall polygons as solid for ground monsters. A failed example does not rule out every facing or a low section. The sight test samples 1″ translations of one 95 × 150 mm Caladius proxy, fixed heading, using map walls and obscuring footprints. It allows blockers to move first. It finds a line into a Hound from home and one into the Plaguebearers after about 7.21″ at (39.99, 12.95). It does not model all headings, models blocking sight, true model heights, every possible opposing move, kills or compulsory later fight movement. Always remeasure the actual Frame, wall heights and wings.
+The replay checks named paths, unit coherency, base and wall collisions, proxy wings at stops, separate engagement targets, multi-charge gaps, alternative outcomes of earlier charges, the near objective, rear 10″ against a 40 mm base in the selected lines, and a seven-base reserve fallback. It treats wall polygons as solid for ground monsters. A failed example does not rule out every facing or a low section. The sight test samples 1″ translations of one 95 × 150 mm Caladius proxy, fixed heading, using map walls and obscuring footprints. It allows blockers to move first. It finds a line into a Hound from home, the GUO and forward Bloodthirster after a 6.71″ move to (40.99, 12.95), and the Plaguebearers after about 7.21″ at (39.99, 12.95). Skarbrand loses Wreathed once Be’lakor moves but the sampled stationary tank cannot see him. It does not model all headings, models blocking sight, true model heights, every possible opposing move, kills or compulsory later fight movement. Always remeasure the actual Frame, wall heights and wings.

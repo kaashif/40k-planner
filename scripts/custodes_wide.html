@@ -179,8 +179,8 @@
   const get = (id) => document.getElementById(id),
     svg = get("map"),
     buttons = [...document.querySelectorAll("button")];
-  let index = 3,
-    step = 3,
+  let index = d.cases.findIndex((r) => r.current),
+    step = 1,
     zoom = true;
   const names = {
     T: "Bloodthirster",
@@ -288,9 +288,19 @@
     const r = d.cases[index],
       [title, mode, note] = r.label,
       full = !zoom || step === 0 || step === 4;
-    const enemy = step === 0 ? d.red : r.red,
-      units = [d.start, r.stage, r.after, r.final, r.stage][step];
-    svg.setAttribute("viewBox", full ? "0 0 60 44" : "15 13 31 30.99");
+    const enemy = step === 0 ? d.red : step === 1 ? r.beforeCharge : r.red,
+      units = [r.opening, r.stage, r.after, r.final, r.stage][step];
+    svg.setAttribute(
+      "viewBox",
+      full ? "0 0 60 44" : r.current ? "12 10 33.99 33.99" : "15 13 31 30.99",
+    );
+    buttons[1].innerText = r.current ? "Turn one" : "Custodes push";
+    buttons[2].innerText = r.hero || r.tag ? "Their charge" : "Our move";
+    buttons[3].innerText = r.hero
+      ? "Our Heroic"
+      : r.tag
+        ? "Both engaged"
+        : "Our charges";
     buttons.forEach((b, i) => b.setAttribute("aria-pressed", i === step));
     get("zoom").innerText = full ? "Zoom in" : "Full board";
     let s =
@@ -300,7 +310,7 @@
     for (let i = 5; i < 60; i += 5)
       if (full || i > 15) s += tag(i, full ? 43.5 : 43.55, i, "#587289", 0.53);
     for (let i = 5; i < 44; i += 5)
-      s += tag(full ? 0.5 : 15.55, i, i, "#587289", 0.53);
+      s += tag(full ? 0.5 : r.current ? 12.6 : 15.55, i, i, "#587289", 0.53);
     for (let p of d.cover) s += poly(p, "#919fa1", "none", 0, 0.23);
     for (let p of d.obj) s += poly(p, "#eacd7b", "#d4b45e", 0.04, 0.89);
     for (let p of d.walls) s += poly(p, "#495567");
@@ -312,7 +322,7 @@
           blue,
           k,
         );
-    if (step === 1)
+    if (step === 1 && !r.current)
       for (let k of ["V", "L", "R2", "A", "D"]) {
         r.first[k].forEach(
           (p, j) =>
@@ -346,7 +356,7 @@
       for (let j = 0; j < 7; j++)
         s += piece(
           "J",
-          d.arrival[j],
+          r.placement[j],
           blue,
           index === 7 ? "" : "J",
           index === 7,
@@ -354,7 +364,7 @@
       if (index === 7)
         for (let j = 0; j < 7; j++)
           s +=
-            line([d.arrival[j], d.exit[j]], green, 0.08, ".2 .13") +
+            line([r.placement[j], d.exit[j]], green, 0.08, ".2 .13") +
             piece("J", d.exit[j], green, "J");
       s += tag(7, 24.95, "6 + Skullmaster", blue, 0.83);
     }
@@ -363,7 +373,7 @@
         has = a && step >= 2 && step <= 3,
         charging = has && step === 3 && a.roll;
       if (step === 1 || has) {
-        const prev = step === 1 ? d.start[k] : r.stage[k];
+        const prev = step === 1 ? r.opening[k] : r.stage[k];
         if (xy(prev) !== xy(p)) {
           s += piece(k, prev, blue, "", true);
           if (!(index === 9 && k === "K" && has))
@@ -388,14 +398,58 @@
         k,
         p,
         charging ? green : blue,
-        charging ? k + "  " + a.roll + "+" : k,
+        charging
+          ? (k === "G" ? "GUO" : k) + "  " + a.roll + "+"
+          : r.current && k === "G"
+            ? "GUO"
+            : k,
       );
       if (charging) {
         let m = r.after[k];
         s += line([m, ...a.via, [p[0], p[1] + 0.62]], green, 0.14);
       }
     }
-    if (step === 3 || step === 2)
+    if (r.current && step === 1) {
+      for (const k of ["G", "B", "T"]) {
+        const p = r.opening[k],
+          dest = r.stage[k];
+        if (xy(p) !== xy(dest))
+          s += tag(
+            k === "G" ? 16.52 : p[0],
+            k === "G" ? 32.8 : p[1],
+            Math.hypot(p[0] - dest[0], p[1] - dest[1]).toFixed(2) + "″",
+            blue,
+            full ? 0.85 : 0.69,
+          );
+      }
+      s += tag(19.6, 34.05, "GUO", blue, 0.63);
+      s += tag(19.55, 34.95, "starts here", blue, 0.54);
+      s += tag(20, 28.55, "Be’lakor", blue, 0.68);
+      s += r.back
+        ? tag(25.8, 39.2, "Bloodthirster", blue, 0.67)
+        : tag(31.8, 33.25, "Bloodthirster", blue, 0.67);
+      s += tag(32.3, 37.7, "Skarbrand", blue, 0.67);
+      if (!r.advance && !r.second) {
+        const near = r.stage.G,
+          lead = enemy.V[0],
+          angle = Math.atan2(lead[1] - near[1], lead[0] - near[0]);
+        const end = (p, l) => [
+          p[0] + l * Math.cos(angle),
+          p[1] + l * Math.sin(angle),
+        ];
+        const gap =
+          Math.hypot(lead[0] - near[0], lead[1] - near[1]) - 170 / 50.8;
+        s += line(
+          [end(near, 130 / 50.8), end(lead, -40 / 50.8)],
+          red,
+          0.12,
+          ".2 .13",
+          false,
+        );
+        s += tag(26.75, 24.72, gap.toFixed(2) + "″", red, 0.67);
+      }
+    }
+    if ((step === 3 || step === 2) && !r.hero)
       for (let [k, a] of Object.entries(r.result)) {
         const p = r.stage[k];
         s += tag(
@@ -406,6 +460,24 @@
           full ? 0.84 : 0.68,
         );
       }
+    if (r.current && step > 0) {
+      for (let polyline of d.obj.slice(2, 4)) {
+        const p = units.G,
+          id = "guo-" + polyline[0][0];
+        s +=
+          '<clipPath id="' +
+          id +
+          '"><circle cx="' +
+          p[0] +
+          '" cy="' +
+          p[1] +
+          '" r="2.559"/></clipPath><g clip-path="url(#' +
+          id +
+          ')">' +
+          poly(polyline, "#ffc542", "#fff6c5", 0.055, 1) +
+          "</g>";
+      }
+    }
     if (full) {
       s +=
         tag(10.5, 41.5, "Ten Hounds on home", blue, 0.9) +
@@ -431,6 +503,25 @@
           ? "Green shows a checked next move. Replace the Bloodthirster’s left route. Recheck the screen after shooting."
           : "Select Screen both sides for a checked exit. Do not count this pocket as a guaranteed charge.") +
         "</article>";
+    else if (r.current && step < 2)
+      aside +=
+        "<article><h3>" +
+        (step === 0
+          ? "Set up on the left of the ruin"
+          : r.second
+            ? "After his second move"
+            : "After his first move") +
+        "</h3><p>" +
+        (step === 0
+          ? "The GUO leads. Both flyers start within 4″ of his base."
+          : r.back
+            ? "Trajann needs 4+ into the GUO. Including the Bloodthirster needs at least 12 by distance. Recheck the landing."
+            : r.advance
+              ? "The GUO touches both. Trajann has to stop wider."
+              : r.second
+                ? "Both squads are within 3″ of the GUO. Recheck after his Charge phase."
+                : "Check both targets before committing. If he stops, move the Bloodthirster first to clear Be’lakor’s lane.") +
+        "</p></article>";
     else if (step < 2)
       aside +=
         "<article><h3>Turn one</h3>" +
@@ -440,7 +531,14 @@
         "<p>Use Wreathed. Take the right expansion with Plaguebearers.</p></article>";
     for (const [k, p] of Object.entries(units)) {
       const a = r.result[k];
-      if (step >= 2 && step <= 3 && (!a || (k === "K" && !a.roll))) continue;
+      if (
+        !r.tag &&
+        !r.advance &&
+        step >= 2 &&
+        step <= 3 &&
+        (!a || (k === "K" && !a.roll))
+      )
+        continue;
       aside +=
         "<article><h3>" +
         (step === 3 && a?.roll ? "<strong>" + a.roll + "+</strong>" : "") +
@@ -449,7 +547,11 @@
       if (step >= 2 && step <= 3 && a) {
         aside +=
           "<p>" +
-          (a.move == null ? "Deep Strike" : a.move.toFixed(2) + "″ move") +
+          (r.hero
+            ? "Starting position"
+            : a.move == null
+              ? "Deep Strike"
+              : a.move.toFixed(2) + "″ move") +
           " &nbsp; · &nbsp; " +
           xy(r.after[k]) +
           "</p>";
@@ -466,9 +568,11 @@
             "</p><p><b>" +
             pct(a.roll) +
             "</b> &nbsp; " +
-            (index === 11 && k === "B"
-              ? "Surge, no CP reroll"
-              : pct(a.roll, true) + " with reroll") +
+            (r.hero
+              ? "Heroic, no CP reroll"
+              : index === 11 && k === "B"
+                ? "Surge, no CP reroll"
+                : pct(a.roll, true) + " with reroll") +
             "</p><small>Finish at " +
             xy(r.final[k]) +
             "</small>";
@@ -478,14 +582,34 @@
     if (step === 3 && r.result.K && !r.result.K.roll)
       aside +=
         "<p><b>Skarbrand</b> moves 9.25″ across the back to close the Allarus gap.</p>";
-    if (step === 3)
+    if (r.current && (step === 1 || step === 0))
+      aside +=
+        "<small>Blue bases are our stops. Red bases show the " +
+        (step === 1 ? "Custodes response." : "central deployment.") +
+        " Measure from the upper left in inches.</small>";
+    if (r.back && !r.declined && (step === 2 || step === 3))
+      aside +=
+        "<p>Assumes the GUO lives and their positions survive the fight. Fly in both phases. Recheck the landing after pile-ins.</p>";
+    if (step === 3 && r.current && !r.hero && !r.advance && (!r.back || r.declined) && !r.tag)
+      aside +=
+        "<p><b>The GUO touches both centres.</b> Recount OC after fighting.</p>";
+    if (r.hero && step >= 2 && step <= 3)
+      aside +=
+        "<p>Only the GUO was tagged. The first two Custodes reach within 1″. The Bloodthirster stays free for a flying response.</p>";
+    if (step === 3 && !r.hero && !r.tag && !r.advance)
       aside +=
         "<small>One Command Re-roll per phase. Check wings and actual ruins before rolling.</small>";
     get("notes").innerHTML = aside;
   }
-  d.cases.forEach((r, i) =>
-    get("choice").add(new Option(r.label[0] + "  ·  " + r.label[1], i)),
-  );
+  for (const current of [true, false]) {
+    const group = document.createElement("optgroup");
+    group.label = current ? "Central GUO" : "Previous right-side opening";
+    d.cases.forEach((r, i) => {
+      if (r.current === current)
+        group.append(new Option(r.label[0] + "  ·  " + r.label[1], i));
+    });
+    get("choice").append(group);
+  }
   get("choice").value = index;
   get("choice").onchange = (e) => {
     index = +e.target.value;
