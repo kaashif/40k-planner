@@ -131,7 +131,10 @@ export default function DeploymentPlanner() {
   const twinMap = armyId==='daemons' && layout.id===twinBoards.deploy.layoutId;
   const twinKey = twinMap ? Object.keys(twinBoards).find(k=>k===searchParams.get('twin')) as keyof typeof twinBoards | undefined : undefined;
   const twin = useMemo(()=>twinKey ? validatePlan(twinBoards[twinKey]) : undefined,[twinKey]);
-  const storageKey = twinKey ? 'deployment-planner:v3:daemons:'+layout.id+':twin:'+twinKey : study ? openingKey(layout.id,reserveGuo) : armyId === 'necrons' ? `deployment-planner:v2:${layout.id}` : `deployment-planner:v3:${armyId}:${layout.id}`;
+  const previousTwin = !!twinKey && searchParams.get('previous') === '1';
+  const earlierKey = twinKey ? `deployment-planner:v3:daemons:${layout.id}:twin:${twinKey}` : '';
+  const [hasEarlier, setHasEarlier] = useState(false);
+  const storageKey = twinKey ? (previousTwin ? earlierKey : `deployment-planner:v3:daemons:${layout.id}:twin-v2:${twinKey}`) : study ? openingKey(layout.id,reserveGuo) : armyId === 'necrons' ? `deployment-planner:v2:${layout.id}` : `deployment-planner:v3:${armyId}:${layout.id}`;
   const page = String(layout.pdfPage).padStart(2, '0');
   const art = study ? mapPage(layout.id,page) : page;
   const currentC = vsVotann && page==='23';
@@ -226,7 +229,19 @@ export default function DeploymentPlanner() {
   useEffect(()=>{if(loadedThreatId.current!==null&&loadedThreatId.current===selectedId){loadedThreatId.current=null;return;}loadedThreatId.current=null;if(selectedId!==null)setThreatSettings({...defaultThreat,move:selectedMove,scout:selectedScout,useScout:selectedScout>0,useAdvance:selected?.ruleTags?.includes('advance-charge')??false});},[selectedId,selectedMove,selectedScout,selected?.ruleTags]);
   const markerCoherencyIssues = useMemo(() => coherencyIssues(markers), [markers]);
   const coherencyLines = useMemo(() => coherencyMeasurements(markers), [markers]);
-  const unitLabels = useMemo(() => placeUnitLabels(suggestionVisible ? markers : []), [markers, suggestionVisible]);
+  const unitLabels = useMemo(() => {
+    if (!suggestionVisible) return [];
+    if (!twin) return placeUnitLabels(markers);
+    // Keep a leader's own label on the model, while naming the attached unit on the map.
+    const attached: Record<string, string> = {
+      'newyear:moe': 'Berzerkers + Master of Executions',
+      'newyear:eight': 'Eightbound + Slaughterbound',
+      'newyear:ex': 'Exalted Eightbound + Slaughterbound',
+      'newyear:bl': 'Exalted Eightbound + Battle-lust',
+      'cd-j': 'Bloodcrushers + Skullmaster',
+    };
+    return placeUnitLabels(markers.map(m => m.unitId && attached[m.unitId] ? {...m, label: attached[m.unitId]} : m));
+  }, [markers, suggestionVisible, twin]);
   const accountedByArmyUnit = useMemo(() => {
     const counts = new Map<string, number>();
     for (const marker of [...markers, ...deepStrikeMarkers]) {
@@ -257,6 +272,7 @@ export default function DeploymentPlanner() {
     setSuggestionVisible(true);
     setLastSavedAt('');
     try {
+      setHasEarlier(!!earlierKey && !!(localStorage.getItem(earlierKey) || localStorage.getItem(earlierKey + ':backup')));
       const primary = localStorage.getItem(storageKey);
       const backup = localStorage.getItem(`${storageKey}:backup`);
       let data: SavedPlanner | null = null;
@@ -327,7 +343,7 @@ export default function DeploymentPlanner() {
       return;
     }
     setRestoredLayout(storageKey);
-  }, [armyData, armyId, storageKey, layout.id, study, reserveGuo, opponentName,twin]);
+  }, [armyData, armyId, storageKey, layout.id, study, reserveGuo, opponentName,twin,earlierKey]);
 
   useEffect(() => {
     if (restoredLayout !== storageKey) return;
@@ -756,8 +772,17 @@ export default function DeploymentPlanner() {
             {threatEnabled&&selected&&<ThreatPercentile value={threatSettings} onChange={setThreatSettings} ruleTags={selected.ruleTags}/>}
             {twinMap&&<div className="opening-choice">
               <strong>World Eaters · Twin Rhinos</strong>
-              {Object.entries(twinBoards).map(([id,board])=><Link key={id} aria-current={id===twinKey?'page':undefined} href={'/planner/?army=daemons&layout='+layout.id+'&twin='+id}>{id===twinKey?'● ':''}{board.name.split(' · ').slice(1).join(' · ')}</Link>)}
-              {twin&&<><small>{twin.intent} Each position saves separately.</small><button onClick={()=>loadPlan(twin)}>Reset this position</button></>}
+              <select aria-label="Twin Rhinos position" value={twinKey ?? ''} style={{width:'100%',minWidth:0}} onChange={event=>router.push('/planner/?army=daemons&layout='+layout.id+'&twin='+event.target.value)}>
+                <option value="" disabled>Choose a position</option>
+                {Object.entries(twinBoards).map(([id,board])=><option key={id} value={id}>{board.name.split(' · ').slice(1).join(' · ')}</option>)}
+              </select>
+              <a href={basePath+'/world-eaters-study/twin.html#'+(twinKey ?? 'deploy')}>Step-by-step guide ↗</a>
+              {twin&&<>
+                <small>{previousTwin ? 'Earlier saved board. Changes here stay separate from the revised board.' : twin.intent+' Each position saves separately.'}</small>
+                {previousTwin ? <Link href={'/planner/?army=daemons&layout='+layout.id+'&twin='+twinKey}>Return to revised position</Link> :
+                  <><button onClick={()=>loadPlan(twin)}>Reset this position</button>
+                    {hasEarlier&&<Link href={'/planner/?army=daemons&layout='+layout.id+'&twin='+twinKey+'&previous=1'}>Open earlier saved board</Link>}</>}
+              </>}
             </div>}
             {vsVotann&&<div className="opening-choice">
               <strong>{reserveGuo?'Heavy fire · GUO in reserve':'Lighter fire · GUO deployed'}</strong>

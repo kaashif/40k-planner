@@ -56,7 +56,7 @@ class TwinLegality(unittest.TestCase):
                     self.assertTrue(coherent(group), unit)
 
     def test_opening_zones_infiltration_and_reserves(self):
-        for key in ("deploy", "buffer", "scout", "onboard"):
+        for key in ("deploy", "buffer", "scout", "onboard", "angright", "belakor", "skstart", "theirline"):
             with self.subTest(name=key):
                 b = boards[key]
                 initial = b["markers"]
@@ -89,16 +89,17 @@ class TwinLegality(unittest.TestCase):
             ("denizens", "cd-k", 6), ("switch", "cd-k", 6),
             ("strike", "cd-k", 8), ("strike", "cd-j", 8), ("turn2", "cd-k", 8),
             ("turn2", "cd-j", 8), ("arrive", "newyear:A", 8),
+            ("rearskar", "cd-k", 6), ("minskar", "cd-k", 6), ("skreturn", "cd-k", 6),
         ]:
             arrivals = models(key, group)
             self.assertTrue(arrivals, key)
             enemy = side(key, "blue" if group.startswith("newyear:") else "red")
             self.assertGreater(sh.union_all(arrivals).distance(enemy), gap, key)
-        for key in ("stays", "early", "late", "away"):
-            # The near reaction in 'early' precedes J, whereas 'late' happens afterwards.
+        for key in ("stays", "early", "late", "away", "frontall", "rearall", "minall"):
+            # The near reaction precedes the Bloodcrushers in 'early' and follows them in 'late'.
             positions = pieces[key]
             anchor = positions[2]
-            self.assertGreater(anchor.distance(side("denizens", "red")), 6)
+            self.assertGreater(anchor.distance(side("denizens" if key in ("early", "late", "away") else key, "red")), 6)
             riders = models(key, "cd-j")
             self.assertEqual(len(riders), units["cd-j"]["models"] + units["cd-l"]["models"])
             enemy = side("stays" if key == "late" else key, "red")
@@ -115,7 +116,7 @@ class TwinLegality(unittest.TestCase):
             for model in squad:
                 self.assertTrue(hull.buffer(3).covers(model), key)
                 self.assertGreater(model.distance(side(key, "blue")), 2, key)
-        for key, before in [("wreck", "contact"), ("escape", "impact"), ("catch", "impact")]:
+        for key, before in [("wreck", "contact"), ("frontwreck", "frontboth"), ("escape", "impact"), ("catch", "impact")]:
             hull = pieces[before][39]
             for model in models(key, "newyear:moe"):
                 self.assertTrue(hull.buffer(6).covers(model), key)
@@ -132,17 +133,19 @@ class TwinLegality(unittest.TestCase):
             for a, b in zip(models(start, group), models(finish, group), strict=True):
                 self.assertLessEqual(a.centroid.distance(b.centroid), budget + 1e-6)
                 self.assertGreater(b.distance(side(finish, "red")), 2)
-        for start, finish, budget in [("stays", "contact", 7), ("wreck", "close", 3)]:
+        for start, finish, budget in [("stays", "contact", 7), ("wreck", "close", 3),
+                                      ("frontall", "frontboth", 7), ("frontwreck", "frontpile", 3)]:
             active = dict(pieces[start])
-            target = active[39] if start == "stays" else sh.union_all(models(start, "newyear:moe"))
+            charge = 39 in active
+            target = active[39] if charge else sh.union_all(models(start, "newyear:moe"))
             for group in ("cd-k", "cd-j"):
                 unit = sh.union_all(models(start, group))
-                self.assertLessEqual(unit.distance(target), budget if start == "stays" else 5)
+                self.assertLessEqual(unit.distance(target), budget if charge else 5)
                 self.assertLessEqual(sh.union_all(models(finish, group)).distance(target), 2)
             for i in (2, 5, 6, 7, 8, 9, 10, 11):
                 a, b = active.pop(i), pieces[finish][i]
                 path = [a, b]
-                if start == "stays" and i == 6:
+                if charge and i == 6:
                     m = next(m for m in boards[start]["markers"] if m["id"] == i)
                     path.insert(1, base(dict(m, x=22.9, y=31.7)))
                 length = sum(x.centroid.distance(y.centroid) for x, y in zip(path, path[1:]))
@@ -158,7 +161,7 @@ class TwinLegality(unittest.TestCase):
     def test_nurglings_movement_and_engagement(self):
         # The three published scenarios show different rolls. No prescribed
         # staging spot, charge probability or number of protected units.
-        for start, end, maximum in [("deploy", "nadvance", 7), ("nadvance", "nwalk", 5)]:
+        for start, end, maximum in [("deploy", "nadvance", 5+3), ("nadvance", "nwalk", 5)]:
             for a, b in zip(models(start, "cd-n"), models(end, "cd-n"), strict=True):
                 self.assertLessEqual(a.centroid.distance(b.centroid), maximum)
                 self.assertGreater(b.distance(side(end, "red")), 2)
@@ -175,6 +178,43 @@ class TwinLegality(unittest.TestCase):
                 self.assertLess(a.union(b).convex_hull.intersection(side(end, "red")).area, 1e-6)
                 for hull in models(end, "newyear:R2"):
                     self.assertGreater(b.distance(hull), 2)
+
+    def test_scout_and_transport_moves(self):
+        for start, end in [("scout", "scoutreply"), ("theirline", "theirpush"),
+                           ("theirpush", "theirgap"), ("theirline", "theirex"), ("theirex", "theirmin")]:
+            for m in boards[start]["markers"]:
+                if m["side"] != "red":
+                    continue
+                i = m["id"]
+                a, b = pieces[start][i], pieces[end][i]
+                if a.equals(b):
+                    continue
+                scout = start == "scout"
+                distance = m.get("scoutInches", 0) if scout else m["moveInches"]
+                self.assertLessEqual(a.centroid.distance(b.centroid), distance, (end, i))
+                self.assertGreater(b.distance(side(end, "blue")), 8 if scout else 2, (end, i))
+                if m.get("shape") == "hull":
+                    self.assertFalse(a.union(b).convex_hull.intersects(walls), (end, i))
+
+    def test_skarbrand_ground_route(self):
+        for start, end, waypoints, limit in [
+            ("skpush", "skwalk", [(14.72, 41.36), (15.46, 39.62), (15.46, 35.6), (15.75, 34.15)], 10+4),
+            ("skwalk", "skcharge", [], 7), ("skreturn", "skhit", [], 7),
+            ("rearall", "rearhit", [], 8),
+        ]:
+            a, b = pieces[start][2], pieces[end][2]
+            route = sh.LineString([a.centroid.coords[0], *waypoints, b.centroid.coords[0]])
+            sweep = route.buffer(units["cd-k"]["baseMm"]/50.8, quad_segs=96)
+            self.assertLessEqual(route.length, limit, end)
+            self.assertFalse(sweep.intersects(walls), end)
+            self.assertFalse(sweep.intersects(side(start, "red")), end)
+            if end == "skwalk":
+                self.assertGreater(sweep.distance(side(start, "red")), 2)
+            else:
+                group = "newyear:jak" if end == "rearhit" else "newyear:R2"
+                target = sh.union_all(models(start, group))
+                self.assertLessEqual(a.distance(target), limit, end)
+                self.assertLessEqual(b.distance(target), 2, end)
 
     def test_coherency_thresholds(self):
         # 03.03 requires a neighbour and a maximum separation, not an extra chain test.

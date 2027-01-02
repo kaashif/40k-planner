@@ -1,6 +1,6 @@
 {
   "id": "newyear",
-  "name": "New year new WE · 2,000",
+  "name": "New year new World Eaters · 2,000",
   "complete": true,
   "units": [
     {
@@ -68,11 +68,11 @@
     },
     {
       "id": "R2",
-      "name": "Rhino · MoE",
+      "name": "Rhino · Master of Executions",
       "source": "https://wahapedia.ru/wh40k11ed/factions/world-eaters/Chaos-Rhino",
       "models": [
         {
-          "name": "Rhino · MoE",
+          "name": "Rhino · Master of Executions",
           "count": 1,
           "widthMm": 80,
           "heightMm": 120,
@@ -151,7 +151,7 @@
       "permission": "Apoplectic Frenzy only for the Berzerker unit.",
       "id": "moe",
       "originUnit": "R2",
-      "name": "MoE + ten Berzerkers",
+      "name": "Master of Executions + ten Berzerkers",
       "move": 8,
       "scout": 0,
       "infiltrates": false,
@@ -165,7 +165,7 @@
       "points": 275,
       "models": [
         {
-          "name": "Glaive MoE",
+          "name": "Master of Executions",
           "widthMm": 40,
           "heightMm": 40,
           "move": 8,
@@ -426,7 +426,7 @@
     ],
     "army": "Angron as Warlord adds 1 CP at round start. His Blessings rerolls require him on the board. Test Unbridled Bloodlust for +1 charge. Remove it if inactive. Rage-fuelled Invigoration can extend pile-in and consolidation to 6″, so avoid feeding them a bridge. Other blessings can improve melee or allow fighting on death.",
     "detachments": "Berzerker Warband + Vessels of Wrath · Purge the Foe. Warband adds an attack. Vessels buffs non-Epic characters.",
-    "enhancements": "Battle-lust on one Exalted leader. Berzerker Glaive on MoE.",
+    "enhancements": "Battle-lust on one Exalted leader. Berzerker Glaive on Master of Executions.",
     "attachments": "One leader per ten. Master of Executions rerolls Advances and Blood Surge. Khârn does not grant a charge reroll.",
     "transports": "Tactical disembark before moving the Rhino gives the passengers up to 3″ of reach. Add their own M8. Never add Rhino movement as well. Rapid disembark after moving cannot charge. Meet Any Challenge can disembark passengers when we finish a move within 8″. Check actual hull and room for eleven models.",
     "stratagems": "One Apoplectic Frenzy per phase. No Command reroll of that Advance assumed. Reserve 1 CP for the charge reroll. Shooting can trigger Blood Surge.",
