@@ -234,13 +234,22 @@ export default function DeploymentPlanner() {
     if (!twin) return placeUnitLabels(markers);
     // Keep a leader's own label on the model, while naming the attached unit on the map.
     const attached: Record<string, string> = {
-      'newyear:moe': 'Berzerkers + Master of Executions',
-      'newyear:eight': 'Eightbound + Slaughterbound',
-      'newyear:ex': 'Exalted Eightbound + Slaughterbound',
-      'newyear:bl': 'Exalted Eightbound + Battle-lust',
-      'cd-j': 'Bloodcrushers + Skullmaster',
+      'newyear:moe': 'Berzerkers\nMaster of Executions',
+      'newyear:eight': 'Eightbound\nSlaughterbound',
+      'newyear:ex': 'Exalted Eightbound\nSlaughterbound',
+      'newyear:bl': 'Exalted Eightbound\nBattle-lust',
+      'newyear:jak': 'Jakhals',
+      'newyear:gm': 'Goremongers',
+      'cd-j': 'Bloodcrushers\nSkullmaster',
+      'cd-g': 'Great Unclean One\nEndless Gift',
+      'cd-t': 'Bloodthirster\nA’rgath',
+      'cd-r': 'Flesh Hounds · left',
+      'cd-h': 'Flesh Hounds · right',
     };
-    return placeUnitLabels(markers.map(m => m.unitId && attached[m.unitId] ? {...m, label: attached[m.unitId]} : m));
+    return placeUnitLabels(markers.map(m => {
+      if (m.label === 'Rhino · Master of Executions') return {...m, label: 'Rhino\nMaster of Executions'};
+      return m.unitId && attached[m.unitId] ? {...m, label: attached[m.unitId]} : m;
+    }));
   }, [markers, suggestionVisible, twin]);
   const accountedByArmyUnit = useMemo(() => {
     const counts = new Map<string, number>();
@@ -958,7 +967,7 @@ export default function DeploymentPlanner() {
                 type="button"
                 key={label.key}
                 className={`unit-name-label ${label.side}${label.markerIds.every((id) => selectedIdSet.has(id)) ? ' selected' : ''}`}
-                style={{ left: `${label.x * 100}%`, top: `${label.y * 100}%` }}
+                style={{ left: `${label.x * 100}%`, top: `${label.y * 100}%`, ...(twin ? {whiteSpace: 'pre', maxWidth: 'none', padding: '1px 3px'} : {}) }}
                 onPointerDown={(event) => {if(selectEnabled){setSelectedMarkup(null);event.stopPropagation();}}}
                 onClick={(event) => {
                   if(!selectEnabled)return;
