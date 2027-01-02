@@ -287,6 +287,20 @@ class TwinLegality(unittest.TestCase):
                 start, end = pieces[first][i], pieces[last][i]
                 self.assertLessEqual(start.centroid.distance(end.centroid), 10 if i < 55 else 14)
                 self.assertGreater(end.distance(side(last, "blue")), 2)
+        attackers = sh.union_all(models("mass", "newyear:eight"))
+        targets = [pieces["mass"][i] for i in (1, 4)]
+        for target in targets:
+            self.assertLessEqual(attackers.distance(target), 10)
+            self.assertLessEqual(sh.union_all(models("doubletag", "newyear:eight")).distance(target), 2)
+        defenders = side("mass", "blue")
+        for i in range(51, 55):
+            start, end = pieces["mass"][i], pieces["doubletag"][i]
+            self.assertLessEqual(start.centroid.distance(end.centroid), 10)
+            self.assertLessEqual(min(end.distance(t) for t in targets), 1)
+            self.assertFalse(start.union(end).convex_hull.intersects(defenders))
+            for m in boards["mass"]["markers"]:
+                if m["side"] == "blue" and m["id"] not in (1, 4):
+                    self.assertGreater(end.distance(pieces["mass"][m["id"]]), 2)
         for first, last, i in [("anghold","angmass",82), ("sololift","leftwing",4), ("angpick","angcounter",3),
                                ("leftwing","darkmaster",3), ("foehit","foethen",3), ("foehit","foethen",4)]:
             start, end = pieces[first][i], pieces[last][i]

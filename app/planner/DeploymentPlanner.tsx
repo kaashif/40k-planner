@@ -131,16 +131,23 @@ export default function DeploymentPlanner() {
   const twinMap = armyId==='daemons' && layout.id===twinBoards.deploy.layoutId;
   const twinKey = twinMap ? Object.keys(twinBoards).find(k=>k===searchParams.get('twin')) as keyof typeof twinBoards | undefined : undefined;
   const twin = useMemo(()=>twinKey ? validatePlan(twinBoards[twinKey]) : undefined,[twinKey]);
-  const previousTwin = !!twinKey && ['1','2','3'].includes(searchParams.get('previous') ?? '');
+  const previousTwin = !!twinKey && ['1','2','3','4'].includes(searchParams.get('previous') ?? '');
   const earlierKey = twinKey ? `deployment-planner:v3:daemons:${layout.id}:twin:${twinKey}` : '';
   const priorKey = earlierKey.replace(':twin:', ':twin-v2:');
   const [hasPrior, setHasPrior] = useState(false);
   const [hasThird, setHasThird] = useState(false);
+  const [hasFourth, setHasFourth] = useState(false);
   const [hasEarlier, setHasEarlier] = useState(false);
   const thirdKey = earlierKey.replace(':twin:', ':twin-v3:');
+  const fourthKey = earlierKey.replace(':twin:', ':twin-v4:');
+  const stagedOpening = !!twinKey && ['table', 'tablescout', 'tablehold', 'mass', 'masshit', 'masshero',
+    'auditgap', 'sololift', 'leftwing', 'darkmaster', 'rightwing', 'oneskar', 'allcharges',
+    'bothshift', 'doublelift', 'doublefirst', 'doubleall', 'tableang', 'anghold', 'angmass',
+    'angslam', 'anganswer', 'angloss', 'angpick', 'angcounter', 'angreturn', 'angcommit',
+    'foemass', 'foelift', 'foereply', 'foedrop', 'foehit', 'foethen', 'doubletag'].includes(twinKey);
   const twinStorage = previousTwin
-    ? [earlierKey, priorKey, thirdKey][Number(searchParams.get('previous')) - 1]
-    : earlierKey.replace(':twin:', ':twin-v4:');
+    ? [earlierKey, priorKey, thirdKey, fourthKey][Number(searchParams.get('previous')) - 1]
+    : stagedOpening ? earlierKey.replace(':twin:', ':twin-v5:') : fourthKey;
   const storageKey = twinKey ? twinStorage : study ? openingKey(layout.id,reserveGuo) : armyId === 'necrons' ? `deployment-planner:v2:${layout.id}` : `deployment-planner:v3:${armyId}:${layout.id}`;
   const page = String(layout.pdfPage).padStart(2, '0');
   const art = study ? mapPage(layout.id,page) : page;
@@ -291,6 +298,7 @@ export default function DeploymentPlanner() {
       setHasEarlier(!!earlierKey && !!(localStorage.getItem(earlierKey) || localStorage.getItem(earlierKey + ':backup')));
       setHasPrior(!!priorKey && !!(localStorage.getItem(priorKey) || localStorage.getItem(priorKey + ':backup')));
       setHasThird(!!thirdKey && !!(localStorage.getItem(thirdKey) || localStorage.getItem(thirdKey + ':backup')));
+      setHasFourth(!!fourthKey && !!(localStorage.getItem(fourthKey) || localStorage.getItem(fourthKey + ':backup')));
       const primary = localStorage.getItem(storageKey);
       const backup = localStorage.getItem(`${storageKey}:backup`);
       let data: SavedPlanner | null = null;
@@ -361,7 +369,7 @@ export default function DeploymentPlanner() {
       return;
     }
     setRestoredLayout(storageKey);
-  }, [armyData, armyId, storageKey, layout.id, study, reserveGuo, opponentName,twin,earlierKey,priorKey,thirdKey]);
+  }, [armyData, armyId, storageKey, layout.id, study, reserveGuo, opponentName,twin,earlierKey,priorKey,thirdKey,fourthKey]);
 
   useEffect(() => {
     if (restoredLayout !== storageKey) return;
@@ -799,6 +807,7 @@ export default function DeploymentPlanner() {
                 <small>{previousTwin ? 'Earlier saved board. Changes here stay separate from the revised board.' : twin.intent+' Each position saves separately.'}</small>
                 {previousTwin ? <Link href={'/planner/?army=daemons&layout='+layout.id+'&twin='+twinKey}>Return to revised position</Link> :
                   <><button onClick={()=>loadPlan(twin)}>Reset this position</button>
+                    {stagedOpening&&hasFourth&&<Link href={'/planner/?army=daemons&layout='+layout.id+'&twin='+twinKey+'&previous=4'}>Open revision 4</Link>}
                     {hasThird&&<Link href={'/planner/?army=daemons&layout='+layout.id+'&twin='+twinKey+'&previous=3'}>Open revision 3</Link>}
                     {hasPrior&&<Link href={'/planner/?army=daemons&layout='+layout.id+'&twin='+twinKey+'&previous=2'}>Open revision 2</Link>}
                     {hasEarlier&&<Link href={'/planner/?army=daemons&layout='+layout.id+'&twin='+twinKey+'&previous=1'}>Open earlier saved board</Link>}</>}

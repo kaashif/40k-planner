@@ -28,80 +28,80 @@
     "https://assets.warhammer-community.com/eng_09-12_warhammer40k_event_companion-nhuujbdwr1-bkjc4crzf4.pdf"
   ],
   "opponent": "New year new WE · 2,000 · Warband + Vessels · Purge the Foe",
-  "intent": "Take and Hold vs Purge the Foe · Hammer and Anvil A · New year new WE · 2,000 points · Berzerker Warband + Vessels of Wrath.",
+  "intent": "Start Skarbrand and the led Bloodcrushers on the table. Use both flying monsters in the second wave against the full World Eaters army on Hammer and Anvil A.",
   "groups": [
     {
       "id": "G",
       "goal": "central",
-      "job": "Hold the left shoulder. Only offer contact if the second wave cannot follow.",
+      "job": "Take the central and left footprints with a 6.72″ move. Invite a supported charge and measure both scores again after combat.",
       "angle": 0,
       "setup": [
         [
-          17.6,
-          46.5
+          16.9,
+          46.19
         ]
       ]
     },
     {
       "id": "H",
       "goal": "home",
-      "job": "Hold the outside of home.",
+      "job": "Start on the home footprint with Objective Control and screen the right. Recheck the screen after every pickup.",
       "angle": 90,
       "setup": [
         [
-          39.96,
-          45.8
+          28.5,
+          53.5
         ],
         [
-          39.96,
-          47.4
+          31.17,
+          51.92
         ],
         [
-          39.96,
-          49
+          33.85,
+          51.55
         ],
         [
-          39.96,
-          50.6
+          36.6,
+          51.3
         ],
         [
-          39.96,
-          52.2
+          39.5,
+          51.3
         ]
       ]
     },
     {
       "id": "R",
       "goal": "home",
-      "job": "Hold the rear of home. Stay until the reserve threat is gone.",
-      "angle": 0,
+      "job": "Stay free for Hunters from the Warp. Lift at the end of his turn if the remaining screen holds.",
+      "angle": 90,
       "setup": [
         [
-          31.9,
-          53.4
+          14,
+          59.181
         ],
         [
-          33.5,
-          53.4
+          16.7,
+          59.181
         ],
         [
-          35.1,
-          53.4
+          19.4,
+          59.181
         ],
         [
-          36.7,
-          53.4
+          22.1,
+          59.181
         ],
         [
-          38.3,
-          53.4
+          24.8,
+          59.181
         ]
       ]
     },
     {
       "id": "T",
       "goal": "central",
-      "job": "Keep the left exit free for a countercharge. Save 1 CP for an intervention only if the landing fits.",
+      "job": "Fly into intervention range. Check whether a double charge pins the Bloodthirster. Attack Khârn’s Rhino only after clearing the centre.",
       "angle": 0,
       "setup": [
         [
@@ -113,68 +113,173 @@
     {
       "id": "B",
       "goal": "central",
-      "job": "Guard both lanes. Shadow Lord for combat. Recheck shooting before choosing.",
-      "angle": -90,
+      "job": "Use Shadow Lord for the counterattack. Commit into central Exalted Eightbound or reinforce the Bloodthirster against Angron.",
+      "angle": 30,
       "setup": [
         [
-          21,
-          54
+          19.4,
+          51.25
         ]
       ]
     },
     {
       "id": "K",
-      "reserve": "Deep Strike",
-      "job": "Denizens first if the left shoulder is clear. Check the Rhino reaction before placing riders."
+      "job": "Deploy on the board. Lift only if a full return is available. Use the pocket behind the Master of Executions if his squad stays aboard.",
+      "goal": "central",
+      "setup": [
+        [
+          29.3,
+          44.22
+        ]
+      ],
+      "angle": 30
     },
     {
       "id": "F",
       "goal": "expansion",
-      "job": "Hide and watch the expansion. Avoid triggering a useful Blood Surge.",
+      "job": "Keep the left back edge covered with the home Flesh Hounds covering the right.",
       "angle": 0,
       "setup": [
         [
-          5,
-          52.5
+          7.15,
+          54.1
         ],
         [
-          7.8,
-          52.4
+          10.33,
+          54.1
         ],
         [
-          10.2,
-          51.25
+          13.510000000000002,
+          54.1
         ]
       ]
     },
     {
       "id": "P",
       "goal": "expansion",
-      "job": "Stage behind the left ruin. Only touch expansion when the trade buys points.",
+      "job": "Reinforce the expansion in two ranks. The front four can touch it with the illustrated move.",
       "angle": 0,
-      "standoff": 30
+      "setup": [
+        [
+          0.83,
+          45.75
+        ],
+        [
+          2.21,
+          45.75
+        ],
+        [
+          3.59,
+          45.75
+        ],
+        [
+          4.97,
+          45.75
+        ],
+        [
+          6.35,
+          45.75
+        ],
+        [
+          0.83,
+          47.13
+        ],
+        [
+          2.21,
+          47.13
+        ],
+        [
+          3.59,
+          47.13
+        ],
+        [
+          4.97,
+          47.13
+        ],
+        [
+          6.35,
+          47.13
+        ]
+      ]
     },
     {
       "id": "N",
-      "goal": "home",
-      "job": "Home variant. Use the Scout block alternative before Goremongers deploy if that lane matters more.",
-      "angle": 0
+      "goal": "expansion",
+      "job": "Deploy in a horizontal line near the expansion. No Objective Control. Only apply the hit penalty when the relevant enemy is actually in Engagement Range.",
+      "angle": 0,
+      "setup": [
+        [
+          8.05,
+          43.14
+        ],
+        [
+          10.47,
+          43.14
+        ],
+        [
+          12.89,
+          43.14
+        ]
+      ]
     },
     {
       "id": "J",
-      "reserve": "Deep Strike",
-      "job": "Drop all seven wholly within 6″ of Skarbrand, over 6″ from every enemy. Remeasure after reactions."
+      "job": "Deploy all six Bloodcrushers with the Skullmaster on the right. Use the outside path. Pick up both attack units only if every arriving base fits.",
+      "goal": "central",
+      "setup": [
+        [
+          33.25,
+          43.18
+        ],
+        [
+          41.25,
+          43.18
+        ],
+        [
+          32.95,
+          45.35
+        ],
+        [
+          37.18,
+          45.35
+        ],
+        [
+          41.27,
+          45.55
+        ],
+        [
+          41.26,
+          47.94
+        ],
+        [
+          37.17,
+          43.18
+        ]
+      ],
+      "angle": 0
     }
   ],
   "branches": {
-    "Going first": "Refuse the double charge. Keep the GUO in front and leave the left exit open.",
-    "Going second": "Measure again from the parked hulls. If they commit, punish one unit and keep Skarbrand for Angron.",
-    "Round two": "Secure expansion before committing to centre.",
-    "If screened": "Drop on the home side or wait until round three."
+    "Going first": "Contest both footprints. Test the 7″ charge or a 10″ double charge by the regular Eightbound before budgeting the Bloodthirster’s intervention.",
+    "Going second": "Keep the riders on the right and lift Skarbrand only if his immediate return fits. The two normal CP allow the pickup and Denizens.",
+    "Round two": "Check for four charges. The Bloodthirster goes left, Be’lakor attacks the middle, Skarbrand returns behind the second Rhino, and the Bloodcrushers take the right flank.",
+    "If screened": "The two 4″ Advances close the illustrated central formation. Retain the riders. Kill the central pressure instead of assuming a rear landing. Use the double pickup only if the two screens separate enough.",
+    "Angron": "If he kills the Great Unclean One and remains engaged with the Bloodthirster, bring Be’lakor into him on a 3+ in the illustrated position. Recheck each casualty and consolidation."
   },
   "evidence": {
-    "title": "Master of Executions",
-    "url": "https://www.wahapedia.ru/wh40k11ed/factions/world-eaters/Master-of-Executions",
-    "note": "Native Advance reroll only on his unit."
+    "title": "Art of War 40k · Chaos Daemons vs Leagues of Votann · 5:27",
+    "url": "https://www.youtube.com/watch?v=e-1qM2K3Bkg&t=327s",
+    "note": "The film notes show one staged Bloodcrusher unit and a different led unit in reserve. Here only one mounted unit is available. Stage it for a right-side charge and reserve the option to relocate. The film used different detachments."
+  },
+  "comparison": {
+    "board": "app/planner/twin-rhinos.json",
+    "start": "table",
+    "sameEnemyResponse": [
+      "mass",
+      "auditgap",
+      "doubletag"
+    ],
+    "alternative": "opening",
+    "reason": "The old proposed formation fails at all eight positions before fighting. Seven still fail after the lead squad dies. The staged riders bypass the exclusion bubble. The third normal CP cannot pay for both Denizens and Crushing Impact after intervening and lifting."
   }
 }
