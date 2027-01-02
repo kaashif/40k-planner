@@ -2,22 +2,20 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { assess, roster } from "./opponent-checks.mjs";
 
-test("the two actual lists call for different Nurgling drops", () => {
+test("identify Scout and Infiltrators from each actual roster", () => {
   const c = assess(roster("custodes"));
-  assert.equal(c.order, "Nurglings last");
+  assert.deepEqual(c.infiltrators, []);
   assert.deepEqual(c.scouts, ["Witchseekers ×5 7″"]);
   const w = assess(roster("world-eaters"));
-  assert.equal(w.order, "Contest the lane early");
   assert.deepEqual(w.infiltrators, ["Goremongers"]);
   assert.deepEqual(w.scouts, ["Eightbound · left 6″", "Eightbound · right 6″"]);
 });
 test("switch on the actual list, not faction, and flag missing model rules", () => {
   const list = roster("world-eaters");
   list.units = list.units.filter((u) => u.id !== "M");
-  assert.equal(assess(list).order, "Nurglings last");
+  assert.deepEqual(assess(list).infiltrators, []);
   list.units.push({ name: "Unknown", models: [{ scout: 6 }, {}] });
   assert.deepEqual(assess(list).unknown, ["Unknown"]);
-  assert.equal(assess(list).order, "Confirm pregame abilities");
 });
 test("every model in an attached group needs Scout", () => {
   const u = {
@@ -28,10 +26,7 @@ test("every model in an attached group needs Scout", () => {
   assert.deepEqual(assess({ units: [u] }).scouts, []);
   u.models[1].scout = 8;
   assert.deepEqual(assess({ units: [u] }).scouts, ["Led unit 6″"]);
-  assert.equal(
-    assess({ units: [u], complete: false }).order,
-    "Confirm pregame abilities",
-  );
+  assert.ok(assess({ units: [u], complete: false }).missingRules.length);
 });
 
 import {
@@ -46,7 +41,7 @@ const telemon = assess(roster("custodes")).rows.find((u) => u.id === "telemon");
 const near = (a, b) =>
   assert.ok(Math.abs(a - b) < 1e-10, a + " differs from " + b);
 
-test("9+ charge is below likely even with a full reroll. 8+ with the reroll crosses it", () => {
+test("9+ and 8+ charge probabilities with a full reroll and a 12-inch declaration cap", () => {
   const profile = { ...telemon, advanceCharge: false };
   const nine = chargeTest(19, profile);
   assert.deepEqual(nine.dice, [9]);

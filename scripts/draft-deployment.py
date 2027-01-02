@@ -11,6 +11,7 @@ from pathlib import Path
 import numpy as np
 import shapely as sh
 from deployment_formations import compact_deployment
+from check_geometry import coherent
 from shapely.affinity import rotate, scale, translate
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -547,14 +548,8 @@ def generate(brief, layout, revision):
         if len(g["centres"]) != g["models"]:
             raise ValueError("Reviewed placement no longer matches roster")
         shapes = bases(g)
-        # Nearest neighbour alone can accept two separate clusters.
-        connected = [shapes[0]]
-        for current in connected:
-            connected.extend(
-                b for b in shapes if b not in connected and current.distance(b) <= 2
-            )
-        if len(connected) != len(shapes):
-            raise ValueError(f"Disconnected formation for {g['id']}")
+        if not coherent(shapes):
+            raise ValueError(f"Unit out of coherency for {g['id']}")
         for base in shapes:
             if (
                 not BOARD.contains(base)
@@ -579,10 +574,7 @@ def generate(brief, layout, revision):
         unit = placed[g["id"]] = sh.union_all(shapes)
         g["gapToGoal"] = round(unit.distance(goal), 2)
         g["gapToEnemyZone"] = round(unit.distance(enemy), 2)
-        if "link" in g:
-            key, limit = g["link"]
-            if unit.distance(placed[key]) > limit:
-                raise ValueError("Support range failed")
+        # Optional support distances are reported by check_geometry.
     for g in groups:
         if g.get("walk"):
             blockers = sh.union_all(

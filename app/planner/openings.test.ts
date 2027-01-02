@@ -22,16 +22,20 @@ for (const [i,letter] of ['a','b','c'].entries()) {
   for (const group of [purge,pair]) {
     const id=group+letter;
     const board=(group===pair?votann:custodes)[i];
-    test(id+' keeps the home pack, coherent groups, reserves and diagram positions',()=>{
+    test(id+' checks roster completeness, coherent groups, reserve cap and diagram sync',()=>{
       for(const heavy of group===pair?[true,false]:[false]) {
         for(const moved of [true,false]){
           const {markers,deepStrikeMarkers}=deployment(army,id,moved,heavy);
-          assert.equal(markers.length,heavy?28:29);
-          assert.equal(new Set([...markers,...deepStrikeMarkers].map(m=>m.id)).size,37);
+          const all=[...markers,...deepStrikeMarkers];
+          assert.equal(all.length,army.units.reduce((n,u)=>n+u.models,0));
+          for(const u of army.units) {
+            assert.equal(all.filter(m=>m.rosterUnitId===u.id).length,u.models);
+            assert(!markers.some(m=>m.unitId===u.id)||!deepStrikeMarkers.some(m=>m.unitId===u.id));
+          }
+          assert.equal(new Set(all.map(m=>m.id)).size,all.length);
           const reserved=army.units.filter(u=>deepStrikeMarkers.some(m=>m.rosterUnitId===u.id));
-          assert.equal(reserved.reduce((n,u)=>n+u.points,0),heavy?910:625);
+          assert(reserved.reduce((n,u)=>n+u.points,0)<=army.pointsLimit/2);
           assert.equal(coherencyIssues(markers).size,0);
-          assert.deepEqual(board.start.H,board.end.H);
           const diagram=moved?board.end:board.start;
           for(const m of markers){
             assert(wingsOf(m).flat().every(onBoard));

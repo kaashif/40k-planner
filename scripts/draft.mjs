@@ -142,9 +142,11 @@ if (
 writeFileSync(join(out, "planner.json"), JSON.stringify(plan, null, 2) + "\n");
 const report = check(file, join(out, "planner.json"), scoutX);
 writeFileSync(join(out, "checks.json"), JSON.stringify(report, null, 2) + "\n");
-if (report.errors.length) throw Error(report.errors.join("\n"));
+if (report.errors.length || report.routeErrors.length)
+  throw Error([...report.errors, ...report.routeErrors].join("\n"));
 draft.audit = {
   status: report.status,
+  routeErrors: report.routeErrors,
   threshold: report.threshold,
   pending: report.rulesPending,
   scoutLimit: report.measurements.scoutForwardLimit,
@@ -172,6 +174,7 @@ writeFileSync(
     brief.assessment ? checklist(brief.assessment) : "# Opponent unconfirmed",
     "## Deployment checks · " + report.status,
     ...report.rulesPending.map((s) => "- " + s),
+    ...report.routeErrors.map((s) => "- ROUTE " + s),
     ...report.warnings.map((s) => "- " + s),
     "",
     "## Turn-one charge reach",

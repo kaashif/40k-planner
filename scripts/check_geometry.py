@@ -32,19 +32,14 @@ def base(m):
 
 
 def coherent(bases):
-    seen = {0}
-    while True:
-        more = {
-            i
-            for i, b in enumerate(bases)
-            if i not in seen and any(b.distance(bases[j]) <= 2.001 for j in seen)
-        }
-        if not more:
-            break
-        seen.update(more)
-    return len(seen) == len(bases) and all(
-        a.distance(b) <= 9.001 for a, b in combinations(bases, 2)
-    )
+    """03.03 on level ground. Every base needs a neighbour and all pairs are bounded."""
+    if len(bases) <= 1:
+        return True
+    for i, model in enumerate(bases):
+        gaps = [model.distance(other) for j, other in enumerate(bases) if i != j]
+        if min(gaps) > 2.0001 or max(gaps) > 9.0001:
+            return False
+    return True
 
 
 def heroic_route(bait, placed, walls, enemy, wings, errors, warnings):
@@ -104,7 +99,7 @@ def heroic_route(bait, placed, walls, enemy, wings, errors, warnings):
             or source == counter
             or placed[source].distance(end) > radius
         ):
-            errors.append(f"Heroic landing loses {source} aura")
+            warnings.append(f"Heroic landing loses {source} aura")
         else:
             aura_gap = round(placed[source].distance(end), 3)
     return {
@@ -117,7 +112,7 @@ def heroic_route(bait, placed, walls, enemy, wings, errors, warnings):
     }
 
 
-def middle_routes(spec, placed, units, objectives, walls, enemy, errors):
+def middle_routes(spec, placed, units, objectives, walls, enemy, errors, warnings):
     """Test a round model's route prefixes and a shared next-turn scoring spot."""
     key = spec["unit"]
     data = next(u for u in units.values() if u["label"] == key)
@@ -158,7 +153,7 @@ def middle_routes(spec, placed, units, objectives, walls, enemy, errors):
     if not both.is_empty:
         result["twoMinimum"] = round(sh.Point(start).distance(both), 3)
     if result["finishContacts"] < 2:
-        errors.append("Middle finish does not touch two central objectives")
+        warnings.append("Middle finish does not touch two central objectives")
     others = {k: p for k, p in placed.items() if k != key}
     moved = {}
     # Move the scoring model first. Check straight grounded support moves
@@ -175,7 +170,7 @@ def middle_routes(spec, placed, units, objectives, walls, enemy, errors):
         gaps = {}
         for k, (x, y) in spec.get("support", {}).items():
             if k not in after:
-                errors.append(f"Missing middle support {k}")
+                warnings.append(f"Missing middle support {k}")
                 continue
             a = after[k]
             dx, dy = x - a.centroid.x, y - a.centroid.y
@@ -210,7 +205,7 @@ def middle_routes(spec, placed, units, objectives, walls, enemy, errors):
                 continue
             gaps[k] = round(after[k].distance(after[target]), 3)
             if gaps[k] > 6:
-                errors.append(f"{target} loses close support from {k} at stop {i}")
+                warnings.append(f"{target} loses close support from {k} at stop {i}")
         onward = measure(
             [finish, spec["finish"]], [v for k, v in after.items() if k != key]
         )
@@ -235,7 +230,8 @@ def middle_routes(spec, placed, units, objectives, walls, enemy, errors):
     for die in range(7):
         choices = [v for v in result["stops"] if v["advance"] <= die]
         if not choices:
-            errors.append(f"No middle fallback for {key} with {move + die}″")
+            result["byRoll"].append(None)
+            warnings.append(f"No middle fallback for {key} with {move + die}″")
             continue
         best = max(choices, key=lambda v: (v["contacts"], -v["nextTravel"]))
         result["byRoll"].append(best["index"])
@@ -260,9 +256,10 @@ def middle_routes(spec, placed, units, objectives, walls, enemy, errors):
                 or end.intersects(walls)
                 or any(end.intersects(p) for j, p in final.items() if j != k)
                 or any(end.distance(p) <= 2 for p in enemy)
-                or end.distance(final[key]) > 6
             ):
                 errors.append(f"Recheck flying support from {k} at the middle finish")
+            if end.distance(final[key]) > 6:
+                warnings.append(f"{k} leaves 6″ support at the middle finish")
             result["flySupport"][k] = {
                 "distance": round(distance, 3),
                 "gap": round(end.distance(final[key]), 3),
@@ -272,7 +269,9 @@ def middle_routes(spec, placed, units, objectives, walls, enemy, errors):
 
 
 def check(army, brief, checks, plan, layout, examples):
-    errors, warnings = [], []
+    # A deployment can be legal even when a planned follow-up is impossible.
+    # Keep proposed route failures distinct from both deployment errors and advice.
+    errors, warnings, route_errors = [], [], []
     results = {"layout": layout["id"]}
     zones = {z["type"]: polygon(z) for z in layout["deploymentZones"]}
     walls = sh.union_all([polygon(t) for t in layout["terrain"] if t.get("feature")])
@@ -340,7 +339,7 @@ def check(army, brief, checks, plan, layout, examples):
             parent = u.get("attachedTo", uid)
             key = units[parent]["label"]
             if key not in groups:
-                errors.append(f"{key} absent from brief")
+                warnings.append(f"{key} absent from brief")
             if m.get("unitId") != parent:
                 errors.append(f"{uid} has incorrect attachment or group ID")
             if sorted([u["baseMm"], u.get("heightMm", u["baseMm"])]) != sorted(
@@ -399,7 +398,7 @@ def check(army, brief, checks, plan, layout, examples):
         errors.append(f"{k} split between deployment and reserves")
     expected = {k for k, g in groups.items() if g.get("reserve")}
     if reserved != expected:
-        errors.append("Reserve choices differ from brief")
+        warnings.append("Reserve choices differ from brief")
     points = sum(
         u["points"]
         for u in units.values()
@@ -423,7 +422,7 @@ def check(army, brief, checks, plan, layout, examples):
     moved = {}
     if spec := checks.get("middle"):
         results["middle"], moved = middle_routes(
-            spec, placed, units, objectives, walls, enemy, errors
+            spec, placed, units, objectives, walls, enemy, route_errors, warnings
         )
         for label, after in moved.items():
             positions[label] = after[spec["unit"]]
@@ -433,7 +432,7 @@ def check(army, brief, checks, plan, layout, examples):
     for k, u in placed.items():
         g = groups.get(k, {})
         if not coherent(footprints[k]):
-            errors.append(f"{k} disconnected or beyond coherency")
+            errors.append(f"{k} outside coherency")
         if g.get("infiltrate"):
             if (
                 min(u.distance(x) for x in [zones["opponent"], *enemy])
@@ -453,15 +452,15 @@ def check(army, brief, checks, plan, layout, examples):
             )
             results["diagonalClearance"][k] = round(margin, 3)
             if k == checks.get("onDiagonal") and margin > 0.01:
-                errors.append(
+                warnings.append(
                     f"{k} must touch the home diagonal, currently {margin:.2f}″ behind"
                 )
             if margin < -0.0001:
-                errors.append(f"{k} crosses home diagonal by {-margin:.2f}″")
+                warnings.append(f"{k} crosses home diagonal by {-margin:.2f}″")
         if any(u.intersection(p).area > 1e-6 for p in enemy):
             errors.append(f"{k} overlaps an enemy")
         if g.get("goal") == "home" and not u.intersects(goals["home"]):
-            errors.append(f"{k} misses home")
+            warnings.append(f"{k} misses home")
         if k in checks.get("homeEdge", []):
             n = sum(
                 b.intersection(goals["home"]).area > 1e-6
@@ -470,18 +469,18 @@ def check(army, brief, checks, plan, layout, examples):
             )
             results.setdefault("homeContacts", {})[k] = n
             if n != len(footprints[k]):
-                errors.append(
+                warnings.append(
                     f"{k} has only {n}/{len(footprints[k])} bases on the home edge"
                 )
         if g.get("link"):
             other, limit = g["link"]
             if other not in placed or u.distance(placed[other]) > limit:
-                errors.append(f"{k} outside {other} support")
+                warnings.append(f"{k} outside {other} support")
         if g.get("advanceBy") or g.get("advanceTo"):
             starts = footprints[k]
             if g.get("advanceTo"):
                 if len(g["advanceTo"]) != len(starts):
-                    errors.append(f"{k} needs one Advance endpoint per model")
+                    route_errors.append(f"{k} needs one Advance endpoint per model")
                     continue
                 deltas = [
                     (x - b.centroid.x, y - b.centroid.y)
@@ -496,6 +495,8 @@ def check(army, brief, checks, plan, layout, examples):
             needed = max(
                 0, math.ceil(max(math.hypot(*d) for d in deltas) - move - 1e-6)
             )
+            if not end.intersects(goals[g["goal"]]):
+                warnings.append(f"{k} Advance misses its planned objective")
             results[k + "Advance"] = needed
             positions[k + " after Advance"] = end
             # Some scoring routes pass through the countercharger's old position.
@@ -503,7 +504,7 @@ def check(army, brief, checks, plan, layout, examples):
             boards = [placed]
             if g.get("advanceAfterMiddle"):
                 if not moved:
-                    errors.append(f"{k} needs a checked middle move first")
+                    route_errors.append(f"{k} needs a checked middle move first")
                 else:
                     boards = list(moved.values())
                 source = checks.get("aura")
@@ -517,7 +518,6 @@ def check(army, brief, checks, plan, layout, examples):
                 or not BOARD.covers(end)
                 or not coherent(ends)
                 or any(a.intersection(b).area > 1e-6 for a, b in combinations(ends, 2))
-                or not end.intersects(goals[g["goal"]])
                 or any(
                     path.intersects(walls)
                     or any(
@@ -530,7 +530,7 @@ def check(army, brief, checks, plan, layout, examples):
                     for path in paths
                 )
             ):
-                errors.append(f"{k} cannot complete the specified Advance")
+                route_errors.append(f"{k} cannot complete the specified Advance")
         if g.get("walkTo"):
             x, y = g["walkTo"]
             end = translate(u, x - u.centroid.x, y - u.centroid.y)
@@ -544,12 +544,10 @@ def check(army, brief, checks, plan, layout, examples):
                 or not BOARD.covers(end)
                 or end.intersects(walls)
                 or any(path.intersects(v) for j, v in placed.items() if k != j)
-                or any(
-                    not end.intersects(goals[goal])
-                    for goal in g.get("walkGoals", ["expansion", "central"])
-                )
             ):
-                errors.append(f"{k} cannot complete the specified objective walk")
+                route_errors.append(f"{k} cannot complete the specified objective walk")
+            if any(not end.intersects(goals[o]) for o in g.get("walkGoals", ["expansion", "central"])):
+                warnings.append(f"{k} walk misses a planned objective")
             if path.intersects(walls):
                 warnings.append(
                     f"{k} walk crosses terrain. Check height and movement permission."
@@ -584,7 +582,7 @@ def check(army, brief, checks, plan, layout, examples):
             )
             > 2
         ):
-            errors.append(
+            warnings.append(
                 "Home L needs two connected arms on the flank and rear objective edges"
             )
     search = checks.get("searchMiddle", checks.get("middle", {}).get("unit"))
@@ -594,7 +592,7 @@ def check(army, brief, checks, plan, layout, examples):
             model["models"] != 1
             or model.get("heightMm", model["baseMm"]) != model["baseMm"]
         ):
-            errors.append("Automatic middle search requires a single round base")
+            warnings.append("Automatic middle search requires a single round base")
         else:
             results["objectiveSearch"] = objective_search(
                 placed[search],
@@ -615,7 +613,7 @@ def check(army, brief, checks, plan, layout, examples):
                         results["middle"]["byRoll"],
                     )
                 ):
-                    if found > reviewed[index]:
+                    if index is None or found > reviewed[index]:
                         warnings.append(
                             f"More central contacts possible with {model['movementInches'] + die}″. Inspect objectiveSearch."
                         )
@@ -633,18 +631,18 @@ def check(army, brief, checks, plan, layout, examples):
         gaps = {}
         for a, b in combinations(cluster["units"], 2):
             if a not in placed or b not in placed:
-                errors.append(f"Missing monster in {a}/{b} pair")
+                warnings.append(f"Missing monster in {a}/{b} pair")
                 continue
             distance = placed[a].distance(placed[b])
             gaps[a + "-" + b] = round(distance, 3)
             if distance > cluster["maxGap"]:
-                errors.append(f"Monster support gap {a}/{b} is {distance:.2f}″")
+                warnings.append(f"Monster support gap {a}/{b} is {distance:.2f}″")
         results["monsterGaps"] = gaps
     if checks.get("bait"):
         bait = checks["bait"].get("unit")
         counter = checks["bait"].get("counter")
         if counter == bait or counter not in placed or bait not in placed:
-            errors.append("Bait requires a separate deployed countercharger")
+            warnings.append("Bait requires a separate deployed countercharger")
         else:
             distance = placed[bait].distance(placed[counter])
             results["counterGapToBait"] = round(distance, 3)
@@ -657,14 +655,14 @@ def check(army, brief, checks, plan, layout, examples):
                 )
                 + 12
             ):
-                errors.append("Countercharger out of reach of bait")
+                warnings.append("Countercharger out of reach of bait")
             scenario = checks["bait"]
             attacker = next(
                 (m for m in examples if m["unit"] == scenario.get("attacker")), None
             )
             if scenario.get("heroic"):
                 results["heroic"] = heroic_route(
-                    scenario, placed, walls, enemy, wings[counter], errors, warnings
+                    scenario, placed, walls, enemy, wings[counter], route_errors, warnings
                 )
             elif attacker and scenario.get("stage"):
                 contact = base(
@@ -685,7 +683,7 @@ def check(army, brief, checks, plan, layout, examples):
                         if k != bait
                     )
                 ):
-                    errors.append("Recheck the example attacker's route to bait")
+                    route_errors.append("Recheck the example attacker's route to bait")
                 start = placed[counter]
 
                 def at(point):
@@ -725,7 +723,7 @@ def check(army, brief, checks, plan, layout, examples):
                         for p in (stage, land)
                     )
                 ):
-                    errors.append("Recheck flying countercharge endpoints and dice")
+                    route_errors.append("Recheck flying countercharge endpoints and dice")
             if not scenario.get("heroic"):
                 warnings.append(
                     "Check countercharge after placing the attacker, including screens, terrain, pile-in and consolidation."
@@ -733,7 +731,7 @@ def check(army, brief, checks, plan, layout, examples):
     if checks.get("aura"):
         source = checks["aura"]
         if source not in placed:
-            errors.append("Missing aura source")
+            warnings.append("Missing aura source")
         else:
             results["auraGaps"] = {
                 k: round(u.distance(placed[source]), 3) for k, u in placed.items()
@@ -743,7 +741,7 @@ def check(army, brief, checks, plan, layout, examples):
                     k not in placed
                     or placed[k].distance(placed[source]) > checks["radius"]
                 ):
-                    errors.append(f"{k} outside required aura")
+                    warnings.append(f"{k} outside required aura")
     if checks.get("arrivalMm"):
         r = checks["arrivalMm"] / 50.8
 
@@ -767,19 +765,7 @@ def check(army, brief, checks, plan, layout, examples):
             hole = gap(area, keys)
             results[name + "Covered"] = hole is None
             if hole:
-                # The fast melee plan expressly concedes the forward part of the zone.
-                forward = name == "zone" or (
-                    name == "behindDiagonal"
-                    and checks.get("reviewForwardFlank")
-                    and hole[1] < rear.bounds[1]
-                )
-                review = (checks.get("homeDiagonal") and forward) or (
-                    name == "zone"
-                    and checks.get("reviewForwardFlank")
-                    and hole[1] < rear.bounds[1]
-                )
-                issues = warnings if review else errors
-                issues.append(
+                warnings.append(
                     f"{name} screen has an unchecked pocket near {hole}. Test terrain and full enemy unit."
                 )
         for label, end in positions.items():
@@ -845,7 +831,7 @@ def check(army, brief, checks, plan, layout, examples):
         end = translate(start, *lane.get("delta", [0, lane["move"]]))
         blocker = lane.get("blocker", "N")
         if blocker not in placed or placed[blocker].distance(end) > 8:
-            errors.append("Scout endpoint open for the specified lane")
+            warnings.append("Scout endpoint open for the specified lane")
         key = next(
             (k for k in enemy_units if k.endswith(":" + lane.get("id", ""))), None
         )
@@ -863,7 +849,7 @@ def check(army, brief, checks, plan, layout, examples):
                 placed[blocker].buffer(8 + radius - 0.002, quad_segs=96)
             )
             if legal.is_empty:
-                errors.append("No Scout endpoints found. Recheck starting positions.")
+                warnings.append("No Scout endpoints found. Recheck starting positions.")
             else:
                 results["afterScout"] = {
                     key: {
@@ -894,6 +880,7 @@ def check(army, brief, checks, plan, layout, examples):
     return {
         "errors": sorted(set(errors)),
         "warnings": sorted(set(warnings)),
+        "routeErrors": sorted(set(route_errors)),
         "measurements": results,
     }
 

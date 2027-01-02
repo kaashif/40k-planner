@@ -143,7 +143,7 @@ export function check(briefPath, planPath, scoutX) {
     metrics.dropOrder = assessment.order;
     if (
       assessment.unknown.length ||
-      assessment.order === "Confirm pregame abilities"
+      assessment.missingRules.includes("Confirm full roster and list ID")
     )
       report.rulesPending.push(
         "Incomplete pregame information. " + assessment.unknown.join(", "),
@@ -209,6 +209,7 @@ export function check(briefPath, planPath, scoutX) {
       report.warnings.push("Likely charge · " + describeThreat(t));
     }
   }
+  report.routes = report.routeErrors.length ? "failed" : "no errors reported";
   report.status = report.errors.length
     ? "failed"
     : report.rulesPending.length
@@ -251,13 +252,14 @@ if (
       );
     for (const t of report.threats) console.log(describeThreat(t));
     for (const x of report.rulesPending) console.log("RULES PENDING", x);
+    for (const e of report.routeErrors ?? []) console.log("ROUTE", e);
     for (const w of report.warnings) console.log("REVIEW", w);
     for (const e of report.errors) console.error("FAIL", e);
     console.log(report.status, "·", report.warnings.length, "review items");
   }
   if (
     report.errors.length ||
-    (process.argv.includes("--strict") && report.rulesPending.length)
+    (process.argv.includes("--strict") && (report.rulesPending.length || report.routeErrors?.length))
   )
     process.exitCode = 1;
 }

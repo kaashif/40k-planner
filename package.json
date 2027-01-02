@@ -14,6 +14,7 @@
     "layouts:download": "uv run --with pillow --with reportlab python scripts/sync_gdm_layouts.py",
     "layouts:masks": "uv run --with pillow python scripts/generate_terrain_masks.py",
     "layouts:sync": "npm run layouts:download && npm run layouts:masks",
+    "test:legality": "uv run scripts/test-twin-legality.py",
     "test:cli": "node --test cli/*.test.mjs"
   },
   "dependencies": {
