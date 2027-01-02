@@ -407,9 +407,11 @@
 </style><details id="nmath" open><summary>Nurglings · how many survive?</summary>
 <p><b>Use the 6+ tag as the default.</b> Start at home. Keep them until his turn ends. If unengaged, lift with Realm of Chaos for 1 CP, bring them back <em>first</em> in your second Movement at (30, 38.7), then K and J. No Denizens on N. Charge the actual passengers after the killing impact. If the Rhino survives both charges, N cannot count on the later exit. Keep them out unless a charge into a live target is useful.</p>
 <p>Only the led regular Eightbound and solo Invocatus Scout 6″. The two led Exalted groups lack unit Scout. Goremongers infiltrate and can react D6″. I would give up the early N block unless one of those two Scout moves threatens a decisive first charge.</p>
-<p>At selection the attacking unit must be within 2″ horizontally and 5″ vertically of N. Then the penalty lasts the phase against all your units. Count contacts after pile-ins and casualties. Losing those contacts before selection can cost the debuff. Put N alongside the flank that will remain occupied. A model waiting for Total Carnage can stay in contact. Do not assume an extra selection for every individual death attack. If he charges you instead, N can use Heroic Intervention at his Charge end. Leap to Defend costs 1 CP into a charger within 12″ and the roll. Into the Fray adds 1 CP, caps the roll at 6″ and opens other targets within 6″. Recheck space and avoid giving him a free kill.</p>
+<p><b>Check contact when he selects the unit to fight.</b> He must be within 2″ horizontally and 5″ vertically of N at that instant. His own pile-in comes too late to trigger it. The −1 then lasts for that phase against all your units, even if N die. Count attackers after he piles in. Keep two contacts if possible so he cannot break the link by pulling one casualty.</p>
+<p><b>Total Carnage</b> gives each eligible melee casualty a 4+ to stay and fight with its unit. Those models still count for contact. If the only two models in contact are killed in melee, there is a 75% chance one or both remain for selection. With just one contact it is 50%. Charge mortals bypass this. See <a href="https://www.wahapedia.ru/wh40k11ed/the-rules/core-rules/">05.04.05</a> and <a href="https://www.wahapedia.ru/wh40k11ed/factions/world-eaters/">Blessings of Khorne</a>. If he charges you instead, N can use Heroic Intervention at his Charge end. Leap to Defend costs 1 CP into a charger within 12″ and the roll. Into the Fray adds 1 CP, caps the roll at 6″ and opens other targets within 6″. Recheck space and avoid giving him a free kill.</p>
 <div class="fields">
-<label>Berzerkers swinging <select id="nz"></select></label>
+<label>Berzerkers in reach <select id="nz"></select></label>
+<label>Of those, killed in melee <select id="ndead"></select></label>
 <label>Eightbound swinging <select id="ne"></select></label>
 <label>N bases left <select id="nb"></select></label></div>
 <div class="toggles">
@@ -420,9 +422,9 @@
 <label><input type="checkbox" id="np"> Possessed Lord</label>
 <label><input type="checkbox" checked id="nr"> Angron uses Driven</label>
 </div>
-<p id="nexample"></p>
+<p id="nexample"></p><p><b>Worked return.</b> Five Berzerkers can reach N. You kill three in melee, leaving two in contact at selection. With a living Glaive Master also swinging, three fresh T3 bases and no other buffs, at least one N base survives 67.3% of the time after averaging the three Total Carnage rolls. If those same three die to charge mortals, survival rises to 85.6%.</p>
 <table><thead><tr><th>Attackers</th><th>No −1</th><th>With −1</th><th>Bases left</th></tr></thead><tbody id="nlive"></tbody></table>
-<p>Chance at least one N base survives this one enemy activation. Last column gives mean survivors with Mischief Makers. Each base starts fresh with 4W and 5++. One attack cannot spill to the next base. Set the number actually swinging into N, excluding the leader. The first row has no leader. The next two include the named leader’s full swings. A Slaughterbound is included in each Eightbound row.</p>
+<p>Chance at least one N base survives this one enemy activation. Last column gives mean survivors with Mischief Makers. Each base starts fresh with 4W and 5++. One attack cannot spill to the next base. Count ordinary Berzerkers that could attack N if still present, excluding the leader. For the first three rows, mark how many were killed by melee before fighting. The table averages their individual 4+ rolls. If you know the dice results, select the actual number swinging and set killed to zero. Exclude shooting, impact and exit casualties entirely. The first row has no leader. The next two assume a living attached leader also swings. Each column holds the contact condition fixed. If every contact might die, recheck the actual 4+ results before using the −1 column. An enemy who starts outside 2″ can sometimes pile into N with no penalty. Use the no-leader row if he cannot swing and gives no buffs. A Slaughterbound is included in each Eightbound row.</p>
 <p>Bodyguards first in the calculation, then leader. Warband +1 A included. Khârn rerolls hit and wound ones, the axe has Devastating Wounds but no rerolls into non-Character N. Eightbound get their own +1 to hit. Exalted get no extra damage into Swarms. Driven affects Angron’s rows only. No movement mortals, shooting, extra strats, extra blessings beyond the toggle or outside support. Set one remaining base to model the Beacons wound bonus below half strength. Reduce the model count for a partial return. The table is not the chance to survive an entire turn.</p>
 </details>
 <details id="profiles" open><summary>Strike or sweep · every World Eaters target</summary>
@@ -1334,7 +1336,7 @@ html+='<ellipse transform="rotate('+(m.angle||0)+' '+x+' '+y+')" cx="'+x+'" cy="
 let landing=$('ang').checked&&$('ang').parentElement.style.display!=='none';
 if(landing){html+='<circle cx="29.2" cy="37.5" r="1.969" stroke="#a02c49" stroke-width=".2" fill="#cc2744" fill-opacity=".28"/>'+txt(29.2,37.8,'A');line(29.2,37.5,33,47.685)}
 overlay.innerHTML=html;
-document.querySelector('figcaption').textContent=landing?'A = potential Angron drop at (29.2, 37.5) before our arrivals. Test again after casualties.':nsquad?'Gold circles extend 2″ from N. Check enemy contact at selection, after pile-ins and casualty removal.':focus?'Hammer and Anvil A · '+(zoom?'Midfield detail':'Full table')+' · Green = K, riders J1–6 and Skullmaster L. Red = World Eaters.':'Blue = Daemons · Green = arrivals · Red = World Eaters · Gold = scoring terrain';
+document.querySelector('figcaption').textContent=landing?'A = potential Angron drop at (29.2, 37.5) before our arrivals. Test again after casualties.':nsquad?'Gold circles extend 2″ from N. Check contact at selection, before his pile-in. Count his swings after he piles in.':focus?'Hammer and Anvil A · '+(zoom?'Midfield detail':'Full table')+' · Green = K, riders J1–6 and Skullmaster L. Red = World Eaters.':'Blue = Daemons · Green = arrivals · Red = World Eaters · Gold = scoring terrain';
 }
 const group={deploy:'Deployment',first:'First two turns',denizens:'Denizens · force the choice',nadvance:'Nurglings · −1 to hit',deny:'Counterplay · enemy T2',turn2:'Wide attack · avoid the trigger'};
 let strip;
@@ -1463,12 +1465,19 @@ function combatMath(){
    ['Jakhals',[unit(8,4,4,3,1),unit(1,4,5,4,2),unit(1,3,4,4,2)]],
    ['Rhino',[unit(1,7,3,6,1)]]
   ];
-  return squads.map(([name,attacks,own])=>{
+  return squads.map(([name,attacks,own],row)=>{
    let values=[false,true].map(debuff=>{
     let dist=null;
-    for(let w of attacks){
+    for(let [index,w] of attacks.entries()){
      let hit=Number(!!own||!!opt.beacon)-Number(debuff);
-     dist=resolve(v,w,{ones:w.rr,rw1:w.rr,lethal:opt.lethal,below:v.count===1&&(own||opt.beacon),hit},dist)
+     const mods={ones:w.rr,rw1:w.rr,lethal:opt.lethal,below:v.count===1&&(own||opt.beacon),hit};
+     // A successful Total Carnage roll retains a whole model, with all five attacks.
+     const dead=row<3&&index===0?Math.min(n,opt.dead||0):0;
+     dist=resolve(v,{...w,a:w.a-5*dead},mods,dist);
+     for(let j=0;j<dead;j++){
+       const retained=resolve(v,{...w,a:5},mods,dist);
+       dist=dist.map((p,i)=>(p+retained[i])/2);
+     }
     }
     return {live:1-dist.at(-1),bases:v.count-result(v,dist).kills,untouched:dist[0],lost:result(v,dist).lost}
    });
@@ -1483,15 +1492,21 @@ function combatMath(){
 }
 function battleTables(){
  const $=id=>document.getElementById(id),math=combatMath(),checked=n=>$(n).checked,num=n=>Number($(n).value);
- for(let [key,low,top,val] of [['nz',0,10,2],['ne',0,3,3],['nb',1,3,3],['remaining',1,10,10]]){
+ for(let [key,low,top,val] of [['nz',0,10,2],['ndead',0,10,0],['ne',0,3,3],['nb',1,3,3],['remaining',1,10,10]]){
   for(let i=low;i<=top;i++)$(key).add(new Option(i,i));$(key).value=val
  }
  const pct=x=>x<1e-12?'0%':x<.0001?'&lt;0.01%':x>=1-1e-12?'100%':x>.9995?'&gt;99.9%':(x*100).toFixed(x<.01?2:1)+'%';
  const duel=(a,b,fmt)=>[a,b].map(x=>Math.abs(a-b)>1e-9&&x===Math.max(a,b)?'<b>'+fmt(x)+'</b>':fmt(x)).join(' / ');
  function update(){
   let opt={aura:checked('na'),charging:checked('nc'),lethal:checked('nl'),beacon:checked('nx'),burst:checked('np'),driven:checked('nr'),z:num('nz'),e:num('ne'),bases:num('nb')};
+  const dead=$('ndead');
+  dead.value=Math.min(opt.z,num('ndead'));
+  for(const o of dead.options)o.disabled=Number(o.value)>opt.z;
+  opt.dead=num('ndead');
   let ns=math.nurglings(opt);
-  $('nexample').innerHTML='<b>'+opt.z+' Berzerkers into '+opt.bases+' N bases.</b> With −1 to hit, survival is '+pct(ns[0].values[1].live)+' without a leader, '+pct(ns[1].values[1].live)+' with Glaive MoE, or '+pct(ns[2].values[1].live)+' with Khârn.';
+  const description=opt.dead?' in reach, '+opt.dead+' rolling 4+ to fight':'';
+
+  $('nexample').innerHTML='<b>'+opt.z+' Berzerkers'+description+' into '+opt.bases+' N bases.</b> With −1 to hit, survival is '+pct(ns[0].values[1].live)+' without a leader, '+pct(ns[1].values[1].live)+' with Glaive MoE, or '+pct(ns[2].values[1].live)+' with Khârn.';
   $('nlive').innerHTML=ns.map(({name,values:[x,y]})=>'<tr><td>'+name+'</td><td>'+pct(x.live)+'</td><td><b>'+pct(y.live)+'</b></td><td>'+y.bases.toFixed(2)+'</td></tr>').join('');
   $('angmath').innerHTML=math.angron(opt).map(({name,values})=>'<tr><td>'+name+'</td>'+values.map(([a,b])=>'<td>'+duel(a.kill,b.kill,pct)+'</td>').join('')+'</tr>').join('');
   let key=$('fighter').value,metric=$('measure').value;
