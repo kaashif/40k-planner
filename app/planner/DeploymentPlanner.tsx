@@ -131,12 +131,16 @@ export default function DeploymentPlanner() {
   const twinMap = armyId==='daemons' && layout.id===twinBoards.deploy.layoutId;
   const twinKey = twinMap ? Object.keys(twinBoards).find(k=>k===searchParams.get('twin')) as keyof typeof twinBoards | undefined : undefined;
   const twin = useMemo(()=>twinKey ? validatePlan(twinBoards[twinKey]) : undefined,[twinKey]);
-  const previousTwin = !!twinKey && ['1','2'].includes(searchParams.get('previous') ?? '');
+  const previousTwin = !!twinKey && ['1','2','3'].includes(searchParams.get('previous') ?? '');
   const earlierKey = twinKey ? `deployment-planner:v3:daemons:${layout.id}:twin:${twinKey}` : '';
   const priorKey = earlierKey.replace(':twin:', ':twin-v2:');
   const [hasPrior, setHasPrior] = useState(false);
+  const [hasThird, setHasThird] = useState(false);
   const [hasEarlier, setHasEarlier] = useState(false);
-  const twinStorage = previousTwin ? (searchParams.get('previous')==='2' ? priorKey : earlierKey) : earlierKey.replace(':twin:', ':twin-v3:');
+  const thirdKey = earlierKey.replace(':twin:', ':twin-v3:');
+  const twinStorage = previousTwin
+    ? [earlierKey, priorKey, thirdKey][Number(searchParams.get('previous')) - 1]
+    : earlierKey.replace(':twin:', ':twin-v4:');
   const storageKey = twinKey ? twinStorage : study ? openingKey(layout.id,reserveGuo) : armyId === 'necrons' ? `deployment-planner:v2:${layout.id}` : `deployment-planner:v3:${armyId}:${layout.id}`;
   const page = String(layout.pdfPage).padStart(2, '0');
   const art = study ? mapPage(layout.id,page) : page;
@@ -286,6 +290,7 @@ export default function DeploymentPlanner() {
     try {
       setHasEarlier(!!earlierKey && !!(localStorage.getItem(earlierKey) || localStorage.getItem(earlierKey + ':backup')));
       setHasPrior(!!priorKey && !!(localStorage.getItem(priorKey) || localStorage.getItem(priorKey + ':backup')));
+      setHasThird(!!thirdKey && !!(localStorage.getItem(thirdKey) || localStorage.getItem(thirdKey + ':backup')));
       const primary = localStorage.getItem(storageKey);
       const backup = localStorage.getItem(`${storageKey}:backup`);
       let data: SavedPlanner | null = null;
@@ -356,7 +361,7 @@ export default function DeploymentPlanner() {
       return;
     }
     setRestoredLayout(storageKey);
-  }, [armyData, armyId, storageKey, layout.id, study, reserveGuo, opponentName,twin,earlierKey,priorKey]);
+  }, [armyData, armyId, storageKey, layout.id, study, reserveGuo, opponentName,twin,earlierKey,priorKey,thirdKey]);
 
   useEffect(() => {
     if (restoredLayout !== storageKey) return;
@@ -794,7 +799,8 @@ export default function DeploymentPlanner() {
                 <small>{previousTwin ? 'Earlier saved board. Changes here stay separate from the revised board.' : twin.intent+' Each position saves separately.'}</small>
                 {previousTwin ? <Link href={'/planner/?army=daemons&layout='+layout.id+'&twin='+twinKey}>Return to revised position</Link> :
                   <><button onClick={()=>loadPlan(twin)}>Reset this position</button>
-                    {hasPrior&&<Link href={'/planner/?army=daemons&layout='+layout.id+'&twin='+twinKey+'&previous=2'}>Open previous revision</Link>}
+                    {hasThird&&<Link href={'/planner/?army=daemons&layout='+layout.id+'&twin='+twinKey+'&previous=3'}>Open revision 3</Link>}
+                    {hasPrior&&<Link href={'/planner/?army=daemons&layout='+layout.id+'&twin='+twinKey+'&previous=2'}>Open revision 2</Link>}
                     {hasEarlier&&<Link href={'/planner/?army=daemons&layout='+layout.id+'&twin='+twinKey+'&previous=1'}>Open earlier saved board</Link>}</>}
               </>}
             </div>}

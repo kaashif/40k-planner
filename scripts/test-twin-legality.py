@@ -57,7 +57,7 @@ class TwinLegality(unittest.TestCase):
 
     def test_opening_zones_infiltration_and_reserves(self):
         for key in ("deploy", "buffer", "scout", "onboard", "angright", "belakor", "skstart", "theirline",
-                    "opening", "openingang", "opensk"):
+                    "opening", "openingang", "opensk", "table", "tableang"):
             with self.subTest(name=key):
                 b = boards[key]
                 initial = b["markers"]
@@ -94,13 +94,15 @@ class TwinLegality(unittest.TestCase):
             ("mainfirst", "cd-k", 6), ("afterskar", "cd-k", 6), ("otherfirst", "cd-k", 6),
             ("looseskar", "cd-k", 6), ("invside", "newyear:inv", 8), ("invboth", "newyear:A", 8),
             ("mainreturn", "cd-r", 8), ("afterreturn", "cd-r", 8),
+            ("oneskar", "cd-k", 6), ("foedrop", "cd-k", 6), ("doublefirst", "cd-k", 6),
+            ("angreturn", "cd-k", 6),
         ]:
             arrivals = models(key, group)
             self.assertTrue(arrivals, key)
             enemy = side(key, "blue" if group.startswith("newyear:") else "red")
             self.assertGreater(sh.union_all(arrivals).distance(enemy), gap, key)
         for key in ("stays", "early", "late", "away", "frontall", "rearall", "minall",
-                    "mainall", "afterall", "otherall", "looseall"):
+                    "mainall", "afterall", "otherall", "looseall", "doubleall"):
             # The near reaction precedes the Bloodcrushers in 'early' and follows them in 'late'.
             positions = pieces[key]
             anchor = positions[2]
@@ -265,6 +267,68 @@ class TwinLegality(unittest.TestCase):
                 self.assertFalse(sweep.intersects(g), i)
         for key in ("redwave", "hero", "themfirst"):
             self.assertGreater(sh.union_all(models(key, "cd-r")).distance(side(key, "red")), 2)
+
+    def test_pickups_and_split_charges(self):
+        for before, after in (("auditgap", "sololift"), ("bothshift", "doublelift"),
+                              ("foemass", "foelift"), ("angloss", "angpick")):
+            left = set(pieces[before]) - set(pieces[after])
+            reserves = {m["id"] for m in boards[after]["deepStrikeMarkers"]}
+            self.assertTrue(left <= reserves)
+            for m in boards[before]["markers"]:
+                if m["id"] not in left:
+                    continue
+                self.assertGreater(pieces[before][m["id"]].distance(side(before, "red")), 2)
+                if m["unitId"] != "cd-r" and after == "doublelift":
+                    self.assertTrue(zones["player"].covers(pieces[before][m["id"]]))
+                self.assertTrue(all(o["id"] in left for o in boards[before]["markers"]
+                                    if o["unitId"] == m["unitId"]))
+        for first, last in (("tablehold", "mass"), ("anghold", "angmass")):
+            for i in range(51, 63):
+                start, end = pieces[first][i], pieces[last][i]
+                self.assertLessEqual(start.centroid.distance(end.centroid), 10 if i < 55 else 14)
+                self.assertGreater(end.distance(side(last, "blue")), 2)
+        for first, last, i in [("anghold","angmass",82), ("sololift","leftwing",4), ("angpick","angcounter",3),
+                               ("leftwing","darkmaster",3), ("foehit","foethen",3), ("foehit","foethen",4)]:
+            start, end = pieces[first][i], pieces[last][i]
+            self.assertLessEqual(start.centroid.distance(end.centroid), 12 if i == 82 else 10)
+            self.assertGreater(end.distance(side(last, "blue" if i == 82 else "red")), 2)
+        for first, last in (("darkmaster","rightwing"), ("foelift","foereply")):
+            for i in range(5, 12):
+                start, end = pieces[first][i], pieces[last][i]
+                self.assertLessEqual(start.centroid.distance(end.centroid), 10)
+                self.assertFalse(start.union(end).convex_hull.intersects(walls))
+                self.assertGreater(end.distance(side(last, "red")), 2)
+        for first, last, unit, enemy, roll in [
+                ("angmass","angslam","newyear:A","cd-g",8),
+                ("angreturn","angcommit","cd-b","newyear:A",3),
+                ("angreturn","angcommit","cd-k","newyear:R2",7),
+                ("angreturn","angcommit","cd-j","newyear:bl",3),
+                ("oneskar","allcharges","cd-k","newyear:R2",7),
+                ("oneskar","allcharges","cd-b","newyear:ex",6),
+                ("oneskar","allcharges","cd-t","newyear:R",5),
+                ("oneskar","allcharges","cd-j","newyear:bl",3),
+                ("foedrop","foehit","cd-k","newyear:R2",7),
+                ("foedrop","foehit","cd-j","newyear:bl",3)]:
+            target = sh.union_all(models(first, enemy))
+            self.assertLessEqual(sh.union_all(models(first, unit)).distance(target), min(roll, 12))
+            self.assertLessEqual(sh.union_all(models(last, unit)).distance(target), 2)
+            for m in boards[first]["markers"]:
+                if m["unitId"] != unit:
+                    continue
+                a, b = pieces[first][m["id"]], pieces[last][m["id"]]
+                self.assertLessEqual(a.centroid.distance(b.centroid), roll)
+                self.assertLess(b.distance(target), a.distance(target))
+                if a.distance(target) <= roll + 1:
+                    self.assertLessEqual(b.distance(target), 1)
+                sweep = a.union(b).convex_hull
+                self.assertFalse(sweep.intersects(walls))
+                for other in boards[first]["markers"]:
+                    if other["side"] == m["side"]:
+                        continue
+                    shape = pieces[first][other["id"]]
+                    self.assertFalse(sweep.intersects(shape))
+                    if other["unitId"] != enemy:
+                        self.assertGreater(b.distance(shape), 2)
 
     def test_coherency_thresholds(self):
         # 03.03 requires a neighbour and a maximum separation, not an extra chain test.
