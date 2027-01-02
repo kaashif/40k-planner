@@ -1,7 +1,7 @@
 {
-  "id": "twin",
-  "name": "Berzerker Warband · two Rhinos",
-  "complete": false,
+  "id": "newyear",
+  "name": "New year new WE · 2,000",
+  "complete": true,
   "units": [
     {
       "id": "A",
@@ -29,16 +29,19 @@
       "permission": "Bloodlust active. No advance and charge or native charge reroll.",
       "move": 14,
       "scout": 0,
-      "infiltrates": false
+      "infiltrates": false,
+      "rules": [
+        "we"
+      ]
     },
     {
       "id": "R",
-      "name": "Chaos Rhino with Khârn and Khorne Berzerkers",
-      "points": 375,
+      "name": "Rhino · Khârn",
+      "points": 80,
       "source": "https://wahapedia.ru/wh40k11ed/factions/world-eaters/Chaos-Rhino",
       "models": [
         {
-          "name": "Chaos Rhino with Khârn and Khorne Berzerkers",
+          "name": "Rhino · Khârn",
           "count": 1,
           "widthMm": 80,
           "heightMm": 120,
@@ -47,7 +50,7 @@
           "shape": "hull"
         }
       ],
-      "note": "Assumed embarked. Rhino 80, Khârn 115 and ten Berzerkers 180. Hull estimated at 80 × 120 mm. Measure disembarkation and Advance separately.",
+      "note": "Two combi-bolters, havoc launcher, tracks. 12 slots. Meet Any Challenge at 8″. Measure the model.",
       "chargeBonus": 1,
       "advanceBonus": 0,
       "extraMove": 0,
@@ -58,15 +61,18 @@
       "permission": "Bloodlust active. No advance and charge or native charge reroll.",
       "move": 12,
       "scout": 0,
-      "infiltrates": false
+      "infiltrates": false,
+      "rules": [
+        "we"
+      ]
     },
     {
       "id": "R2",
-      "name": "Rhino · Master of Executions",
+      "name": "Rhino · MoE",
       "source": "https://wahapedia.ru/wh40k11ed/factions/world-eaters/Chaos-Rhino",
       "models": [
         {
-          "name": "Rhino · Master of Executions",
+          "name": "Rhino · MoE",
           "count": 1,
           "widthMm": 80,
           "heightMm": 120,
@@ -75,7 +81,7 @@
           "shape": "hull"
         }
       ],
-      "note": "Approximate hull. Check actual model.",
+      "note": "Two combi-bolters, havoc launcher, tracks. 12 slots. Meet Any Challenge at 8″. Measure the model.",
       "chargeBonus": 1,
       "advanceBonus": 0,
       "extraMove": 0,
@@ -86,7 +92,11 @@
       "permission": "Bloodlust active. No advance and charge or native charge reroll.",
       "move": 12,
       "scout": 0,
-      "infiltrates": false
+      "infiltrates": false,
+      "rules": [
+        "we"
+      ],
+      "points": 80
     },
     {
       "chargeBonus": 1,
@@ -104,8 +114,31 @@
       "scout": 0,
       "infiltrates": false,
       "source": "https://wahapedia.ru/wh40k11ed/factions/world-eaters/Khorne-Berzerkers",
-      "note": "Tactical disembark before Rhino moves. Do not add its move to the charge.",
-      "advanceUsesMovementStratagem": true
+      "note": "Gorechild, plasma. Reroll hit and wound ones. Ten chainblades and bolt pistols. Out before Rhino moves.",
+      "advanceUsesMovementStratagem": true,
+      "rules": [
+        "we",
+        "berzerkers"
+      ],
+      "points": 295,
+      "models": [
+        {
+          "name": "Khârn",
+          "widthMm": 40,
+          "heightMm": 40,
+          "move": 8,
+          "count": 1,
+          "scout": 0
+        },
+        {
+          "name": "Berzerker",
+          "widthMm": 32,
+          "heightMm": 32,
+          "move": 8,
+          "count": 10,
+          "scout": 0
+        }
+      ]
     },
     {
       "chargeBonus": 1,
@@ -123,14 +156,256 @@
       "scout": 0,
       "infiltrates": false,
       "source": "https://wahapedia.ru/wh40k11ed/factions/world-eaters/Khorne-Berzerkers",
-      "note": "Native Advance reroll. Disembark before moving.",
-      "advanceUsesMovementStratagem": true
+      "note": "Glaive on axe, bolt pistol. Reroll Advance and Surge. Ten chainblades and bolt pistols. Out before Rhino moves.",
+      "advanceUsesMovementStratagem": true,
+      "rules": [
+        "we",
+        "berzerkers"
+      ],
+      "points": 275,
+      "models": [
+        {
+          "name": "Glaive MoE",
+          "widthMm": 40,
+          "heightMm": 40,
+          "move": 8,
+          "count": 1,
+          "scout": 0
+        },
+        {
+          "name": "Berzerker",
+          "widthMm": 32,
+          "heightMm": 32,
+          "move": 8,
+          "count": 10,
+          "scout": 0
+        }
+      ]
+    },
+    {
+      "id": "eight",
+      "name": "Slaughterbound + Eightbound",
+      "points": 215,
+      "source": "https://www.wahapedia.ru/wh40k11ed/factions/world-eaters/Eightbound",
+      "models": [
+        {
+          "name": "Slaughterbound",
+          "widthMm": 50,
+          "heightMm": 50,
+          "move": 10,
+          "count": 1,
+          "scout": 6
+        },
+        {
+          "name": "Eightbound",
+          "widthMm": 40,
+          "heightMm": 40,
+          "move": 10,
+          "count": 3,
+          "scout": 6
+        }
+      ],
+      "note": "Lacerator and daemonic claw, three chainblades. Restore a bodyguard in Command. Scout 6″ and Beacons of Rage.",
+      "chargeBonus": 1,
+      "advanceBonus": 0,
+      "extraMove": 0,
+      "rerollCharge": false,
+      "rerollAdvance": false,
+      "advanceCharge": false,
+      "advanceCP": 0,
+      "permission": "Bloodlust active. Command Re-roll competes with every other charger.",
+      "move": 10,
+      "scout": 6,
+      "infiltrates": false,
+      "rules": [
+        "we"
+      ]
+    },
+    {
+      "id": "bl",
+      "name": "Battle-lust + Exalted Eightbound",
+      "points": 245,
+      "source": "https://www.wahapedia.ru/wh40k11ed/factions/world-eaters/Exalted-Eightbound",
+      "models": [
+        {
+          "name": "Slaughterbound · Battle-lust",
+          "widthMm": 50,
+          "heightMm": 50,
+          "move": 10,
+          "count": 1,
+          "scout": 0
+        },
+        {
+          "name": "Exalted Eightbound",
+          "widthMm": 40,
+          "heightMm": 40,
+          "move": 10,
+          "count": 3,
+          "scout": 0
+        }
+      ],
+      "note": "Lacerator and daemonic claw, three chainblades. Restore a bodyguard in Command. Deep Strike and Rend and Tear. No unit Scout.",
+      "chargeBonus": 2,
+      "advanceBonus": 0,
+      "extraMove": 0,
+      "rerollCharge": true,
+      "rerollAdvance": false,
+      "advanceCharge": false,
+      "advanceCP": 0,
+      "permission": "Battle-lust grants a reroll and another +1 with Bloodlust.",
+      "move": 10,
+      "scout": 0,
+      "infiltrates": false,
+      "rules": [
+        "we",
+        "battle-lust"
+      ]
+    },
+    {
+      "id": "ex",
+      "name": "Slaughterbound + Exalted Eightbound",
+      "points": 225,
+      "source": "https://www.wahapedia.ru/wh40k11ed/factions/world-eaters/Exalted-Eightbound",
+      "models": [
+        {
+          "name": "Slaughterbound",
+          "widthMm": 50,
+          "heightMm": 50,
+          "move": 10,
+          "count": 1,
+          "scout": 0
+        },
+        {
+          "name": "Exalted Eightbound",
+          "widthMm": 40,
+          "heightMm": 40,
+          "move": 10,
+          "count": 3,
+          "scout": 0
+        }
+      ],
+      "note": "Lacerator and daemonic claw, three chainblades. Restore a bodyguard in Command. Deep Strike and Rend and Tear. No unit Scout.",
+      "chargeBonus": 1,
+      "advanceBonus": 0,
+      "extraMove": 0,
+      "rerollCharge": false,
+      "rerollAdvance": false,
+      "advanceCharge": false,
+      "advanceCP": 0,
+      "permission": "Bloodlust active. Command Re-roll competes with every other charger.",
+      "move": 10,
+      "scout": 0,
+      "infiltrates": false,
+      "rules": [
+        "we"
+      ]
+    },
+    {
+      "id": "inv",
+      "name": "Lord Invocatus",
+      "points": 100,
+      "source": "https://www.wahapedia.ru/wh40k11ed/factions/world-eaters/Lord-Invocatus",
+      "models": [
+        {
+          "name": "Invocatus",
+          "widthMm": 90,
+          "heightMm": 52,
+          "move": 10,
+          "count": 1,
+          "scout": 6
+        }
+      ],
+      "note": "Solo. No Fire Riders. Horn, bolt pistol, Coward’s Bane. Bloody Stampede.",
+      "chargeBonus": 1,
+      "advanceBonus": 0,
+      "extraMove": 0,
+      "rerollCharge": false,
+      "rerollAdvance": false,
+      "advanceCharge": false,
+      "advanceCP": 0,
+      "permission": "Bloodlust active. Command Re-roll competes with every other charger.",
+      "move": 10,
+      "scout": 6,
+      "infiltrates": false,
+      "rules": [
+        "we"
+      ]
+    },
+    {
+      "id": "gm",
+      "name": "Goremongers",
+      "points": 70,
+      "source": "https://www.wahapedia.ru/wh40k11ed/factions/world-eaters/Goremongers",
+      "models": [
+        {
+          "name": "Goremonger",
+          "widthMm": 32,
+          "heightMm": 32,
+          "move": 9,
+          "count": 8,
+          "scout": 0
+        }
+      ],
+      "note": "Herald and seven. Autopistols, chainblades, close combat weapons. Infiltrate and react D6″.",
+      "chargeBonus": 1,
+      "advanceBonus": 0,
+      "extraMove": 0,
+      "rerollCharge": false,
+      "rerollAdvance": false,
+      "advanceCharge": false,
+      "advanceCP": 0,
+      "permission": "Bloodlust active. Command Re-roll competes with every other charger.",
+      "move": 9,
+      "scout": 0,
+      "infiltrates": true,
+      "rules": [
+        "we"
+      ]
+    },
+    {
+      "id": "jak",
+      "name": "Jakhals",
+      "points": 65,
+      "source": "https://www.wahapedia.ru/wh40k11ed/factions/world-eaters/Jakhals",
+      "models": [
+        {
+          "name": "Dishonoured",
+          "widthMm": 40,
+          "heightMm": 40,
+          "move": 7,
+          "count": 1,
+          "scout": 0
+        },
+        {
+          "name": "Jakhal",
+          "widthMm": 28.5,
+          "heightMm": 28.5,
+          "move": 7,
+          "count": 9,
+          "scout": 0
+        }
+      ],
+      "note": "Skullsmasher and mangler, leader and eight, one mauler, icon. Sticky home.",
+      "chargeBonus": 1,
+      "advanceBonus": 0,
+      "extraMove": 0,
+      "rerollCharge": false,
+      "rerollAdvance": false,
+      "advanceCharge": false,
+      "advanceCP": 0,
+      "permission": "Bloodlust active. Command Re-roll competes with every other charger.",
+      "move": 7,
+      "scout": 0,
+      "infiltrates": false,
+      "rules": [
+        "we"
+      ]
     }
   ],
   "rulesReview": {
     "reviewed": "2026-12-27",
     "confirmed": false,
-    "scope": "Partial list. Assume Bloodlust and two CP. Confirm remaining threats.",
+    "scope": "Full 2,000 point roster. Project Bloodlust and 2 CP. Verify hulls, blessings, reserve choices and CP.",
     "sources": [
       "https://www.wahapedia.ru/wh40k11ed/factions/world-eaters/",
       "https://www.wahapedia.ru/wh40k11ed/factions/world-eaters/Master-of-Executions",
@@ -138,16 +413,27 @@
       "https://wahapedia.ru/wh40k11ed/factions/world-eaters/Chaos-Rhino",
       "https://wahapedia.ru/wh40k11ed/factions/world-eaters/Khorne-Berzerkers",
       "https://www.wahapedia.ru/wh40k11ed/factions/world-eaters/Kh-rn-The-Betrayer",
-      "https://wahapedia.ru/wh40k11ed/the-rules/core-rules/"
+      "https://wahapedia.ru/wh40k11ed/the-rules/core-rules/",
+      "https://www.wahapedia.ru/wh40k11ed/factions/world-eaters/Eightbound",
+      "https://www.wahapedia.ru/wh40k11ed/factions/world-eaters/Exalted-Eightbound",
+      "https://www.wahapedia.ru/wh40k11ed/factions/world-eaters/Lord-Invocatus",
+      "https://www.wahapedia.ru/wh40k11ed/factions/world-eaters/Goremongers",
+      "https://www.wahapedia.ru/wh40k11ed/factions/world-eaters/Jakhals",
+      "https://www.wahapedia.ru/wh40k11ed/factions/world-eaters/Slaughterbound",
+      "https://assets.warhammer-community.com/eng_09-12_warhammer_40000_faction_pack_world_eaters-skqu1nmdkm-0cafykrggh.pdf",
+      "https://assets.warhammer-community.com/eng_09-12_warhammer_40000_faction_pack_chaos_daemons-rvibmnb3g1-t9nu1ouxda.pdf",
+      "https://assets.warhammer-community.com/eng_09-12_warhammer40k_event_companion-nhuujbdwr1-bkjc4crzf4.pdf"
     ],
     "army": "Angron as Warlord adds 1 CP at round start. His Blessings rerolls require him on the board. Test Unbridled Bloodlust for +1 charge. Remove it if inactive. Rage-fuelled Invigoration can extend pile-in and consolidation to 6″, so avoid feeding them a bridge. Other blessings can improve melee or allow fighting on death.",
-    "detachments": "Berzerker Warband. No Goretrack.",
-    "enhancements": "Unknown. Check Battle-lust before using the distances.",
+    "detachments": "Berzerker Warband + Vessels of Wrath · Purge the Foe. Warband adds an attack. Vessels buffs non-Epic characters.",
+    "enhancements": "Battle-lust on one Exalted leader. Berzerker Glaive on MoE.",
     "attachments": "One leader per ten. Master of Executions rerolls Advances and Blood Surge. Khârn does not grant a charge reroll.",
     "transports": "Tactical disembark before moving the Rhino gives the passengers up to 3″ of reach. Add their own M8. Never add Rhino movement as well. Rapid disembark after moving cannot charge. Meet Any Challenge can disembark passengers when we finish a move within 8″. Check actual hull and room for eleven models.",
     "stratagems": "One Apoplectic Frenzy per phase. No Command reroll of that Advance assumed. Reserve 1 CP for the charge reroll. Shooting can trigger Blood Surge.",
-    "movement": "No Scout assumed on the named units. Check unlisted units. Angron needs a 100 mm landing. Subtract 2″ for Take to the Skies.",
-    "reserves": "Check Angron at declaration and again on return.",
-    "shooting": "Remaining units and weapons unconfirmed."
-  }
+    "movement": "Goremongers infiltrate and react D6″ inside 8″. Regular Eightbound and solo Invocatus Scout 6″. Neither Exalted unit Scouts. Pay 2″ if Angron takes to the skies.",
+    "reserves": "Angron, Invocatus and led Exalted units can Deep Strike. Guard the small bases too. Rhinos start loaded here.",
+    "shooting": "Two combi-bolters and havoc launcher per Rhino, pistols as submitted. Avoid giving free Blood Surge."
+  },
+  "detachments": "Berzerker Warband + Vessels of Wrath · Purge the Foe",
+  "note": "Khârn in R, Glaive in R2. Place passengers only when out. Check both hulls."
 }

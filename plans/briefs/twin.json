@@ -16,10 +16,19 @@
     "https://wahapedia.ru/wh40k11ed/factions/world-eaters/Chaos-Rhino",
     "https://wahapedia.ru/wh40k11ed/factions/world-eaters/Khorne-Berzerkers",
     "https://www.wahapedia.ru/wh40k11ed/factions/world-eaters/Kh-rn-The-Betrayer",
-    "https://wahapedia.ru/wh40k11ed/the-rules/core-rules/"
+    "https://wahapedia.ru/wh40k11ed/the-rules/core-rules/",
+    "https://www.wahapedia.ru/wh40k11ed/factions/world-eaters/Eightbound",
+    "https://www.wahapedia.ru/wh40k11ed/factions/world-eaters/Exalted-Eightbound",
+    "https://www.wahapedia.ru/wh40k11ed/factions/world-eaters/Lord-Invocatus",
+    "https://www.wahapedia.ru/wh40k11ed/factions/world-eaters/Goremongers",
+    "https://www.wahapedia.ru/wh40k11ed/factions/world-eaters/Jakhals",
+    "https://www.wahapedia.ru/wh40k11ed/factions/world-eaters/Slaughterbound",
+    "https://assets.warhammer-community.com/eng_09-12_warhammer_40000_faction_pack_world_eaters-skqu1nmdkm-0cafykrggh.pdf",
+    "https://assets.warhammer-community.com/eng_09-12_warhammer_40000_faction_pack_chaos_daemons-rvibmnb3g1-t9nu1ouxda.pdf",
+    "https://assets.warhammer-community.com/eng_09-12_warhammer40k_event_companion-nhuujbdwr1-bkjc4crzf4.pdf"
   ],
-  "opponent": "Berzerker Warband · Angron, Khârn and Master of Executions each with ten Berzerkers in separate Rhinos. Remaining units unknown.",
-  "intent": "Keep the countercharge intact. Measure from the nearest hull before moving.",
+  "opponent": "New year new WE · 2,000 · Warband + Vessels · Purge the Foe",
+  "intent": "Take and Hold vs Purge the Foe · Hammer and Anvil A · New year new WE · 2,000 points · Berzerker Warband + Vessels of Wrath.",
   "groups": [
     {
       "id": "G",
@@ -116,7 +125,7 @@
     {
       "id": "K",
       "reserve": "Deep Strike",
-      "job": "Rapid Ingress first. Supply Shadow for the Crushers."
+      "job": "Denizens first if the left shoulder is clear. Check the Rhino reaction before placing riders."
     },
     {
       "id": "F",
@@ -148,13 +157,13 @@
     {
       "id": "N",
       "goal": "home",
-      "job": "Keep back against the named units. If Scouts appear, deny their route into the expansion instead.",
+      "job": "Home variant. Use the Scout block alternative before Goremongers deploy if that lane matters more.",
       "angle": 0
     },
     {
       "id": "J",
       "reserve": "Deep Strike",
-      "job": "Ingress behind the weakened flank. Keep space for all seven models."
+      "job": "Drop all seven wholly within 6″ of Skarbrand, over 6″ from every enemy. Remeasure after reactions."
     }
   ],
   "branches": {

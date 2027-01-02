@@ -309,6 +309,7 @@ export default function DeploymentPlanner() {
         setLastSavedAt(restoredBackup ? 'restored' : data.savedAt || 'restored');
       } else {
         const fromInches=(m:PlannerMarker)=>({...m,x:m.x/TABLE_WIDTH,y:m.y/TABLE_HEIGHT});
+        if(twin)setOpponentId('newyear');
         const staged = twin ? {markers:twin.markers.map(fromInches),deepStrikeMarkers:(twin.deepStrikeMarkers??[]).map(fromInches)} : armyId==='daemons' ? deployment(armyData,layout.id,false,reserveGuo) : {markers:[],deepStrikeMarkers:[]};
         setSide('blue');setVisibilityEnabled(false);setThreatEnabled(false);setShowEnemy(false);
         setMarkers(staged.markers);
@@ -755,7 +756,7 @@ export default function DeploymentPlanner() {
             {threatEnabled&&selected&&<ThreatPercentile value={threatSettings} onChange={setThreatSettings} ruleTags={selected.ruleTags}/>}
             {twinMap&&<div className="opening-choice">
               <strong>World Eaters · Twin Rhinos</strong>
-              {Object.entries(twinBoards).map(([id,board])=><Link key={id} aria-current={id===twinKey?'page':undefined} href={'/planner/?army=daemons&layout='+layout.id+'&twin='+id}>{id===twinKey?'● ':''}{board.name.split(' · ')[1]}</Link>)}
+              {Object.entries(twinBoards).map(([id,board])=><Link key={id} aria-current={id===twinKey?'page':undefined} href={'/planner/?army=daemons&layout='+layout.id+'&twin='+id}>{id===twinKey?'● ':''}{board.name.split(' · ').slice(1).join(' · ')}</Link>)}
               {twin&&<><small>{twin.intent} Each position saves separately.</small><button onClick={()=>loadPlan(twin)}>Reset this position</button></>}
             </div>}
             {vsVotann&&<div className="opening-choice">
