@@ -46,6 +46,7 @@ export default function Field() {
   return (
     <main className="weField">
       <header>
+        <a href={study+"twin.html"}>TWIN RHINOS · HAMMER AND ANVIL ↗</a>
         <Link href="/library/">← ALL PLANNERS</Link>
         <Link href="/matchups/daemons-votann/">DAEMONS vs VOTANN ↗</Link>
         <Link href="/matchups/daemons-custodes/">DAEMONS vs CUSTODES ↗</Link>

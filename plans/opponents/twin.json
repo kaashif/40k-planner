@@ -1,0 +1,153 @@
+{
+  "id": "twin",
+  "name": "Berzerker Warband · two Rhinos",
+  "complete": false,
+  "units": [
+    {
+      "id": "A",
+      "name": "Angron",
+      "points": 350,
+      "source": "https://wahapedia.ru/wh40k11ed/factions/world-eaters/Angron",
+      "models": [
+        {
+          "name": "Angron",
+          "count": 1,
+          "widthMm": 100,
+          "heightMm": 100,
+          "move": 14,
+          "scout": 0
+        }
+      ],
+      "note": "14″ move plus a 12″ declaration cap. Check the 100 mm landing space. Apoplectic Frenzy is for Berzerkers. Remeasure if he deploys opposite the Great Unclean One.",
+      "chargeBonus": 1,
+      "advanceBonus": 0,
+      "extraMove": 0,
+      "rerollCharge": false,
+      "rerollAdvance": false,
+      "advanceCharge": false,
+      "advanceCP": 0,
+      "permission": "Bloodlust active. No advance and charge or native charge reroll.",
+      "move": 14,
+      "scout": 0,
+      "infiltrates": false
+    },
+    {
+      "id": "R",
+      "name": "Chaos Rhino with Khârn and Khorne Berzerkers",
+      "points": 375,
+      "source": "https://wahapedia.ru/wh40k11ed/factions/world-eaters/Chaos-Rhino",
+      "models": [
+        {
+          "name": "Chaos Rhino with Khârn and Khorne Berzerkers",
+          "count": 1,
+          "widthMm": 80,
+          "heightMm": 120,
+          "move": 12,
+          "scout": 0,
+          "shape": "hull"
+        }
+      ],
+      "note": "Assumed embarked. Rhino 80, Khârn 115 and ten Berzerkers 180. Hull estimated at 80 × 120 mm. Measure disembarkation and Advance separately.",
+      "chargeBonus": 1,
+      "advanceBonus": 0,
+      "extraMove": 0,
+      "rerollCharge": false,
+      "rerollAdvance": false,
+      "advanceCharge": false,
+      "advanceCP": 0,
+      "permission": "Bloodlust active. No advance and charge or native charge reroll.",
+      "move": 12,
+      "scout": 0,
+      "infiltrates": false
+    },
+    {
+      "id": "R2",
+      "name": "Rhino · Master of Executions",
+      "source": "https://wahapedia.ru/wh40k11ed/factions/world-eaters/Chaos-Rhino",
+      "models": [
+        {
+          "name": "Rhino · Master of Executions",
+          "count": 1,
+          "widthMm": 80,
+          "heightMm": 120,
+          "move": 12,
+          "scout": 0,
+          "shape": "hull"
+        }
+      ],
+      "note": "Approximate hull. Check actual model.",
+      "chargeBonus": 1,
+      "advanceBonus": 0,
+      "extraMove": 0,
+      "rerollCharge": false,
+      "rerollAdvance": false,
+      "advanceCharge": false,
+      "advanceCP": 0,
+      "permission": "Bloodlust active. No advance and charge or native charge reroll.",
+      "move": 12,
+      "scout": 0,
+      "infiltrates": false
+    },
+    {
+      "chargeBonus": 1,
+      "advanceBonus": 0,
+      "extraMove": 3,
+      "rerollCharge": false,
+      "rerollAdvance": false,
+      "advanceCharge": true,
+      "advanceCP": 1,
+      "permission": "Apoplectic Frenzy only for the Berzerker unit.",
+      "id": "passengers",
+      "originUnit": "R",
+      "name": "Khârn + ten Berzerkers",
+      "move": 8,
+      "scout": 0,
+      "infiltrates": false,
+      "source": "https://wahapedia.ru/wh40k11ed/factions/world-eaters/Khorne-Berzerkers",
+      "note": "Tactical disembark before Rhino moves. Do not add its move to the charge.",
+      "advanceUsesMovementStratagem": true
+    },
+    {
+      "chargeBonus": 1,
+      "advanceBonus": 0,
+      "extraMove": 3,
+      "rerollCharge": false,
+      "rerollAdvance": true,
+      "advanceCharge": true,
+      "advanceCP": 1,
+      "permission": "Apoplectic Frenzy only for the Berzerker unit.",
+      "id": "moe",
+      "originUnit": "R2",
+      "name": "MoE + ten Berzerkers",
+      "move": 8,
+      "scout": 0,
+      "infiltrates": false,
+      "source": "https://wahapedia.ru/wh40k11ed/factions/world-eaters/Khorne-Berzerkers",
+      "note": "Native Advance reroll. Disembark before moving.",
+      "advanceUsesMovementStratagem": true
+    }
+  ],
+  "rulesReview": {
+    "reviewed": "2026-12-27",
+    "confirmed": false,
+    "scope": "Partial list. Assume Bloodlust and two CP. Confirm remaining threats.",
+    "sources": [
+      "https://www.wahapedia.ru/wh40k11ed/factions/world-eaters/",
+      "https://www.wahapedia.ru/wh40k11ed/factions/world-eaters/Master-of-Executions",
+      "https://wahapedia.ru/wh40k11ed/factions/world-eaters/Angron",
+      "https://wahapedia.ru/wh40k11ed/factions/world-eaters/Chaos-Rhino",
+      "https://wahapedia.ru/wh40k11ed/factions/world-eaters/Khorne-Berzerkers",
+      "https://www.wahapedia.ru/wh40k11ed/factions/world-eaters/Kh-rn-The-Betrayer",
+      "https://wahapedia.ru/wh40k11ed/the-rules/core-rules/"
+    ],
+    "army": "Angron as Warlord adds 1 CP at round start. His Blessings rerolls require him on the board. Test Unbridled Bloodlust for +1 charge. Remove it if inactive. Rage-fuelled Invigoration can extend pile-in and consolidation to 6″, so avoid feeding them a bridge. Other blessings can improve melee or allow fighting on death.",
+    "detachments": "Berzerker Warband. No Goretrack.",
+    "enhancements": "Unknown. Check Battle-lust before using the distances.",
+    "attachments": "One leader per ten. Master of Executions rerolls Advances and Blood Surge. Khârn does not grant a charge reroll.",
+    "transports": "Tactical disembark before moving the Rhino gives the passengers up to 3″ of reach. Add their own M8. Never add Rhino movement as well. Rapid disembark after moving cannot charge. Meet Any Challenge can disembark passengers when we finish a move within 8″. Check actual hull and room for eleven models.",
+    "stratagems": "One Apoplectic Frenzy per phase. No Command reroll of that Advance assumed. Reserve 1 CP for the charge reroll. Shooting can trigger Blood Surge.",
+    "movement": "No Scout assumed on the named units. Check unlisted units. Angron needs a 100 mm landing. Subtract 2″ for Take to the Skies.",
+    "reserves": "Check Angron at declaration and again on return.",
+    "shooting": "Remaining units and weapons unconfirmed."
+  }
+}

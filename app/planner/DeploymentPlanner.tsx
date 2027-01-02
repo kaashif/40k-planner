@@ -1,5 +1,6 @@
 'use client';
 
+import twinBoards from './twin-rhinos.json';
 import Link from 'next/link';
 import { PointerEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -127,7 +128,10 @@ export default function DeploymentPlanner() {
   const firstDisposition = requestedFirst ?? layout.attacker.forceDisposition;
   const secondDisposition = requestedSecond ?? layout.defender.forceDisposition;
   const bundledPlan = armyId === 'necrons' ? deploymentPlans.plans.find(({ layoutId }) => layoutId === layout.id) : undefined;
-  const storageKey = study ? openingKey(layout.id,reserveGuo) : armyId === 'necrons' ? `deployment-planner:v2:${layout.id}` : `deployment-planner:v3:${armyId}:${layout.id}`;
+  const twinMap = armyId==='daemons' && layout.id===twinBoards.deploy.layoutId;
+  const twinKey = twinMap ? Object.keys(twinBoards).find(k=>k===searchParams.get('twin')) as keyof typeof twinBoards | undefined : undefined;
+  const twin = useMemo(()=>twinKey ? validatePlan(twinBoards[twinKey]) : undefined,[twinKey]);
+  const storageKey = twinKey ? 'deployment-planner:v3:daemons:'+layout.id+':twin:'+twinKey : study ? openingKey(layout.id,reserveGuo) : armyId === 'necrons' ? `deployment-planner:v2:${layout.id}` : `deployment-planner:v3:${armyId}:${layout.id}`;
   const page = String(layout.pdfPage).padStart(2, '0');
   const art = study ? mapPage(layout.id,page) : page;
   const currentC = vsVotann && page==='23';
@@ -304,16 +308,17 @@ export default function DeploymentPlanner() {
         lastRestoredBackup.current=restoredBackup?storageKey:'';
         setLastSavedAt(restoredBackup ? 'restored' : data.savedAt || 'restored');
       } else {
-        const staged = armyId==='daemons' ? deployment(armyData,layout.id,false,reserveGuo) : {markers:[],deepStrikeMarkers:[]};
+        const fromInches=(m:PlannerMarker)=>({...m,x:m.x/TABLE_WIDTH,y:m.y/TABLE_HEIGHT});
+        const staged = twin ? {markers:twin.markers.map(fromInches),deepStrikeMarkers:(twin.deepStrikeMarkers??[]).map(fromInches)} : armyId==='daemons' ? deployment(armyData,layout.id,false,reserveGuo) : {markers:[],deepStrikeMarkers:[]};
         setSide('blue');setVisibilityEnabled(false);setThreatEnabled(false);setShowEnemy(false);
         setMarkers(staged.markers);
         setDeepStrikeMarkers(staged.deepStrikeMarkers);
-        setPlanName(study?opponentName+' · deployment':armyId==='daemons'?'Roster tray':'');
-        setPlanIntent(armyId==='daemons'&&!study?'Staged models only. Move into a legal deployment.':'');
+        setPlanName(twin?twin.name:study?opponentName+' · deployment':armyId==='daemons'?'Roster tray':'');
+        setPlanIntent(twin?twin.intent??'':armyId==='daemons'&&!study?'Staged models only. Move into a legal deployment.':'');
         setSightLines([]);setPivotLines([]);setSelectedPivot(null);
         setMarkupPaths([]);
         setSelectedIds([]);
-        nextId.current = staged.markers.length + staged.deepStrikeMarkers.length + 1;
+        nextId.current = Math.max(0,...staged.markers.map(m=>m.id),...staged.deepStrikeMarkers.map(m=>m.id))+1;
         nextMarkupId.current = 1;
       }
     } catch {
@@ -321,7 +326,7 @@ export default function DeploymentPlanner() {
       return;
     }
     setRestoredLayout(storageKey);
-  }, [armyData, armyId, storageKey, layout.id, study, reserveGuo, opponentName]);
+  }, [armyData, armyId, storageKey, layout.id, study, reserveGuo, opponentName,twin]);
 
   useEffect(() => {
     if (restoredLayout !== storageKey) return;
@@ -649,7 +654,8 @@ export default function DeploymentPlanner() {
         <nav className="planner-controls" aria-label="Deployment planner controls">
           <div className="planner-context-row">
             <Link className="planner-back-link" href="/library/">← All tools</Link>
-            {study&&<Link className="planner-back-link" href={'/matchups/daemons-'+study+'/?layout='+layout.layout+(vsVotann&&!reserveGuo?'&opening=table':'')}>{vsVotann?'Yaegir':'Custodes'} guide ↗</Link>}
+            {twin&&<a className="planner-back-link" href={basePath+'/world-eaters-study/twin.html#'+twinKey}>Twin Rhinos guide ↗</a>}
+            {study&&!twin&&<Link className="planner-back-link" href={'/matchups/daemons-'+study+'/?layout='+layout.layout+(vsVotann&&!reserveGuo?'&opening=table':'')}>{vsVotann?'Yaegir':'Custodes'} guide ↗</Link>}
             <Link className="planner-back-link" href="/missions/">Missions</Link>
             <label className="planner-army-select">Army<select aria-label="Army" value={armyId} onChange={event=>router.push(`/planner/?layout=${layout.id}&army=${event.target.value}`)}><option value="daemons">Daemonic Incursion · 2,000</option><option value="thousand-sons">Somehow...Magnus returned</option><option value="necrons">Brighton Necrons</option></select></label>
             <label className="matchup-selector">
@@ -747,6 +753,11 @@ export default function DeploymentPlanner() {
             {selected && visibilityEnabled && suggestionVisible && <output className="wing-legend" aria-live="polite" ref={legendRef}/>}
             {selected?.wings&&<WingControls marker={selected} onChange={wings=>setMarkers(ms=>ms.map(m=>m.id===selected.id?{...m,wings}:m))}/>}
             {threatEnabled&&selected&&<ThreatPercentile value={threatSettings} onChange={setThreatSettings} ruleTags={selected.ruleTags}/>}
+            {twinMap&&<div className="opening-choice">
+              <strong>World Eaters · Twin Rhinos</strong>
+              {Object.entries(twinBoards).map(([id,board])=><Link key={id} aria-current={id===twinKey?'page':undefined} href={'/planner/?army=daemons&layout='+layout.id+'&twin='+id}>{id===twinKey?'● ':''}{board.name.split(' · ')[1]}</Link>)}
+              {twin&&<><small>{twin.intent} Each position saves separately.</small><button onClick={()=>loadPlan(twin)}>Reset this position</button></>}
+            </div>}
             {vsVotann&&<div className="opening-choice">
               <strong>{reserveGuo?'Heavy fire · GUO in reserve':'Lighter fire · GUO deployed'}</strong>
               <Link href={openingUrl(layout.id,!reserveGuo)}>{reserveGuo?'Lighter fire':'Heavy fire'} ↗</Link>
@@ -754,8 +765,8 @@ export default function DeploymentPlanner() {
             </div>}
             <div className="deploy-buttons">
               <button onClick={loadArmy}>Reset army off board</button>
-              {armyId==='daemons'&&<button onClick={()=>placeDaemons(false)} title="Replace friendly positions with the opening setup">{study?'Deploy':'Stage army'}</button>}
-              {study&&<button onClick={()=>placeDaemons(true)} title="Replace friendly positions with suggested turn one">T1</button>}
+              {armyId==='daemons'&&!twin&&<button onClick={()=>placeDaemons(false)} title="Replace friendly positions with the opening setup">{study?'Deploy':'Stage army'}</button>}
+              {study&&!twin&&<button onClick={()=>placeDaemons(true)} title="Replace friendly positions with suggested turn one">T1</button>}
             </div>
             <div className="side-toggle" aria-label="Base side">
               <button className={side === 'blue' ? 'active blue' : ''} onClick={() => setSide('blue')}>Blue</button>

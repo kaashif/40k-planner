@@ -1,0 +1,171 @@
+{
+  "name": "Twin Rhinos · Hammer and Anvil",
+  "matchup": "PF-TH",
+  "layout": "A",
+  "mission": "TH",
+  "points": 2000,
+  "reserveCap": 1000,
+  "army": "armies/daemons-2000.json",
+  "layoutPrefix": "take-and-hold-vs-purge-the-foe-",
+  "opposingList": "plans/opponents/twin.json",
+  "availableCP": 2,
+  "sources": [
+    "https://www.wahapedia.ru/wh40k11ed/factions/world-eaters/",
+    "https://www.wahapedia.ru/wh40k11ed/factions/world-eaters/Master-of-Executions",
+    "https://wahapedia.ru/wh40k11ed/factions/world-eaters/Angron",
+    "https://wahapedia.ru/wh40k11ed/factions/world-eaters/Chaos-Rhino",
+    "https://wahapedia.ru/wh40k11ed/factions/world-eaters/Khorne-Berzerkers",
+    "https://www.wahapedia.ru/wh40k11ed/factions/world-eaters/Kh-rn-The-Betrayer",
+    "https://wahapedia.ru/wh40k11ed/the-rules/core-rules/"
+  ],
+  "opponent": "Berzerker Warband · Angron, Khârn and Master of Executions each with ten Berzerkers in separate Rhinos. Remaining units unknown.",
+  "intent": "Keep the countercharge intact. Measure from the nearest hull before moving.",
+  "groups": [
+    {
+      "id": "G",
+      "goal": "central",
+      "job": "Hold the left shoulder. Only offer contact if the second wave cannot follow.",
+      "angle": 0,
+      "setup": [
+        [
+          17.6,
+          46.5
+        ]
+      ]
+    },
+    {
+      "id": "H",
+      "goal": "home",
+      "job": "Hold the outside of home.",
+      "angle": 90,
+      "setup": [
+        [
+          39.96,
+          45.8
+        ],
+        [
+          39.96,
+          47.4
+        ],
+        [
+          39.96,
+          49
+        ],
+        [
+          39.96,
+          50.6
+        ],
+        [
+          39.96,
+          52.2
+        ]
+      ]
+    },
+    {
+      "id": "R",
+      "goal": "home",
+      "job": "Hold the rear of home. Stay until the reserve threat is gone.",
+      "angle": 0,
+      "setup": [
+        [
+          31.9,
+          53.4
+        ],
+        [
+          33.5,
+          53.4
+        ],
+        [
+          35.1,
+          53.4
+        ],
+        [
+          36.7,
+          53.4
+        ],
+        [
+          38.3,
+          53.4
+        ]
+      ]
+    },
+    {
+      "id": "T",
+      "goal": "central",
+      "job": "Keep the left exit free for a countercharge. Save 1 CP for an intervention only if the landing fits.",
+      "angle": 0,
+      "setup": [
+        [
+          22.9,
+          48
+        ]
+      ]
+    },
+    {
+      "id": "B",
+      "goal": "central",
+      "job": "Guard both lanes. Shadow Lord for combat. Recheck shooting before choosing.",
+      "angle": -90,
+      "setup": [
+        [
+          21,
+          54
+        ]
+      ]
+    },
+    {
+      "id": "K",
+      "reserve": "Deep Strike",
+      "job": "Rapid Ingress first. Supply Shadow for the Crushers."
+    },
+    {
+      "id": "F",
+      "goal": "expansion",
+      "job": "Hide and watch the expansion. Avoid triggering a useful Blood Surge.",
+      "angle": 0,
+      "setup": [
+        [
+          5,
+          52.5
+        ],
+        [
+          7.8,
+          52.4
+        ],
+        [
+          10.2,
+          51.25
+        ]
+      ]
+    },
+    {
+      "id": "P",
+      "goal": "expansion",
+      "job": "Stage behind the left ruin. Only touch expansion when the trade buys points.",
+      "angle": 0,
+      "standoff": 30
+    },
+    {
+      "id": "N",
+      "goal": "home",
+      "job": "Keep back against the named units. If Scouts appear, deny their route into the expansion instead.",
+      "angle": 0
+    },
+    {
+      "id": "J",
+      "reserve": "Deep Strike",
+      "job": "Ingress behind the weakened flank. Keep space for all seven models."
+    }
+  ],
+  "branches": {
+    "Going first": "Refuse the double charge. Keep the GUO in front and leave the left exit open.",
+    "Going second": "Measure again from the parked hulls. If they commit, punish one unit and keep Skarbrand for Angron.",
+    "Round two": "Secure expansion before committing to centre.",
+    "If screened": "Drop on the home side or wait until round three."
+  },
+  "evidence": {
+    "title": "Master of Executions",
+    "url": "https://www.wahapedia.ru/wh40k11ed/factions/world-eaters/Master-of-Executions",
+    "note": "Native Advance reroll only on his unit."
+  }
+}
